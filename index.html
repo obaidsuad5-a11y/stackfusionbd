@@ -1,944 +1,618 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StackFusion | Full Stack Web Development Solutions</title>
-    <!-- Custom Gradient Favicon Matching Navbar Logo -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><defs><linearGradient id='grad' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%2300f2fe'/><stop offset='100%' stop-color='%23a855f7'/></linearGradient></defs><rect width='512' height='512' rx='120' fill='url(%23grad)'/><path fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='48' d='M160 368L32 256l128-112m192 224l128-112-128-112m-64 256l-64-256'/></svg>">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: #090d16;
-            color: #e2e8f0;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* Gradient Text Effects */
-        .gradient-text {
-            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 50%, #00c6ff 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .gradient-accent {
-            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        /* Navbar */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            background: rgba(9, 13, 22, 0.85);
-            backdrop-filter: blur(12px);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 16px 8%;
-            z-index: 1000;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .logo {
-            font-size: 1.6rem;
-            font-weight: 800;
-            color: #fff;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .logo-icon {
-            width: 38px;
-            height: 38px;
-            background: linear-gradient(135deg, #00f2fe, #a855f7);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-size: 1.1rem;
-            box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
-        }
-
-        nav a {
-            color: #94a3b8;
-            text-decoration: none;
-            margin-left: 20px;
-            font-weight: 600;
-            transition: 0.3s;
-            font-size: 0.95rem;
-        }
-
-        nav a:hover {
-            color: #00f2fe;
-            text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
-        }
-
-        /* Sections */
-        section {
-            padding: 100px 8% 60px;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2.3rem;
-            font-weight: 800;
-            color: #fff;
-            margin-bottom: 45px;
-            position: relative;
-        }
-
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 70px;
-            height: 4px;
-            background: linear-gradient(90deg, #00f2fe, #a855f7);
-            margin: 12px auto 0;
-            border-radius: 4px;
-            box-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 40px;
-            padding-top: 120px;
-            position: relative;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 20%;
-            left: -10%;
-            width: 350px;
-            height: 350px;
-            background: rgba(0, 242, 254, 0.15);
-            filter: blur(120px);
-            border-radius: 50%;
-            z-index: -1;
-        }
-
-        .hero::after {
-            content: '';
-            position: absolute;
-            bottom: 20%;
-            right: -10%;
-            width: 350px;
-            height: 350px;
-            background: rgba(168, 85, 247, 0.15);
-            filter: blur(120px);
-            border-radius: 50%;
-            z-index: -1;
-        }
-
-        .hero-content {
-            max-width: 620px;
-        }
-
-        .tagline {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(0, 242, 254, 0.1);
-            border: 1px solid rgba(0, 242, 254, 0.3);
-            color: #00f2fe;
-            padding: 6px 16px;
-            border-radius: 30px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            box-shadow: 0 0 15px rgba(0, 242, 254, 0.15);
-        }
-
-        .hero-content h1 {
-            font-size: 3.4rem;
-            font-weight: 800;
-            color: #f8fafc;
-            line-height: 1.2;
-            margin-bottom: 20px;
-        }
-
-        .hero-content p {
-            color: #94a3b8;
-            font-size: 1.1rem;
-            margin-bottom: 30px;
-        }
-
-        .btn-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-bottom: 25px;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 12px 28px;
-            border-radius: 10px;
-            text-decoration: none;
-            font-weight: 700;
-            transition: 0.3s;
-            cursor: pointer;
-            border: none;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
-            color: #090d16;
-            box-shadow: 0 0 20px rgba(0, 242, 254, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 0 30px rgba(0, 242, 254, 0.6);
-        }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.05);
-            color: #e2e8f0;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(10px);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.12);
-            border-color: #a855f7;
-            transform: translateY(-3px);
-            color: #fff;
-        }
-
-        /* Hero Graphic */
-        .hero-graphic {
-            width: 380px;
-            height: 380px;
-            border-radius: 24px;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-        }
-
-        .hero-graphic i.main-icon {
-            font-size: 5rem;
-            background: linear-gradient(135deg, #00f2fe, #a855f7);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 15px;
-            animation: float 4s ease-in-out infinite;
-        }
-
-        .hero-graphic h2 {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #fff;
-        }
-
-        .hero-graphic p {
-            color: #00f2fe;
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-12px); }
-        }
-
-        /* About Section */
-        .about-box {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 20px;
-            padding: 45px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
-        }
-
-        .about-box h3 {
-            font-size: 1.8rem;
-            color: #fff;
-            margin-bottom: 20px;
-        }
-
-        .about-box p {
-            color: #94a3b8;
-            font-size: 1.05rem;
-            margin-bottom: 20px;
-            line-height: 1.8;
-        }
-
-        /* Process Section */
-        .process-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 25px;
-        }
-
-        .process-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 18px;
-            padding: 30px 25px;
-            position: relative;
-            transition: 0.3s;
-            backdrop-filter: blur(10px);
-        }
-
-        .process-card:hover {
-            border-color: #00f2fe;
-            transform: translateY(-8px);
-            background: rgba(0, 242, 254, 0.04);
-            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.15);
-        }
-
-        .process-step {
-            font-size: 2.2rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #00f2fe, #a855f7);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 15px;
-        }
-
-        .process-card h4 {
-            color: #fff;
-            font-size: 1.25rem;
-            margin-bottom: 10px;
-        }
-
-        .process-card p {
-            color: #94a3b8;
-            font-size: 0.95rem;
-        }
-
-        /* Professional Skills Section Grid */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-        }
-
-        .skill-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 25px 20px;
-            border-radius: 16px;
-            text-align: center;
-            font-weight: 700;
-            color: #f8fafc;
-            transition: 0.3s;
-            backdrop-filter: blur(10px);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .skill-card:hover {
-            transform: translateY(-8px);
-            border-color: #00f2fe;
-            box-shadow: 0 10px 25px rgba(0, 242, 254, 0.2);
-            background: rgba(0, 242, 254, 0.05);
-        }
-
-        .skill-card i {
-            font-size: 2.5rem;
-            margin-bottom: 12px;
-            background: linear-gradient(135deg, #00f2fe, #a855f7);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .skill-card span {
-            font-size: 1.05rem;
-            color: #e2e8f0;
-        }
-
-        .skill-card small {
-            display: block;
-            color: #64748b;
-            font-size: 0.78rem;
-            font-weight: 500;
-            margin-top: 4px;
-        }
-
-        /* Projects Section */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-        }
-
-        .project-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 18px;
-            padding: 30px;
-            text-decoration: none;
-            display: block;
-            transition: 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .project-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, #00f2fe, #a855f7);
-            opacity: 0;
-            transition: 0.3s;
-        }
-
-        .project-card:hover {
-            border-color: rgba(168, 85, 247, 0.5);
-            transform: translateY(-8px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-            background: rgba(255, 255, 255, 0.05);
-        }
-
-        .project-card:hover::before {
-            opacity: 1;
-        }
-
-        .project-card h3 {
-            color: #fff;
-            font-size: 1.3rem;
-            margin-bottom: 12px;
-        }
-
-        .project-card p {
-            color: #94a3b8;
-            font-size: 0.95rem;
-            margin-bottom: 18px;
-        }
-
-        .preview-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.85rem;
-            color: #00f2fe;
-            font-weight: 700;
-        }
-
-        /* Modal Styles */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.88);
-            backdrop-filter: blur(8px);
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .modal-content {
-            background: #0f172a;
-            border: 1px solid rgba(0, 242, 254, 0.3);
-            border-radius: 20px;
-            max-width: 750px;
-            width: 100%;
-            max-height: 90vh;
-            overflow-y: auto;
-            padding: 40px 30px;
-            position: relative;
-            box-shadow: 0 0 50px rgba(0, 242, 254, 0.2);
-        }
-
-        .modal-content i.modal-icon {
-            font-size: 3.5rem;
-            color: #00f2fe;
-            margin-bottom: 20px;
-        }
-
-        .modal-content h3 {
-            color: #fff;
-            margin-bottom: 10px;
-            font-size: 1.6rem;
-        }
-
-        .modal-content p {
-            color: #94a3b8;
-            font-size: 1rem;
-            margin-bottom: 25px;
-        }
-
-        .close-btn {
-            position: absolute;
-            top: 15px;
-            right: 20px;
-            font-size: 2rem;
-            color: #94a3b8;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .close-btn:hover {
-            color: #00f2fe;
-        }
-
-        /* CV Content Styling inside Modal */
-        .cv-preview {
-            text-align: left;
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 25px;
-            border-radius: 12px;
-            margin-bottom: 25px;
-        }
-
-        .cv-preview h4 {
-            color: #00f2fe;
-            font-size: 1.3rem;
-            margin-bottom: 5px;
-        }
-
-        .cv-section-title {
-            color: #fff;
-            font-size: 1.1rem;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            padding-bottom: 5px;
-            margin: 15px 0 10px 0;
-        }
-
-        .cv-preview ul {
-            padding-left: 20px;
-            color: #94a3b8;
-            font-size: 0.95rem;
-        }
-
-        .cv-preview ul li {
-            margin-bottom: 6px;
-        }
-
-        .cv-btn-group {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        /* Contact Section & Form */
-        .contact-container {
-            max-width: 750px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 20px;
-            padding: 45px;
-            text-align: center;
-            backdrop-filter: blur(10px);
-        }
-
-        .contact-form {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            margin-top: 25px;
-            text-align: left;
-        }
-
-        .form-group input, .form-group textarea {
-            width: 100%;
-            padding: 14px 18px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 10px;
-            color: #fff;
-            font-size: 1rem;
-            outline: none;
-            transition: 0.3s;
-        }
-
-        .form-group input:focus, .form-group textarea:focus {
-            border-color: #00f2fe;
-            box-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .contact-links {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
-            margin-top: 35px;
-            padding-top: 25px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .contact-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: rgba(255, 255, 255, 0.05);
-            color: #e2e8f0;
-            padding: 12px 24px;
-            border-radius: 12px;
-            text-decoration: none;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            font-weight: 600;
-            transition: 0.3s;
-        }
-
-        .contact-btn:hover {
-            background: rgba(0, 242, 254, 0.1);
-            color: #00f2fe;
-            border-color: #00f2fe;
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0, 242, 254, 0.2);
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 35px;
-            background: #060911;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            color: #64748b;
-            font-size: 0.95rem;
-        }
-
-        @media (max-width: 768px) {
-            .hero {
-                flex-direction: column;
-                text-align: center;
-            }
-            .hero-content h1 {
-                font-size: 2.5rem;
-            }
-            .btn-group {
-                justify-content: center;
-            }
-            .hero-graphic {
-                width: 100%;
-                height: 300px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StackFusion | Full Stack Web Development Solutions</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="StackFusion by Obaid Hasan Suad — Full Stack Web Development Agency crafting modern, responsive websites, React & Node.js applications, and scalable cloud solutions." />
+  <meta name="keywords" content="StackFusion, stackfusionbd, Obaid Hasan Suad, Full Stack Web Developer Bangladesh, Web Development Agency, React, Node.js, Portfolio" />
+  <meta name="author" content="Obaid Hasan Suad" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://stackfusionbd.vercel.app/" />
+  <meta property="og:title" content="StackFusion | Full Stack Web Development Solutions" />
+  <meta property="og:description" content="Empowering Brands with StackFusion — Modern web applications by Obaid Hasan Suad." />
+  <meta property="og:url" content="https://stackfusionbd.vercel.app/" />
+  <meta property="og:type" content="website" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "StackFusion",
+    "alternateName": "StackFusion BD",
+    "url": "https://stackfusionbd.vercel.app/",
+    "founder": { "@type": "Person", "name": "Obaid Hasan Suad" },
+    "description": "Full Stack Web Development Agency specializing in modern responsive web applications, UI/UX design, and scalable backend systems."
+  }
+  </script>
+
+  <!-- Custom Gradient Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><defs><linearGradient id='grad' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%2338bdf8'/><stop offset='100%' stop-color='%23818cf8'/></linearGradient></defs><rect width='512' height='512' rx='110' fill='%23090d16'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='bold' font-size='220' fill='url(%23grad)'>SF</text></svg>" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --bg-card: #111827;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent-1: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-3: #22d3ee;
+      --border-soft: rgba(148, 163, 184, 0.16);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* One-Time Robot Intro Preloader */
+    #sf-robot-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      overflow: hidden;
+    }
+
+    #sf-robot-intro.sf-hide {
+      opacity: 0;
+      transform: translateY(-28px);
+      pointer-events: none;
+    }
+
+    .sf-intro-container {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .sf-robot-box {
+      width: 190px;
+      height: 190px;
+      animation: robotPopIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+                 robotFloat 2.5s ease-in-out 0.8s infinite;
+    }
+
+    .sf-robot-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .sf-pointing-arm {
+      transform-origin: 165px 118px;
+      animation: pointGesture 1.2s ease-in-out 0.6s infinite alternate;
+    }
+
+    .sf-eye {
+      transform-origin: center;
+      animation: eyeBlink 3s infinite;
+    }
+
+    .sf-antenna-light {
+      animation: pulseGlow 1s infinite alternate;
+    }
+
+    .sf-brand-box {
+      text-align: left;
+    }
+
+    .sf-badge {
+      display: inline-block;
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: var(--accent-1);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      opacity: 0;
+      animation: fadeSlideUp 0.6s ease 0.4s forwards;
+    }
+
+    .sf-creative-title {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #f8fafc;
+      display: flex;
+    }
+
+    .sf-creative-title span {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(25px) scale(0.8);
+      animation: letterPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .sf-creative-title span.sf-highlight {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sf-creative-title span:nth-child(1)  { animation-delay: 0.55s; }
+    .sf-creative-title span:nth-child(2)  { animation-delay: 0.62s; }
+    .sf-creative-title span:nth-child(3)  { animation-delay: 0.69s; }
+    .sf-creative-title span:nth-child(4)  { animation-delay: 0.76s; }
+    .sf-creative-title span:nth-child(5)  { animation-delay: 0.83s; }
+    .sf-creative-title span:nth-child(6)  { animation-delay: 0.90s; }
+    .sf-creative-title span:nth-child(7)  { animation-delay: 0.97s; }
+    .sf-creative-title span:nth-child(8)  { animation-delay: 1.04s; }
+    .sf-creative-title span:nth-child(9)  { animation-delay: 1.11s; }
+    .sf-creative-title span:nth-child(10) { animation-delay: 1.18s; }
+    .sf-creative-title span:nth-child(11) { animation-delay: 1.25s; }
+
+    .sf-tagline {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin: 8px 0 14px;
+      opacity: 0;
+      animation: fadeSlideUp 0.6s ease 1.3s forwards;
+    }
+
+    .sf-loader-bar {
+      width: 220px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      opacity: 0;
+      animation: fadeSlideUp 0.4s ease 1.2s forwards;
+    }
+
+    .sf-loader-progress {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+      animation: loadFill 2.2s ease-in-out 1.2s forwards;
+    }
+
+    @keyframes robotPopIn {
+      0%   { opacity: 0; transform: scale(0.4) translateY(40px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes robotFloat {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-10px); }
+    }
+
+    @keyframes pointGesture {
+      0%   { transform: rotate(6deg); }
+      100% { transform: rotate(-10deg); }
+    }
+
+    @keyframes eyeBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95%           { transform: scaleY(0.1); }
+    }
+
+    @keyframes pulseGlow {
+      0%   { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes letterPop {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes loadFill {
+      to { width: 100%; }
+    }
+
+    @media (max-width: 600px) {
+      .sf-intro-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+      }
+      .sf-brand-box {
+        text-align: center;
+      }
+      .sf-creative-title {
+        justify-content: center;
+      }
+      .sf-loader-bar {
+        margin: 0 auto;
+      }
+      .sf-pointing-arm {
+        transform: rotate(55deg);
+        animation: none;
+      }
+    }
+
+    /* Main Website Layout */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 13, 22, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent-1);
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    nav a:hover {
+      color: var(--text-main);
+    }
+
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .hero {
+      padding: 84px 0;
+    }
+
+    .eyebrow {
+      color: var(--accent-1);
+      font-size: 0.82rem;
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    h1.hero-title {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 680px;
+      margin-bottom: 26px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #020617;
+      border: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-1);
+    }
+
+    h2.section-title {
+      font-size: 1.8rem;
+      margin-bottom: 24px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .card h3 {
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+      color: var(--accent-1);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 14px;
+      max-width: 560px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    footer {
+      padding: 28px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Header -->
+  <!-- One-Time Robot Intro -->
+  <div id="sf-robot-intro">
+    <div class="sf-intro-container">
+      <div class="sf-robot-box">
+        <svg class="sf-robot-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="botGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#818cf8" />
+            </linearGradient>
+            <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+          <line x1="110" y1="35" x2="110" y2="18" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" />
+          <circle class="sf-antenna-light" cx="110" cy="14" r="6" fill="#22d3ee" filter="url(#neonGlow)" />
+          <rect x="65" y="35" width="90" height="65" rx="18" fill="#1e293b" stroke="url(#botGrad)" stroke-width="4" />
+          <rect x="75" y="48" width="70" height="36" rx="10" fill="#0f172a" />
+          <circle class="sf-eye" cx="95" cy="66" r="7" fill="#38bdf8" filter="url(#neonGlow)" />
+          <circle class="sf-eye" cx="125" cy="66" r="7" fill="#38bdf8" filter="url(#neonGlow)" />
+          <path d="M 103 75 Q 110 81 117 75" stroke="#22d3ee" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          <path d="M 55 118 Q 35 135 42 155" stroke="url(#botGrad)" stroke-width="10" fill="none" stroke-linecap="round" />
+          <circle cx="42" cy="158" r="7" fill="#38bdf8" />
+          <rect x="58" y="106" width="104" height="72" rx="20" fill="#1e293b" stroke="url(#botGrad)" stroke-width="4" />
+          <circle class="sf-chest-core" cx="110" cy="142" r="14" fill="#0f172a" stroke="#38bdf8" stroke-width="3" />
+          <circle cx="110" cy="142" r="6" fill="#22d3ee" filter="url(#neonGlow)" />
+          <g class="sf-pointing-arm">
+            <path d="M 165 118 L 198 98" stroke="url(#botGrad)" stroke-width="10" fill="none" stroke-linecap="round" />
+            <circle cx="202" cy="96" r="7" fill="#38bdf8" />
+            <line x1="205" y1="94" x2="218" y2="87" stroke="#22d3ee" stroke-width="5" stroke-linecap="round" filter="url(#neonGlow)" />
+          </g>
+          <ellipse class="sf-shadow" cx="110" cy="202" rx="45" ry="7" fill="rgba(56, 189, 248, 0.25)" />
+        </svg>
+      </div>
+
+      <div class="sf-brand-box">
+        <span class="sf-badge">&lt; WELCOME TO /&gt;</span>
+        <div class="sf-creative-title" aria-hidden="true">
+          <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="sf-highlight">F</span><span class="sf-highlight">u</span><span class="sf-highlight">s</span><span class="sf-highlight">i</span><span class="sf-highlight">o</span><span class="sf-highlight">n</span>
+        </div>
+        <p class="sf-tagline">Building Digital Excellence...</p>
+        <div class="sf-loader-bar"><div class="sf-loader-progress"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Website -->
+  <div id="main-content">
     <header>
-        <a href="#" class="logo">
-            <div class="logo-icon"><i class="fa-solid fa-code"></i></div>
-            <span>Stack<span class="gradient-text">Fusion</span></span>
-        </a>
+      <div class="container nav-wrap">
+        <a href="#" class="logo">StackFusion</a>
         <nav>
-            <a href="#about">About</a>
-            <a href="#about-me">Developer</a>
-            <a href="#process">Process</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
+          <a href="#about">About</a>
+          <a href="#process">Process</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
         </nav>
+      </div>
     </header>
 
-    <!-- Hero / Brand Section -->
-    <section class="hero" id="about">
-        <div class="hero-content">
-            <div class="tagline"><i class="fa-solid fa-bolt"></i> FULL STACK WEB DEVELOPMENT AGENCY</div>
-            <h1>Empowering Brands with <span class="gradient-text">StackFusion</span></h1>
-            <p>Welcome to <strong>StackFusion</strong>. We craft modern, ultra-responsive, and high-performance digital web applications. From seamless UI designs to scalable backend systems, we bring complex ideas to life with powerful code.</p>
-            
-            <div class="btn-group">
-                <a href="#contact" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Get in Touch</a>
-                <button onclick="openCvModal()" class="btn btn-secondary"><i class="fa-solid fa-file-arrow-down"></i> Download CV</button>
-                <a href="https://www.fiverr.com/s/emmvmLE" target="_blank" class="btn btn-secondary"><i class="fa-solid fa-briefcase"></i> Fiverr Profile</a>
-            </div>
+    <main>
+      <section class="hero">
+        <div class="container">
+          <div class="eyebrow">FULL STACK WEB DEVELOPMENT AGENCY</div>
+          <h1 class="hero-title">Empowering Brands with StackFusion</h1>
+          <p>
+            Welcome to StackFusion. We craft modern, ultra-responsive, and high-performance digital web applications—from seamless UI designs to scalable backend systems.
+          </p>
+          <div class="btn-group">
+            <a href="#contact" class="btn primary">Get in Touch</a>
+            <a href="#about" class="btn">About Developer</a>
+            <a href="#projects" class="btn">View Projects</a>
+          </div>
         </div>
+      </section>
 
-        <div class="hero-graphic">
-            <i class="fa-solid fa-cubes-stacked main-icon"></i>
-            <h2>Stack<span class="gradient-accent">Fusion</span></h2>
-            <p>High-End Web Architecture</p>
-        </div>
-    </section>
-
-    <!-- Dedicated About Section: Obaid Hasan Suad -->
-    <section id="about-me">
-        <h2 class="section-title">About Full Stack Developer</h2>
-        <div class="about-box">
-            <h3>Hi, I'm <span class="gradient-text">Obaid Hasan Suad</span></h3>
-            <p>I am a dedicated and professional <strong>Full Stack Web Developer</strong> and the driving force behind <strong>StackFusion</strong>. With deep expertise in modern web technologies, I specialize in transforming complex business visions into high-performance, secure, and visually stunning digital platforms.</p>
-            <p>My core philosophy is writing clean, scalable code that delivers lightning-fast performance and seamless user experiences. Whether it's building interactive frontend architectures with React, Vue, or Angular, or designing robust backend servers and optimized databases (MySQL, PostgreSQL, MongoDB), I handle the complete development lifecycle with precision and creativity.</p>
-        </div>
-    </section>
-
-    <!-- Process Section -->
-    <section id="process">
-        <h2 class="section-title">Our Working Process</h2>
-        <div class="process-grid">
-            <div class="process-card">
-                <div class="process-step">01</div>
-                <h4>Discovery & Planning</h4>
-                <p>We analyze your business goals, target audience, and project requirements to map out the ideal technical architecture.</p>
-            </div>
-            <div class="process-card">
-                <div class="process-step">02</div>
-                <h4>UI/UX & Frontend Design</h4>
-                <p>We craft colorful, eye-catching, glassmorphism-based designs and responsive interfaces using modern frameworks.</p>
-            </div>
-            <div class="process-card">
-                <div class="process-step">03</div>
-                <h4>Robust Backend & Coding</h4>
-                <p>We develop secure APIs, connect efficient databases, and implement logic to ensure fast and bug-free execution.</p>
-            </div>
-            <div class="process-card">
-                <div class="process-step">04</div>
-                <h4>Testing & Deployment</h4>
-                <p>Rigorous quality testing followed by seamless high-speed cloud deployment on Vercel, Netlify, or AWS.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Comprehensive Professional Skills Section -->
-    <section id="skills">
-        <h2 class="section-title">Core Skills & Technologies</h2>
-        <div class="skills-grid">
-            <!-- Frontend Skills -->
-            <div class="skill-card"><i class="fa-brands fa-html5"></i><span>HTML5</span><small>Semantic Markup</small></div>
-            <div class="skill-card"><i class="fa-brands fa-css3-alt"></i><span>CSS3 / SASS</span><small>Animations & Flex/Grid</small></div>
-            <div class="skill-card"><i class="fa-brands fa-js"></i><span>JavaScript (ES6+)</span><small>Async/Promises/DOM</small></div>
-            <div class="skill-card"><i class="fa-brands fa-react"></i><span>React.js / Next.js</span><small>State & Modern Hooks</small></div>
-            <div class="skill-card"><i class="fa-brands fa-vuejs"></i><span>Vue.js / Nuxt</span><small>SPA Architecture</small></div>
-            <div class="skill-card"><i class="fa-brands fa-angular"></i><span>Angular</span><small>TypeScript & RxJS</small></div>
-            <div class="skill-card"><i class="fa-solid fa-layer-group"></i><span>Tailwind & Bootstrap</span><small>Responsive UI/UX</small></div>
-
-            <!-- Backend & Database Skills -->
-            <div class="skill-card"><i class="fa-brands fa-node-js"></i><span>Node.js & Express</span><small>Backend Architecture</small></div>
-            <div class="skill-card"><i class="fa-brands fa-python"></i><span>Python / Django</span><small>Scalable Logic</small></div>
-            <div class="skill-card"><i class="fa-brands fa-php"></i><span>PHP / Laravel</span><small>MVC Frameworks</small></div>
-            <div class="skill-card"><i class="fa-solid fa-database"></i><span>MySQL & PostgreSQL</span><small>Relational DB / SQL</small></div>
-            <div class="skill-card"><i class="fa-solid fa-server"></i><span>MongoDB</span><small>NoSQL Document DB</small></div>
-
-            <!-- API, DevOps & Software Engineering Skills -->
-            <div class="skill-card"><i class="fa-solid fa-network-wired"></i><span>RESTful API & GraphQL</span><small>Integration & Design</small></div>
-            <div class="skill-card"><i class="fa-brands fa-github"></i><span>Git & GitHub</span><small>Version Control</small></div>
-            <div class="skill-card"><i class="fa-solid fa-cloud-arrow-up"></i><span>Deployment</span><small>Netlify, Vercel, AWS</small></div>
-            <div class="skill-card"><i class="fa-solid fa-shield-halved"></i><span>Web Security & Auth</span><small>JWT, OAuth, HTTPS</small></div>
-            <div class="skill-card"><i class="fa-solid fa-gauge-high"></i><span>Performance & SEO</span><small>Core Web Vitals</small></div>
-            <div class="skill-card"><i class="fa-solid fa-brain"></i><span>Problem Solving</span><small>Algorithms & Data Logic</small></div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects">
-        <h2 class="section-title">Solutions & Showcase</h2>
-        <div class="projects-grid">
-            
-            <!-- 1. Restaurant Website -->
-            <a href="https://mojadarrestaurentbd.netlify.app" target="_blank" class="project-card">
-                <h3>Restaurant Websites</h3>
-                <p>Interactive digital menus & reservation web platforms.</p>
-                <span class="preview-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Live Website</span>
-            </a>
-
-            <!-- 2. Business Websites -->
-            <a href="https://nexustechsolutionsbd.netlify.app" target="_blank" class="project-card">
-                <h3>Business Websites</h3>
-                <p>Professional, fast, and high-converting custom corporate websites.</p>
-                <span class="preview-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Live Website</span>
-            </a>
-
-            <!-- 3. Travel Agency Website -->
-            <a href="https://wanderluxeworld.netlify.app" target="_blank" class="project-card">
-                <h3>Travel Agency Website</h3>
-                <p>Modern and aesthetic travel booking & tour management platform.</p>
-                <span class="preview-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Live Website</span>
-            </a>
-
-            <!-- 4. Educational Portals -->
-            <a href="https://horizonintsclandclg.netlify.app" target="_blank" class="project-card">
-                <h3>Educational Portals</h3>
-                <p>Smart school management systems with interactive portals.</p>
-                <span class="preview-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Live Website</span>
-            </a>
-
-            <!-- Other Projects (Popup Notification) -->
-            <div class="project-card" onclick="openModal('Hospital Management Systems')">
-                <h3>Hospital Systems</h3>
-                <p>Comprehensive healthcare & patient management platforms.</p>
-                <span class="preview-badge"><i class="fa-solid fa-eye"></i> View Live Showcase</span>
-            </div>
-
-            <div class="project-card" onclick="openModal('Inventory Software')">
-                <h3>Inventory Software</h3>
-                <p>Smart real-time stock management & tracking tools.</p>
-                <span class="preview-badge"><i class="fa-solid fa-eye"></i> View Live Showcase</span>
-            </div>
-
-            <div class="project-card" onclick="openModal('E-commerce Stores')">
-                <h3>E-commerce Stores</h3>
-                <p>Full-featured online stores with payment gateway integrations.</p>
-                <span class="preview-badge"><i class="fa-solid fa-eye"></i> View Live Showcase</span>
-            </div>
-
-            <div class="project-card" onclick="openModal('Learning Platforms')">
-                <h3>Learning Platforms</h3>
-                <p>LMS and online course management web platforms.</p>
-                <span class="preview-badge"><i class="fa-solid fa-eye"></i> View Live Showcase</span>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Showcase Modal -->
-    <div class="modal" id="imageModal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeModal()">&times;</span>
-            <i class="fa-solid fa-laptop-code modal-icon"></i>
-            <h3 id="modalTitle">Project Title</h3>
-            <p>Project live screenshots and previews will be updated here shortly. Stay tuned!</p>
-            <button class="btn btn-primary" onclick="closeModal()" style="margin: 0 auto;">Got It</button>
-        </div>
-    </div>
-
-    <!-- CV Download Modal with All Industry-Standard Skills -->
-    <div class="modal" id="cvModal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeCvModal()">&times;</span>
-            <i class="fa-solid fa-file-lines modal-icon"></i>
+      <section id="about">
+        <div class="container">
+          <h2 class="section-title">About Full Stack Developer</h2>
+          <div class="card">
             <h3>Obaid Hasan Suad</h3>
-            <p style="margin-bottom: 15px;">Full Stack Web Developer & Founder of StackFusion</p>
-            
-            <div class="cv-preview">
-                <h4>Professional Summary</h4>
-                <p style="color: #94a3b8; font-size: 0.95rem; margin-bottom: 15px;">Results-driven Full Stack Web Developer with extensive experience in designing, developing, and deploying enterprise-grade web applications. Proven track record in frontend responsive UI creation, scalable backend architectures, secure RESTful/GraphQL APIs, and database management.</p>
-                
-                <h4 class="cv-section-title">Technical Skills & Industry Standards</h4>
-                <ul>
-                    <li><strong>Frontend Development:</strong> HTML5, CSS3, SASS, JavaScript (ES6+), React.js, Next.js, Vue.js, Angular, Tailwind CSS, Bootstrap</li>
-                    <li><strong>Backend Development:</strong> Node.js, Express.js, Python, Django, PHP, Laravel, RESTful APIs, GraphQL, Microservices Architecture</li>
-                    <li><strong>Databases & Storage:</strong> MySQL, PostgreSQL, MongoDB, Redis, Relational & NoSQL Schema Design</li>
-                    <li><strong>DevOps, Cloud & Security:</strong> Git, GitHub, Netlify, Vercel, AWS (EC2/S3), Docker, Web Security (JWT, OAuth, HTTPS)</li>
-                    <li><strong>Best Practices & Soft Skills:</strong> Responsive Web Design, Core Web Vitals Optimization, Agil/Scrum Workflow, Problem Solving, Client Collaboration</li>
-                </ul>
-
-                <h4 class="cv-section-title">Live Portfolios & Solutions Built</h4>
-                <ul>
-                    <li>Restaurant Digital Systems & Table Reservation Apps</li>
-                    <li>Corporate Business Websites & Executive Portals</li>
-                    <li>Travel Agency Tour Booking & Booking Management Engines</li>
-                    <li>Educational School & College Interactive Portals</li>
-                </ul>
-            </div>
-
-            <div class="cv-btn-group">
-                <button onclick="downloadAsPDF()" class="btn btn-primary"><i class="fa-solid fa-file-pdf"></i> Download as PDF / Print</button>
-                <button onclick="downloadAsText()" class="btn btn-secondary"><i class="fa-solid fa-file-arrow-down"></i> Download Text Format</button>
-            </div>
+            <p>
+              Dedicated Full Stack Web Developer and founder of StackFusion, building responsive frontends, RESTful/GraphQL APIs, relational and NoSQL databases, and cloud deployments on Vercel, Netlify, and AWS.
+            </p>
+          </div>
         </div>
-    </div>
+      </section>
 
-    <!-- Contact Section (Formspree Integration) -->
-    <section id="contact">
-        <h2 class="section-title">Let's Build Together</h2>
-        <div class="contact-container">
-            <p>Have a project in mind or need custom full-stack solutions? Send a message directly and it will land straight in your inbox!</p>
-            
-            <!-- Replace 'your_form_id' with your actual Formspree endpoint -->
-            <form class="contact-form" action="https://formspree.io/f/your_form_id" method="POST">
-                <div class="form-group">
-                    <input type="text" name="name" placeholder="Your Name" required>
-                </div>
-                <div class="form-group">
-                    <input type="email" name="email" placeholder="Your Email" required>
-                </div>
-                <div class="form-group">
-                    <textarea rows="4" name="message" placeholder="Your Message" required></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
-            </form>
-
-            <div class="contact-links">
-                <a href="mailto:workofficiallyfor@gmail.com" class="contact-btn"><i class="fa-solid fa-envelope" style="color: #00f2fe;"></i> Email</a>
-                <a href="https://www.facebook.com/share/18d8m29JRk/" target="_blank" class="contact-btn"><i class="fa-brands fa-facebook" style="color: #1877f2;"></i> Facebook</a>
-                <a href="https://www.linkedin.com/in/obaid-hasan-suad-46aa6b37a" target="_blank" class="contact-btn"><i class="fa-brands fa-linkedin" style="color: #0a66c2;"></i> LinkedIn</a>
+      <section id="process">
+        <div class="container">
+          <h2 class="section-title">Our Working Process</h2>
+          <div class="grid-4">
+            <div class="card">
+              <h3>01. Discovery &amp; Planning</h3>
+              <p>Analyzing business goals, target audience, and technical architecture.</p>
             </div>
+            <div class="card">
+              <h3>02. UI/UX &amp; Frontend</h3>
+              <p>Crafting responsive interfaces with modern layouts and smooth interactions.</p>
+            </div>
+            <div class="card">
+              <h3>03. Backend &amp; APIs</h3>
+              <p>Building scalable server logic, secure authentication, and databases.</p>
+            </div>
+            <div class="card">
+              <h3>04. Testing &amp; Deployment</h3>
+              <p>Quality checks and high-speed cloud deployment on Vercel, Netlify, or AWS.</p>
+            </div>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- Footer -->
+      <section id="skills">
+        <div class="container">
+          <h2 class="section-title">Core Skills &amp; Technologies</h2>
+          <div class="grid-4">
+            <div class="card">
+              <h3>Frontend</h3>
+              <p>HTML5, CSS3/SASS, JavaScript (ES6+), React.js, Next.js, Vue.js, Angular, Tailwind, Bootstrap.</p>
+            </div>
+            <div class="card">
+              <h3>Backend &amp; APIs</h3>
+              <p>Node.js, Express, Python/Django, PHP/Laravel, RESTful APIs, GraphQL.</p>
+            </div>
+            <div class="card">
+              <h3>Databases</h3>
+              <p>MySQL, PostgreSQL, MongoDB, Redis, schema design and optimization.</p>
+            </div>
+            <div class="card">
+              <h3>DevOps &amp; Security</h3>
+              <p>Git &amp; GitHub, Vercel, Netlify, AWS, JWT, OAuth, HTTPS, Core Web Vitals &amp; SEO.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="container">
+          <h2 class="section-title">Solutions &amp; Showcase</h2>
+          <div class="grid-4">
+            <div class="card">
+              <h3>Restaurant Websites</h3>
+              <p>Interactive digital menus and table reservation platforms.</p>
+            </div>
+            <div class="card">
+              <h3>Business Websites</h3>
+              <p>Fast, high-converting corporate and agency websites.</p>
+            </div>
+            <div class="card">
+              <h3>Travel &amp; Booking</h3>
+              <p>Tour booking and travel management web platforms.</p>
+            </div>
+            <div class="card">
+              <h3>Portals &amp; Systems</h3>
+              <p>Educational portals, hospital systems, inventory, e-commerce, and LMS.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container">
+          <h2 class="section-title">Let's Build Together</h2>
+          <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! Your message has been noted.'); this.reset();">
+            <input type="text" placeholder="Your Name" required />
+            <input type="email" placeholder="Your Email" required />
+            <textarea rows="4" placeholder="Tell me about your project..." required></textarea>
+            <button type="submit" class="btn primary">Send Message</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
     <footer>
-        <p>&copy; 2026 StackFusion. Powered by Obaid Hasan Suad (Full Stack Web Developer). All Rights Reserved.</p>
+      <div class="container">
+        &copy; 2026 StackFusion. Powered by Obaid Hasan Suad (Full Stack Web Developer). All Rights Reserved.
+      </div>
     </footer>
+  </div>
 
-    <!-- JavaScript for Modals & Downloads -->
-    <script>
-        function openModal(title) {
-            document.getElementById('modalTitle').innerText = title;
-            document.getElementById('imageModal').style.display = 'flex';
-        }
+  <!-- One-Time Show Script -->
+  <script>
+    (function () {
+      const intro = document.getElementById('sf-robot-intro');
+      if (!intro) return;
 
-        function closeModal() {
-            document.getElementById('imageModal').style.display = 'none';
-        }
+      const STORAGE_KEY = 'sf_robot_intro_seen';
+      if (localStorage.getItem(STORAGE_KEY) === 'true') {
+        intro.remove();
+        return;
+      }
 
-        function openCvModal() {
-            document.getElementById('cvModal').style.display = 'flex';
-        }
+      localStorage.setItem(STORAGE_KEY, 'true');
 
-        function closeCvModal() {
-            document.getElementById('cvModal').style.display = 'none';
-        }
-
-        function downloadAsPDF() {
-            window.print();
-        }
-
-        function downloadAsText() {
-            const cvText = `OBAID HASAN SUAD - FULL STACK WEB DEVELOPER\nBrand: StackFusion\nEmail: workofficiallyfor@gmail.com\n\nTECHNICAL SKILLS:\n- Frontend: HTML5, CSS3, SASS, JavaScript (ES6+), React.js, Next.js, Vue.js, Angular, Tailwind CSS, Bootstrap\n- Backend: Node.js, Express.js, Python, Django, PHP, Laravel, RESTful APIs, GraphQL\n- Databases: MySQL, PostgreSQL, MongoDB, Redis\n- DevOps & Security: Git, GitHub, Netlify, Vercel, AWS, Web Security (JWT, OAuth)\n\nFEATURED SOLUTIONS:\n- Restaurant Digital Systems, Business Portals, Travel Booking Systems, Educational Platforms.`;
-            const blob = new Blob([cvText], { type: 'text/plain' });
-            const url = window.URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'Obaid_Hasan_Suad_Professional_CV.txt';
-            a.click();
-            window.URL.revokeObjectURL(url);
-        }
-
-        window.onclick = function(event) {
-            var modal1 = document.getElementById('imageModal');
-            var modal2 = document.getElementById('cvModal');
-            if (event.target == modal1) {
-                modal1.style.display = "none";
-            }
-            if (event.target
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          intro.classList.add('sf-hide');
+          setTimeout(() => intro.remove(), 850);
+        }, 3500);
+      });
+    })();
+  </script>
+</body>
+</html>
