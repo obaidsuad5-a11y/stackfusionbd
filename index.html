@@ -11,7 +11,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -22,7 +22,6 @@
         extend: {
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            fancy: ['"Cinzel Decorative"', 'serif'],
             mono: ['"Fira Code"', 'monospace'],
           },
           colors: {
@@ -62,6 +61,14 @@
       box-shadow: 0 12px 40px 0 rgba(56, 189, 248, 0.12);
     }
 
+    /* Attractive Normal Brand Text */
+    .brand-attractive {
+      background: linear-gradient(120deg, #ffffff 10%, #38bdf8 55%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.025em;
+    }
+
     /* Gradient Text */
     .text-gradient {
       background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #2dd4bf 100%);
@@ -85,9 +92,9 @@
       95% { transform: scaleY(0.1); }
     }
 
-    @keyframes fancyReveal {
-      0% { opacity: 0; transform: scale(0.85) translateY(15px); letter-spacing: 0.05em; }
-      100% { opacity: 1; transform: scale(1) translateY(0); letter-spacing: 0.14em; }
+    @keyframes welcomeReveal {
+      0% { opacity: 0; transform: scale(0.9) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     @keyframes progressFill {
@@ -109,8 +116,8 @@
       animation: blinkEyes 2.5s infinite;
     }
 
-    .fancy-welcome-title {
-      animation: fancyReveal 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .welcome-title-anim {
+      animation: welcomeReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .loader-bar-fill {
@@ -171,7 +178,7 @@
 <body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
 
   <!-- =========================================================
-       3. 3-SECOND ROBOT WELCOME ANIMATION (Runs every page load)
+       3-SECOND ROBOT WELCOME ANIMATION (Runs every page load)
   ========================================================== -->
   <div id="welcome-overlay" class="fixed inset-0 z-[10000] bg-[#040711] flex flex-col items-center justify-center px-4 transition-opacity duration-500">
     <!-- Background Glow -->
@@ -249,16 +256,16 @@
         </svg>
       </div>
 
-      <!-- Fancy Welcome Message & Website Name -->
+      <!-- Attractive Welcome Message & Website Name -->
       <div class="space-y-3">
         <span class="inline-block px-3.5 py-1 rounded-full text-xs font-mono tracking-widest uppercase bg-sky-500/15 text-sky-300 border border-sky-400/30">
           Welcome To The Digital Studio
         </span>
-        <h1 class="fancy-welcome-title font-fancy text-4xl sm:text-5xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-indigo-300 to-teal-300 drop-shadow-[0_0_25px_rgba(56,189,248,0.45)]">
+        <h1 class="welcome-title-anim text-4xl sm:text-5xl md:text-6xl font-extrabold brand-attractive drop-shadow-[0_0_24px_rgba(56,189,248,0.35)]">
           StackFusion
         </h1>
         <p class="text-slate-300 text-sm sm:text-base font-medium">
-          Engineered by <span class="text-sky-400 font-semibold">Obaid Hasan Suad</span> • Full Stack Web Architecture
+          Full Stack Web Developer • <span class="text-sky-400 font-semibold">Obaid Hasan Suad</span>
         </p>
 
         <!-- 3-Second Progress Indicator -->
@@ -276,7 +283,7 @@
   <header class="sticky top-0 z-50 bg-[#060913]/85 backdrop-blur-xl border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
       
-      <!-- 1. Attractive Custom SVG Logo -->
+      <!-- Attractive Custom SVG Logo + Normal Attractive StackFusion + Full stack web developer -->
       <a href="#home" class="flex items-center gap-3 group">
         <div class="relative w-11 h-11 flex items-center justify-center rounded-xl bg-gradient-to-br from-sky-500/20 to-indigo-600/20 border border-sky-400/40 group-hover:border-sky-400 transition-all shadow-lg shadow-sky-500/10">
           <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -287,20 +294,18 @@
                 <stop offset="100%" stop-color="#2dd4bf"/>
               </linearGradient>
             </defs>
-            <!-- Hexagon Outer Frame -->
             <path d="M18 2L32 10V26L18 34L4 26V10L18 2Z" stroke="url(#logoGrad1)" stroke-width="2.4" fill="rgba(56,189,248,0.08)"/>
-            <!-- Stacked Layers Symbolizing StackFusion -->
             <path d="M18 9L26 13.5L18 18L10 13.5L18 9Z" fill="#38bdf8"/>
             <path d="M10 18L18 22.5L26 18" stroke="#818cf8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M10 22.5L18 27L26 22.5" stroke="#2dd4bf" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
         <div class="flex flex-col">
-          <span class="font-fancy text-xl font-black tracking-wider text-gradient leading-none">
+          <span class="text-xl font-extrabold brand-attractive leading-tight">
             StackFusion
           </span>
-          <span class="text-[10px] font-mono tracking-[0.2em] text-slate-400 uppercase mt-1">
-            Web Agency
+          <span class="text-[11px] font-medium text-sky-300/90 tracking-wide">
+            Full stack web developer
           </span>
         </div>
       </a>
@@ -355,21 +360,21 @@
         <div class="lg:col-span-7 space-y-6">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-300 text-xs font-semibold tracking-wide">
             <span class="w-2 h-2 rounded-full bg-teal-400 animate-ping"></span>
-            FULL STACK WEB DEVELOPMENT AGENCY
+            FULL STACK WEB DEVELOPMENT
           </div>
 
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-            Building Scalable Web Experiences with <span class="font-fancy text-gradient">StackFusion</span>
+            Building Scalable Web Experiences with <span class="brand-attractive">StackFusion</span>
           </h1>
 
           <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
             From sleek frosted-glass frontends to secure cloud backends, we turn ambitious ideas into fast, SEO-ready, and high-converting digital platforms.
           </p>
 
-          <!-- Primary CTA + Fiverr & GitHub Links (#6) -->
+          <!-- Primary CTA + Fiverr & GitHub Links -->
           <div class="flex flex-wrap items-center gap-4 pt-2">
             <a href="#projects" class="px-6 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white shadow-lg shadow-sky-500/25 transition flex items-center gap-2">
-              Explore Projects <i class="fa-solid fa-arrow-right"></i>
+              Explore Categories <i class="fa-solid fa-arrow-right"></i>
             </a>
 
             <!-- Fiverr Link -->
@@ -396,8 +401,8 @@
               <span class="text-xs font-mono text-slate-400">stackfusion.config.js</span>
             </div>
             <pre class="p-5 text-xs sm:text-sm font-mono text-slate-300 overflow-x-auto leading-relaxed"><code><span class="text-indigo-400">const</span> <span class="text-sky-300">stackFusion</span> = {
-  founder: <span class="text-teal-300">"Obaid Hasan Suad"</span>,
-  role: <span class="text-teal-300">"Full Stack Web Developer"</span>,
+  developer: <span class="text-teal-300">"Obaid Hasan Suad"</span>,
+  role: <span class="text-teal-300">"Full stack web developer"</span>,
   frontend: [<span class="text-amber-300">"React"</span>, <span class="text-amber-300">"Next.js"</span>, <span class="text-amber-300">"Tailwind"</span>],
   backend: [<span class="text-amber-300">"Node.js"</span>, <span class="text-amber-300">"PHP"</span>, <span class="text-amber-300">"Python"</span>],
   deployment: [<span class="text-amber-300">"Vercel"</span>, <span class="text-amber-300">"Render"</span>, <span class="text-amber-300">"AWS"</span>],
@@ -411,7 +416,7 @@
   </section>
 
   <!-- =========================================================
-       2. ABOUT SECTION (Full Name Highlighted + 3-Line Bio)
+       ABOUT SECTION (Full Name Highlighted + 3-Line Bio)
   ========================================================== -->
   <section id="about" class="py-20 relative">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -420,7 +425,7 @@
         
         <div class="text-center max-w-3xl mx-auto space-y-5">
           <span class="inline-block px-4 py-1 rounded-full text-xs font-mono uppercase tracking-widest bg-indigo-500/15 text-indigo-300 border border-indigo-400/30">
-            About The Founder & Developer
+            About The Developer
           </span>
 
           <!-- Highlighted Full Name -->
@@ -431,7 +436,7 @@
           </h2>
 
           <div class="inline-block px-4 py-1 rounded-lg bg-sky-500/10 border border-sky-400/20 text-sky-300 text-sm font-semibold">
-            Full Stack Web Developer & Founder of StackFusion
+            Full stack web developer • StackFusion
           </div>
 
           <!-- Exact 3-Line Web Development Bio -->
@@ -457,7 +462,7 @@
   </section>
 
   <!-- =========================================================
-       8. SKILLS SECTION (Frontend, Backend, Deployment Subsections)
+       SKILLS SECTION (Frontend, Backend, Deployment Subsections)
   ========================================================== -->
   <section id="skills" class="py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -556,217 +561,64 @@
   </section>
 
   <!-- =========================================================
-       10. PROJECT SECTION (5 Subsections: Frontend, Backend, Full Stack, WordPress, Apps)
+       PROJECT SECTION (ONLY 5 Subsections, NO Projects Inside)
   ========================================================== -->
   <section id="projects" class="py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Portfolio & Solutions</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Featured Projects</h2>
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Project Categories</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Projects</h2>
         <p class="text-slate-400 text-sm sm:text-base mt-3">
-          Filter projects across 5 specialized categories: Frontend, Backend, Full Stack, WordPress, and Apps.
+          Five dedicated project subsections: Frontend, Backend, Full Stack, WordPress, and Apps.
         </p>
       </div>
 
-      <!-- 5 Subsection Filter Tabs -->
-      <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-12" id="project-tabs">
-        <button data-filter="all" class="project-tab active px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-sky-500 to-indigo-600 text-white shadow-lg shadow-sky-500/20 transition">
-          All Projects
-        </button>
-        <button data-filter="frontend" class="project-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition">
-          Frontend
-        </button>
-        <button data-filter="backend" class="project-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition">
-          Backend
-        </button>
-        <button data-filter="fullstack" class="project-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition">
-          Full Stack
-        </button>
-        <button data-filter="wordpress" class="project-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition">
-          WordPress
-        </button>
-        <button data-filter="apps" class="project-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition">
-          Apps
-        </button>
-      </div>
-
-      <!-- Projects Grid -->
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7" id="projects-grid">
+      <!-- 5 Subsections Grid (Empty of project items as requested) -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
         
-        <!-- 1. Frontend Project -->
-        <div class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between transition-all" data-category="frontend">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/30">Frontend</span>
-              <i class="fa-solid fa-utensils text-sky-400 text-lg"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-2">Mojadar Restaurant UI</h3>
-            <p class="text-slate-400 text-sm leading-relaxed mb-4">
-              Interactive digital menu, smooth food ordering interface, and responsive table reservation frontend platform.
-            </p>
-            <div class="flex flex-wrap gap-1.5 mb-6">
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300">HTML5</span>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300">CSS3</span>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300">JavaScript</span>
-            </div>
+        <!-- Subsection 1: Frontend -->
+        <div class="glass-card rounded-2xl p-6 min-h-[160px] flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold text-white">Frontend</h3>
+            <i class="fa-solid fa-code text-sky-400"></i>
           </div>
-          <a href="https://mojadarrestaurentbd.netlify.app" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl text-center text-xs font-semibold bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-300 transition">
-            Visit Live Website <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
-          </a>
+          <p class="text-xs text-slate-400 mt-4">Frontend Subsection</p>
         </div>
 
-        <!-- 2. Frontend Project -->
-        <div class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between transition-all" data-category="frontend">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/30">Frontend</span>
-              <i class="fa-solid fa-plane-departure text-sky-400 text-lg"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-2">WanderLuxe Travel Portal</h3>
-            <p class="text-slate-400 text-sm leading-relaxed mb-4">
-              Modern, aesthetic travel agency & tour booking landing experience with destination filters and interactive UI.
-            </p>
-            <div class="flex flex-wrap gap-1.5 mb-6">
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300">Tailwind</span>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300">JavaScript</span>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300">UI/UX</span>
-            </div>
+        <!-- Subsection 2: Backend -->
+        <div class="glass-card rounded-2xl p-6 min-h-[160px] flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold text-white">Backend</h3>
+            <i class="fa-solid fa-server text-indigo-400"></i>
           </div>
-          <a href="https://wanderluxeworld.netlify.app" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl text-center text-xs font-semibold bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-300 transition">
-            Visit Live Website <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
-          </a>
+          <p class="text-xs text-slate-400 mt-4">Backend Subsection</p>
         </div>
 
-        <!-- 3. Frontend Project -->
-        <div class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between transition-all" data-category="frontend">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/30">Frontend</span>
-              <i class="fa-solid fa-building text-sky-400 text-lg"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-2">NexusTech Corporate Site</h3>
-            <p class="text-slate-400 text-sm leading-relaxed mb-4">
-              High-converting, fast-loading corporate agency website built with clean semantic markup and modern animations.
-            </p>
-            <div class="flex flex-wrap gap-1.5 mb-6">
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300">HTML5</span>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300">Tailwind CSS</span>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300">SEO</span>
-            </div>
+        <!-- Subsection 3: Full Stack -->
+        <div class="glass-card rounded-2xl p-6 min-h-[160px] flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold text-white">Full Stack</h3>
+            <i class="fa-solid fa-layer-group text-teal-400"></i>
           </div>
-          <a href="https://nexustechsolutionsbd.netlify.app" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl text-center text-xs font-semibold bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-300 transition">
-            Visit Live Website <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
-          </a>
+          <p class="text-xs text-slate-400 mt-4">Full Stack Subsection</p>
         </div>
 
-        <!-- 4. Backend Project -->
-        <div class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between transition-all" data-category="backend">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-400/30">Backend</span>
-              <i class="fa-solid fa-database text-indigo-400 text-lg"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-2">RESTful Auth & Payment API</h3>
-            <p class="text-slate-400 text-sm leading-relaxed mb-4">
-              Scalable Node.js & Express backend engine featuring JWT role-based authentication, Stripe webhooks, and MySQL queries.
-            </p>
-            <div class="flex flex-wrap gap-1.5 mb-6">
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300">Node.js</span>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300">Express</span>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300">JWT / MySQL</span>
-            </div>
+        <!-- Subsection 4: WordPress -->
+        <div class="glass-card rounded-2xl p-6 min-h-[160px] flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold text-white">WordPress</h3>
+            <i class="fa-brands fa-wordpress text-blue-400 text-lg"></i>
           </div>
-          <a href="https://github.com/obaidsuad" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl text-center text-xs font-semibold bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/30 text-indigo-300 transition">
-            View Source on GitHub <i class="fa-brands fa-github ml-1"></i>
-          </a>
+          <p class="text-xs text-slate-400 mt-4">WordPress Subsection</p>
         </div>
 
-        <!-- 5. Full Stack Project -->
-        <div class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between transition-all" data-category="fullstack">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-teal-500/15 text-teal-300 border border-teal-400/30">Full Stack</span>
-              <i class="fa-solid fa-hospital text-teal-400 text-lg"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-2">MediCare Hospital System</h3>
-            <p class="text-slate-400 text-sm leading-relaxed mb-4">
-              End-to-end healthcare & patient appointment management web application deployed on Render with full backend logic.
-            </p>
-            <div class="flex flex-wrap gap-1.5 mb-6">
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300">Node.js</span>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300">Express</span>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300">Render Cloud</span>
-            </div>
+        <!-- Subsection 5: Apps -->
+        <div class="glass-card rounded-2xl p-6 min-h-[160px] flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold text-white">Apps</h3>
+            <i class="fa-solid fa-mobile-screen-button text-purple-400"></i>
           </div>
-          <a href="https://medicare-op4d.onrender.com" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl text-center text-xs font-semibold bg-teal-500/15 hover:bg-teal-500/25 border border-teal-400/30 text-teal-300 transition">
-            Visit Live Platform <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
-          </a>
-        </div>
-
-        <!-- 6. Full Stack Project -->
-        <div class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between transition-all" data-category="fullstack">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-teal-500/15 text-teal-300 border border-teal-400/30">Full Stack</span>
-              <i class="fa-solid fa-graduation-cap text-teal-400 text-lg"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-2">Horizon Educational Portal</h3>
-            <p class="text-slate-400 text-sm leading-relaxed mb-4">
-              Smart school and college management portal with student dashboards, notices, and academic resources.
-            </p>
-            <div class="flex flex-wrap gap-1.5 mb-6">
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300">Full Stack</span>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300">PHP / MySQL</span>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300">JS</span>
-            </div>
-          </div>
-          <a href="https://horizonintsclandclg.netlify.app" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl text-center text-xs font-semibold bg-teal-500/15 hover:bg-teal-500/25 border border-teal-400/30 text-teal-300 transition">
-            Visit Live Portal <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
-          </a>
-        </div>
-
-        <!-- 7. WordPress Project -->
-        <div class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between transition-all" data-category="wordpress">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-blue-500/15 text-blue-300 border border-blue-400/30">WordPress</span>
-              <i class="fa-brands fa-wordpress text-blue-400 text-lg"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-2">ShopMart WooCommerce Store</h3>
-            <p class="text-slate-400 text-sm leading-relaxed mb-4">
-              Custom WordPress & WooCommerce e-commerce store with Elementor Pro design, speed optimization, and local payment setup.
-            </p>
-            <div class="flex flex-wrap gap-1.5 mb-6">
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300">WordPress</span>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300">WooCommerce</span>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300">Elementor</span>
-            </div>
-          </div>
-          <a href="https://www.fiverr.com/s/Bbw88k7" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl text-center text-xs font-semibold bg-blue-500/15 hover:bg-blue-500/25 border border-blue-400/30 text-blue-300 transition">
-            Order WordPress Site <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
-          </a>
-        </div>
-
-        <!-- 8. Apps Project -->
-        <div class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between transition-all" data-category="apps">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-purple-500/15 text-purple-300 border border-purple-400/30">Apps</span>
-              <i class="fa-solid fa-mobile-screen-button text-purple-400 text-lg"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-2">LuxeStay Booking Web App</h3>
-            <p class="text-slate-400 text-sm leading-relaxed mb-4">
-              Progressive Web App (PWA) for hotel room booking with real-time availability, user dashboard, and instant checkout.
-            </p>
-            <div class="flex flex-wrap gap-1.5 mb-6">
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300">React PWA</span>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300">Node.js</span>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300">Cloud API</span>
-            </div>
-          </div>
-          <a href="https://github.com/obaidsuad" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl text-center text-xs font-semibold bg-purple-500/15 hover:bg-purple-500/25 border border-purple-400/30 text-purple-300 transition">
-            Explore App Repo <i class="fa-brands fa-github ml-1"></i>
-          </a>
+          <p class="text-xs text-slate-400 mt-4">Apps Subsection</p>
         </div>
 
       </div>
@@ -774,7 +626,7 @@
   </section>
 
   <!-- =========================================================
-       7. DEDICATED CV SECTION (Tap to View + Multi-Format Download)
+       DEDICATED CV SECTION (Detailed, Modern, No Projects, Multi-Format Download)
   ========================================================== -->
   <section id="cv-section" class="py-20">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -785,10 +637,10 @@
           Curriculum Vitae
         </span>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
-          Interactive Modern CV
+          Modern Detailed CV
         </h2>
         <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mt-3 mb-8">
-          Tap below to inspect my complete Full Stack Developer resume or download it directly in PDF, TXT, or HTML formats.
+          Tap below to view my detailed modern CV or download it in PDF, TXT, or HTML formats.
         </p>
 
         <div class="flex flex-wrap justify-center gap-4">
@@ -812,9 +664,9 @@
     </div>
   </section>
 
-  <!-- CV Preview Modal -->
+  <!-- Detailed Modern CV Preview Modal (No Projects Included) -->
   <div id="cv-modal" class="fixed inset-0 z-[9000] hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-[#0d1426] border border-sky-400/30 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+    <div class="bg-[#0d1426] border border-sky-400/30 rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl">
       
       <!-- Modal Top Controls (No Print) -->
       <div class="no-print sticky top-0 z-10 bg-[#0d1426]/95 backdrop-blur-md px-6 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
@@ -834,60 +686,93 @@
         </button>
       </div>
 
-      <!-- Printable Modern CV Content -->
-      <div id="cv-printable-area" class="p-6 sm:p-10 space-y-6 text-slate-200">
-        <div class="border-b border-white/15 pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <!-- Detailed Modern CV Content -->
+      <div id="cv-printable-area" class="p-6 sm:p-10 space-y-7 text-slate-200">
+        
+        <!-- Header Banner -->
+        <div class="rounded-2xl bg-gradient-to-r from-sky-500/15 via-indigo-500/15 to-teal-500/15 border border-white/10 p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div>
-            <h2 class="text-3xl font-extrabold text-white">Obaid Hasan Suad</h2>
-            <p class="text-sky-400 font-semibold text-sm mt-1">Full Stack Web Developer & Founder of StackFusion</p>
+            <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Curriculum Vitae</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Obaid Hasan Suad</h2>
+            <p class="text-sky-300 font-semibold text-sm sm:text-base mt-1">Full stack web developer • StackFusion</p>
           </div>
-          <div class="text-xs space-y-1 text-slate-300 font-mono">
-            <p>Gmail: workofficiallyfor@gmail.com</p>
-            <p>WhatsApp: 01406164937</p>
-            <p>GitHub: github.com/obaidsuad</p>
-            <p>Fiverr: fiverr.com/s/Bbw88k7</p>
+          <div class="text-xs space-y-1.5 text-slate-300 font-mono bg-slate-950/50 p-4 rounded-xl border border-white/10">
+            <p><strong class="text-sky-400">Gmail:</strong> workofficiallyfor@gmail.com</p>
+            <p><strong class="text-emerald-400">WhatsApp:</strong> 01406164937</p>
+            <p><strong class="text-sky-400">LinkedIn:</strong> linkedin.com/in/obaid-hasan-suad-46aa6b37a</p>
+            <p><strong class="text-blue-400">Facebook:</strong> facebook.com/share/19dFMCnGCX/</p>
+            <p><strong class="text-teal-400">GitHub:</strong> github.com/obaidsuad</p>
+            <p><strong class="text-emerald-300">Fiverr:</strong> fiverr.com/s/Bbw88k7</p>
           </div>
         </div>
 
+        <!-- Career Objective & Executive Summary -->
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+            <h3 class="text-xs font-mono uppercase tracking-wider text-sky-400 mb-2.5">Executive Profile</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Detail-oriented and results-driven Full Stack Web Developer experienced in architecting modern, high-speed, and secure web applications. Skilled across responsive UI engineering, scalable backend APIs, relational/NoSQL databases, CMS customization, and cloud deployment.
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+            <h3 class="text-xs font-mono uppercase tracking-wider text-indigo-400 mb-2.5">Core Strengths & Engineering Approach</h3>
+            <ul class="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+              <li>Clean, modular, and maintainable code architecture</li>
+              <li>Mobile-first responsive design with smooth interactions</li>
+              <li>RESTful & GraphQL API design with secure authentication</li>
+              <li>Performance tuning, SEO readiness, and cloud CI/CD</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Detailed Technical Matrix -->
         <div>
-          <h3 class="text-sm font-mono uppercase tracking-wider text-sky-400 mb-2">Professional Summary</h3>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Results-driven Full Stack Web Developer specializing in building modern, responsive, and scalable web applications. Experienced in end-to-end development from interactive UI/UX design to backend API engineering, database management, WordPress customization, and cloud deployment.
-          </p>
+          <h3 class="text-xs font-mono uppercase tracking-wider text-sky-400 mb-3">Detailed Technical Competencies</h3>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <h4 class="text-xs font-bold uppercase text-sky-300 mb-2">Frontend Engineering</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">HTML5, CSS3, SASS, JavaScript (ES6+), TypeScript, React.js, Next.js, Vue.js, Tailwind CSS, Bootstrap 5, Redux, Zustand</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <h4 class="text-xs font-bold uppercase text-indigo-300 mb-2">Backend & APIs</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">Node.js, Express.js, PHP, Laravel, Python, Django, RESTful APIs, GraphQL, JWT, OAuth, Webhooks, Payment Gateways</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <h4 class="text-xs font-bold uppercase text-teal-300 mb-2">Databases</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">MySQL, PostgreSQL, MongoDB, Schema Design, Indexing, Query Optimization, Cloud Database Management</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <h4 class="text-xs font-bold uppercase text-purple-300 mb-2">Deployment & CMS</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">Vercel, Netlify, Render, AWS (EC2/S3), Docker, Git, GitHub, cPanel, WordPress, WooCommerce, Cloudflare, SEO</p>
+            </div>
+          </div>
         </div>
 
-        <div class="grid sm:grid-cols-3 gap-4">
-          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
-            <h4 class="text-xs font-mono uppercase text-sky-300 mb-2">Frontend</h4>
-            <p class="text-xs text-slate-300 leading-relaxed">HTML5, CSS3, SASS, JavaScript (ES6+), React.js, Next.js, Vue.js, Tailwind CSS, Bootstrap 5</p>
-          </div>
-          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
-            <h4 class="text-xs font-mono uppercase text-indigo-300 mb-2">Backend</h4>
-            <p class="text-xs text-slate-300 leading-relaxed">Node.js, Express.js, PHP, Laravel, Python, Django, MySQL, PostgreSQL, MongoDB, REST APIs</p>
-          </div>
-          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
-            <h4 class="text-xs font-mono uppercase text-teal-300 mb-2">Deployment & CMS</h4>
-            <p class="text-xs text-slate-300 leading-relaxed">Vercel, Netlify, Render, AWS, Git, GitHub, cPanel, WordPress, WooCommerce, SEO</p>
+        <!-- Service Domains & Professional Focus -->
+        <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+          <h3 class="text-xs font-mono uppercase tracking-wider text-teal-400 mb-3">Specialization & Delivery Scope</h3>
+          <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs text-slate-300">
+            <div class="p-3 rounded-lg bg-slate-900/60 border border-white/5">
+              <strong class="text-white block mb-1">Custom Web Applications</strong>
+              End-to-end full-stack systems with dashboards, role access, and real-time data.
+            </div>
+            <div class="p-3 rounded-lg bg-slate-900/60 border border-white/5">
+              <strong class="text-white block mb-1">API & Database Systems</strong>
+              Secure backend services, third-party integrations, and reliable data storage.
+            </div>
+            <div class="p-3 rounded-lg bg-slate-900/60 border border-white/5">
+              <strong class="text-white block mb-1">WordPress & Web Apps</strong>
+              Custom WordPress themes/stores, PWAs, and production cloud deployment.
+            </div>
           </div>
         </div>
 
-        <div>
-          <h3 class="text-sm font-mono uppercase tracking-wider text-sky-400 mb-2">Key Live Projects</h3>
-          <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc list-inside">
-            <li><strong>StackFusion Agency Portfolio:</strong> stackfusionbd.vercel.app</li>
-            <li><strong>MediCare Hospital Web App:</strong> medicare-op4d.onrender.com</li>
-            <li><strong>Mojadar Restaurant Platform:</strong> mojadarrestaurentbd.netlify.app</li>
-            <li><strong>WanderLuxe Travel Portal:</strong> wanderluxeworld.netlify.app</li>
-            <li><strong>Horizon Educational Portal:</strong> horizonintsclandclg.netlify.app</li>
-          </ul>
-        </div>
       </div>
-
     </div>
   </div>
 
   <!-- =========================================================
-       5. 10 FAQs WITH ANSWERS (Interactive Accordion)
+       10 FAQs WITH ANSWERS (Interactive Accordion)
   ========================================================== -->
   <section id="faq" class="py-20">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1012,7 +897,7 @@
   </section>
 
   <!-- =========================================================
-       4. CONTACT SECTION (Strictly ONLY Gmail, WhatsApp, LinkedIn, Facebook)
+       CONTACT SECTION (Strictly ONLY Gmail, WhatsApp, LinkedIn, Facebook)
   ========================================================== -->
   <section id="contact" class="py-20">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1087,9 +972,11 @@
   ========================================================== -->
   <footer class="border-t border-white/10 bg-[#040711] py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-3">
-        <span class="font-fancy text-lg font-bold text-gradient">StackFusion</span>
-        <span class="text-slate-600">|</span>
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+        <span class="text-lg font-extrabold brand-attractive">StackFusion</span>
+        <span class="hidden sm:inline text-slate-600">|</span>
+        <span class="text-xs text-sky-300/90 font-medium">Full stack web developer</span>
+        <span class="hidden sm:inline text-slate-600">|</span>
         <span class="text-xs text-slate-400">© 2026 Obaid Hasan Suad. All Rights Reserved.</span>
       </div>
 
@@ -1142,35 +1029,7 @@
       mobileMenu.classList.toggle('hidden');
     });
 
-    // 4. Project Subsection Tabs Filtering (Frontend, Backend, Full Stack, WordPress, Apps)
-    const projectTabs = document.querySelectorAll('.project-tab');
-    const projectCards = document.querySelectorAll('.project-card');
-
-    projectTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        // Reset active button styles
-        projectTabs.forEach(btn => {
-          btn.classList.remove('bg-gradient-to-r', 'from-sky-500', 'to-indigo-600', 'text-white', 'shadow-lg', 'shadow-sky-500/20');
-          btn.classList.add('bg-white/5', 'border', 'border-white/10', 'text-slate-300');
-        });
-
-        // Set clicked button active
-        tab.classList.remove('bg-white/5', 'border', 'border-white/10', 'text-slate-300');
-        tab.classList.add('bg-gradient-to-r', 'from-sky-500', 'to-indigo-600', 'text-white', 'shadow-lg', 'shadow-sky-500/20');
-
-        const filter = tab.getAttribute('data-filter');
-
-        projectCards.forEach(card => {
-          if (filter === 'all' || card.getAttribute('data-category') === filter) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
-        });
-      });
-    });
-
-    // 5. FAQ Accordion Logic
+    // 4. FAQ Accordion Logic
     const faqButtons = document.querySelectorAll('.faq-btn');
     faqButtons.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1189,7 +1048,7 @@
       });
     });
 
-    // 6. CV Modal & Multi-Format Download Functions (PDF, TXT, HTML)
+    // 5. CV Modal & Multi-Format Download Functions (PDF, TXT, HTML — No Projects)
     const cvModal = document.getElementById('cv-modal');
 
     function openCvModal() {
@@ -1209,35 +1068,35 @@
 
     function downloadCvTxt() {
       const cvText = `OBAID HASAN SUAD
-Full Stack Web Developer & Founder of StackFusion
+Full stack web developer • StackFusion
 ------------------------------------------------------------
-Contact:
+Contact Information:
 - Gmail: workofficiallyfor@gmail.com
 - WhatsApp: 01406164937
 - LinkedIn: https://www.linkedin.com/in/obaid-hasan-suad-46aa6b37a
 - Facebook: https://www.facebook.com/share/19dFMCnGCX/
-- Fiverr: https://www.fiverr.com/s/Bbw88k7
 - GitHub: https://github.com/obaidsuad
+- Fiverr: https://www.fiverr.com/s/Bbw88k7
 
-PROFESSIONAL SUMMARY:
-I am a passionate Full Stack Web Developer dedicated to crafting modern, responsive, and high-performance web applications. From interactive user interfaces to secure server-side architectures and databases, I engineer complete end-to-end digital solutions.
+EXECUTIVE PROFILE:
+Detail-oriented and results-driven Full Stack Web Developer experienced in architecting modern, high-speed, and secure web applications. Skilled across responsive UI engineering, scalable backend APIs, relational/NoSQL databases, CMS customization, and cloud deployment.
 
-TECHNICAL SKILLS:
-- Frontend: HTML5, CSS3, SASS, JavaScript (ES6+), React.js, Next.js, Vue.js, Tailwind CSS, Bootstrap 5
-- Backend: Node.js, Express.js, PHP, Laravel, Python, Django, MySQL, PostgreSQL, MongoDB, RESTful APIs
-- Deployment: Vercel, Netlify, Render, AWS, Git, GitHub, cPanel, WordPress, WooCommerce, SEO
+CORE STRENGTHS:
+- Clean, modular, and maintainable code architecture
+- Mobile-first responsive design with smooth interactions
+- RESTful & GraphQL API design with secure authentication
+- Performance tuning, SEO readiness, and cloud CI/CD
 
-KEY LIVE PROJECTS:
-- StackFusion Portfolio: https://stackfusionbd.vercel.app
-- MediCare Hospital System: https://medicare-op4d.onrender.com
-- Mojadar Restaurant UI: https://mojadarrestaurentbd.netlify.app
-- WanderLuxe Travel Portal: https://wanderluxeworld.netlify.app
-- Horizon Educational Portal: https://horizonintsclandclg.netlify.app
+DETAILED TECHNICAL COMPETENCIES:
+- Frontend Engineering: HTML5, CSS3, SASS, JavaScript (ES6+), TypeScript, React.js, Next.js, Vue.js, Tailwind CSS, Bootstrap 5, Redux, Zustand
+- Backend & APIs: Node.js, Express.js, PHP, Laravel, Python, Django, RESTful APIs, GraphQL, JWT, OAuth, Webhooks, Payment Gateways
+- Databases: MySQL, PostgreSQL, MongoDB, Schema Design, Indexing, Query Optimization, Cloud Database Management
+- Deployment & CMS: Vercel, Netlify, Render, AWS (EC2/S3), Docker, Git, GitHub, cPanel, WordPress, WooCommerce, Cloudflare, SEO
 `;
       const blob = new Blob([cvText], { type: 'text/plain;charset=utf-8' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
-      link.download = 'Obaid_Hasan_Suad_CV.txt';
+      link.download = 'Obaid_Hasan_Suad_Modern_CV.txt';
       link.click();
     }
 
@@ -1248,34 +1107,52 @@ KEY LIVE PROJECTS:
 <meta charset="UTF-8">
 <title>Obaid Hasan Suad - Modern CV</title>
 <style>
-  body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; color: #1e293b; line-height: 1.6; }
-  h1 { color: #0284c7; margin-bottom: 4px; }
-  .subtitle { font-weight: bold; color: #475569; margin-bottom: 20px; }
-  .section { margin-top: 24px; border-top: 1px solid #cbd5e1; padding-top: 14px; }
-  h2 { font-size: 16px; text-transform: uppercase; color: #0f172a; letter-spacing: 1px; }
+  body { font-family: 'Plus Jakarta Sans', Arial, sans-serif; max-width: 860px; margin: 40px auto; padding: 28px; color: #1e293b; line-height: 1.65; background: #f8fafc; }
+  .card { background: #ffffff; padding: 32px; border-radius: 16px; box-shadow: 0 10px 30px rgba(15,23,42,0.08); }
+  h1 { color: #0284c7; margin: 0 0 6px 0; font-size: 30px; }
+  .role { font-weight: 700; color: #4f46e5; margin-bottom: 16px; }
+  .contact { font-size: 13px; color: #334155; background: #f1f5f9; padding: 14px; border-radius: 10px; }
+  .section { margin-top: 24px; border-top: 1px solid #e2e8f0; padding-top: 16px; }
+  h2 { font-size: 14px; text-transform: uppercase; color: #0f172a; letter-spacing: 1px; margin-bottom: 10px; }
+  ul { margin: 8px 0 0 20px; }
 </style>
 </head>
 <body>
-  <h1>Obaid Hasan Suad</h1>
-  <div class="subtitle">Full Stack Web Developer & Founder of StackFusion</div>
-  <p><strong>Gmail:</strong> workofficiallyfor@gmail.com | <strong>WhatsApp:</strong> 01406164937<br>
-  <strong>GitHub:</strong> https://github.com/obaidsuad | <strong>Fiverr:</strong> https://www.fiverr.com/s/Bbw88k7</p>
-  <div class="section">
-    <h2>Professional Summary</h2>
-    <p>Results-driven Full Stack Web Developer specializing in building modern, responsive, and scalable web applications from UI/UX design to backend API engineering and cloud deployment.</p>
-  </div>
-  <div class="section">
-    <h2>Technical Skills</h2>
-    <p><strong>Frontend:</strong> HTML5, CSS3, SASS, JavaScript (ES6+), React.js, Next.js, Vue.js, Tailwind CSS, Bootstrap</p>
-    <p><strong>Backend:</strong> Node.js, Express.js, PHP, Laravel, Python, Django, MySQL, PostgreSQL, MongoDB, REST APIs</p>
-    <p><strong>Deployment & CMS:</strong> Vercel, Netlify, Render, AWS, Git, GitHub, cPanel, WordPress, WooCommerce</p>
+  <div class="card">
+    <h1>Obaid Hasan Suad</h1>
+    <div class="role">Full stack web developer • StackFusion</div>
+    <div class="contact">
+      <strong>Gmail:</strong> workofficiallyfor@gmail.com | <strong>WhatsApp:</strong> 01406164937<br>
+      <strong>LinkedIn:</strong> https://www.linkedin.com/in/obaid-hasan-suad-46aa6b37a | <strong>Facebook:</strong> https://www.facebook.com/share/19dFMCnGCX/<br>
+      <strong>GitHub:</strong> https://github.com/obaidsuad | <strong>Fiverr:</strong> https://www.fiverr.com/s/Bbw88k7
+    </div>
+    <div class="section">
+      <h2>Executive Profile</h2>
+      <p>Detail-oriented and results-driven Full Stack Web Developer experienced in architecting modern, high-speed, and secure web applications across responsive UI engineering, scalable backend APIs, databases, CMS customization, and cloud deployment.</p>
+    </div>
+    <div class="section">
+      <h2>Core Strengths</h2>
+      <ul>
+        <li>Clean, modular, and maintainable code architecture</li>
+        <li>Mobile-first responsive design with smooth interactions</li>
+        <li>RESTful & GraphQL API design with secure authentication</li>
+        <li>Performance tuning, SEO readiness, and cloud CI/CD</li>
+      </ul>
+    </div>
+    <div class="section">
+      <h2>Detailed Technical Competencies</h2>
+      <p><strong>Frontend Engineering:</strong> HTML5, CSS3, SASS, JavaScript (ES6+), TypeScript, React.js, Next.js, Vue.js, Tailwind CSS, Bootstrap 5, Redux, Zustand</p>
+      <p><strong>Backend & APIs:</strong> Node.js, Express.js, PHP, Laravel, Python, Django, RESTful APIs, GraphQL, JWT, OAuth, Webhooks, Payment Gateways</p>
+      <p><strong>Databases:</strong> MySQL, PostgreSQL, MongoDB, Schema Design, Indexing, Query Optimization, Cloud Database Management</p>
+      <p><strong>Deployment & CMS:</strong> Vercel, Netlify, Render, AWS (EC2/S3), Docker, Git, GitHub, cPanel, WordPress, WooCommerce, Cloudflare, SEO</p>
+    </div>
   </div>
 </body>
 </html>`;
       const blob = new Blob([cvHtmlContent], { type: 'text/html;charset=utf-8' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
-      link.download = 'Obaid_Hasan_Suad_CV.html';
+      link.download = 'Obaid_Hasan_Suad_Modern_CV.html';
       link.click();
     }
   </script>
