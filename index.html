@@ -87,6 +87,12 @@
       50% { transform: rotate(8deg) translateX(8px); }
     }
 
+    @keyframes waveCuteArm {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-22deg); }
+      75% { transform: rotate(14deg); }
+    }
+
     @keyframes blinkEyes {
       0%, 90%, 100% { transform: scaleY(1); }
       95% { transform: scaleY(0.1); }
@@ -103,7 +109,7 @@
     }
 
     .robot-float {
-      animation: floatRobot 2s ease-in-out infinite;
+      animation: floatRobot 2.2s ease-in-out infinite;
     }
 
     .robot-arm-point {
@@ -111,9 +117,14 @@
       animation: pointHand 0.9s ease-in-out infinite;
     }
 
+    .cute-bot-wave {
+      transform-origin: 106px 76px;
+      animation: waveCuteArm 1.4s ease-in-out infinite;
+    }
+
     .robot-eye {
       transform-origin: center;
-      animation: blinkEyes 2.5s infinite;
+      animation: blinkEyes 2.6s infinite;
     }
 
     .welcome-title-anim {
@@ -122,6 +133,14 @@
 
     .loader-bar-fill {
       animation: progressFill 3s linear forwards;
+    }
+
+    /* Section Highlight Pulse When Robot Explains It */
+    .bot-focus-highlight {
+      outline: 2px solid rgba(56, 189, 248, 0.65);
+      box-shadow: 0 0 35px rgba(56, 189, 248, 0.22);
+      border-radius: 24px;
+      transition: all 0.35s ease;
     }
 
     /* Global Click / Tap Ripple Effect */
@@ -238,10 +257,8 @@
           <!-- Right Functional Pointing Arm (Points to StackFusion Name) -->
           <g class="robot-arm-point">
             <rect x="136" y="108" width="54" height="16" rx="8" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
-            <!-- Mechanical Hand & Pointing Finger -->
             <circle cx="192" cy="116" r="10" fill="#2dd4bf"/>
             <rect x="196" y="111" width="18" height="7" rx="3.5" fill="#ffffff"/>
-            <!-- Energy Spark from Finger -->
             <circle cx="216" cy="114.5" r="3" fill="#38bdf8">
               <animate attributeName="r" values="2;5;2" dur="0.6s" repeatCount="indefinite"/>
               <animate attributeName="opacity" values="1;0.2;1" dur="0.6s" repeatCount="indefinite"/>
@@ -323,6 +340,9 @@
 
       <!-- Action Buttons -->
       <div class="hidden sm:flex items-center gap-3">
+        <button onclick="botExplainTopic('cv')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-teal-500/15 hover:bg-teal-500/25 border border-teal-400/30 text-teal-300 transition">
+          <i class="fa-solid fa-robot mr-1"></i> Ask Robot
+        </button>
         <a href="#cv-section" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 transition">
           <i class="fa-solid fa-file-lines text-sky-400 mr-1.5"></i> View CV
         </a>
@@ -992,6 +1012,112 @@
   </footer>
 
   <!-- =========================================================
+       FUNCTIONAL CUTE ROBOT GUIDE (Explains What Is Where, Meaning, Function & How To Use)
+  ========================================================== -->
+  <!-- Re-open Pill Button (Shown when minimized) -->
+  <button id="cute-bot-reopen" onclick="toggleCuteBot(true)" class="no-print hidden fixed bottom-5 right-5 z-[8500] px-4 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white shadow-2xl shadow-sky-500/30 border border-sky-300/40 flex items-center gap-2.5 text-xs sm:text-sm font-bold hover:scale-105 transition">
+    <span class="w-2.5 h-2.5 rounded-full bg-teal-300 animate-ping"></span>
+    <span>Mochi Bot (Guide)</span>
+  </button>
+
+  <!-- Main Cute Robot Guide Container -->
+  <div id="cute-bot-widget" class="no-print fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[8500] max-w-sm w-[calc(100vw-2rem)] sm:w-[370px] flex flex-col items-end gap-3">
+    
+    <!-- Speech & Explanation Bubble -->
+    <div id="cute-bot-bubble" class="w-full rounded-2xl bg-[#0b1224]/95 backdrop-blur-xl border border-sky-400/35 shadow-2xl shadow-black/60 p-4 text-slate-200 transition-all">
+      
+      <!-- Top Header -->
+      <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-white/10">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md text-[10px] font-mono uppercase bg-sky-500/20 text-sky-300 border border-sky-400/30">
+            Mochi • Smart Guide
+          </span>
+          <span id="bot-step-badge" class="text-[11px] font-mono text-slate-400">1 / 6</span>
+        </div>
+        <button onclick="toggleCuteBot(false)" title="Minimize Robot" class="w-6 h-6 rounded-lg bg-white/5 hover:bg-rose-500/25 text-slate-400 hover:text-rose-300 flex items-center justify-center text-xs transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Explanation Body -->
+      <h4 id="bot-topic-title" class="text-sm font-extrabold text-white mb-1.5 flex items-center gap-1.5">
+        <i class="fa-solid fa-sparkles text-teal-400 text-xs"></i>
+        <span>Welcome & Website Overview</span>
+      </h4>
+      <p id="bot-explanation-text" class="text-xs leading-relaxed text-slate-300 mb-2.5">
+        Hi! I'm Mochi! This website belongs to Obaid Hasan Suad (Full stack web developer). Here you can learn about his profile, check skills, browse 5 project categories, view/download his CV, read 10 FAQs, and contact him directly.
+      </p>
+      <div id="bot-howto-box" class="p-2.5 rounded-xl bg-sky-500/10 border border-sky-400/20 text-[11px] text-sky-200 leading-relaxed mb-3">
+        <strong class="text-sky-300">How to use:</strong> Click "Next Explain" below or tap any topic chip to jump to a section and hear what it means and what to do!
+      </div>
+
+      <!-- Quick Topic Chips -->
+      <div class="flex flex-wrap gap-1.5 mb-3">
+        <button onclick="botExplainTopic('about')" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-white/5 hover:bg-sky-500/20 border border-white/10 text-slate-200 transition">About</button>
+        <button onclick="botExplainTopic('skills')" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-white/5 hover:bg-sky-500/20 border border-white/10 text-slate-200 transition">Skills</button>
+        <button onclick="botExplainTopic('projects')" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-white/5 hover:bg-sky-500/20 border border-white/10 text-slate-200 transition">Projects</button>
+        <button onclick="botExplainTopic('cv')" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-white/5 hover:bg-sky-500/20 border border-white/10 text-slate-200 transition">CV</button>
+        <button onclick="botExplainTopic('faq')" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-white/5 hover:bg-sky-500/20 border border-white/10 text-slate-200 transition">FAQ</button>
+        <button onclick="botExplainTopic('contact')" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-white/5 hover:bg-sky-500/20 border border-white/10 text-slate-200 transition">Contact</button>
+      </div>
+
+      <!-- Prev / Next Navigation Controls -->
+      <div class="flex items-center justify-between gap-2">
+        <button onclick="botPrevStep()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition flex items-center gap-1">
+          <i class="fa-solid fa-chevron-left text-[10px]"></i> Prev
+        </button>
+        <button onclick="botNextStep()" class="flex-1 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white shadow-md shadow-sky-500/20 transition flex items-center justify-center gap-1.5">
+          <span>Next Explain</span> <i class="fa-solid fa-chevron-right text-[10px]"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Cute Floating Robot Character -->
+    <button onclick="botNextStep()" title="Click Mochi to explain the next section!" class="robot-float group relative cursor-pointer focus:outline-none">
+      <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-sky-500/25 via-indigo-500/20 to-teal-500/20 backdrop-blur-xl border border-sky-400/45 shadow-xl shadow-sky-500/20 flex items-center justify-center group-hover:scale-105 transition-transform">
+        <svg width="72" height="72" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cuteBotGrad" x1="15" y1="15" x2="105" y2="105" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#818cf8"/>
+            </linearGradient>
+          </defs>
+          <!-- Cute Antenna -->
+          <line x1="60" y1="22" x2="60" y2="9" stroke="#2dd4bf" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="60" cy="8" r="5" fill="#f472b6">
+            <animate attributeName="opacity" values="1;0.4;1" dur="1s" repeatCount="indefinite"/>
+          </circle>
+          <!-- Round Cute Head -->
+          <rect x="26" y="22" width="68" height="52" rx="22" fill="url(#cuteBotGrad)" stroke="#e0f2fe" stroke-width="2"/>
+          <!-- Dark Screen -->
+          <rect x="34" y="30" width="52" height="36" rx="14" fill="#090d1a"/>
+          <!-- Cute Big Blinking Eyes -->
+          <circle class="robot-eye" cx="48" cy="46" r="5.5" fill="#38bdf8"/>
+          <circle class="robot-eye" cx="72" cy="46" r="5.5" fill="#38bdf8"/>
+          <!-- Eye Sparkles -->
+          <circle cx="46.5" cy="44.2" r="1.8" fill="#ffffff"/>
+          <circle cx="70.5" cy="44.2" r="1.8" fill="#ffffff"/>
+          <!-- Rosy Cheeks -->
+          <ellipse cx="41" cy="54" rx="4" ry="2.2" fill="#fb7185" opacity="0.75"/>
+          <ellipse cx="79" cy="54" rx="4" ry="2.2" fill="#fb7185" opacity="0.75"/>
+          <!-- Cute Smile -->
+          <path d="M54 55 Q60 60 66 55" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <!-- Cute Mini Body -->
+          <rect x="38" y="76" width="44" height="28" rx="12" fill="url(#cuteBotGrad)" stroke="#e0f2fe" stroke-width="1.8"/>
+          <circle cx="60" cy="90" r="5" fill="#2dd4bf"/>
+          <!-- Waving Right Arm -->
+          <g class="cute-bot-wave">
+            <rect x="84" y="78" width="18" height="8" rx="4" fill="#2dd4bf"/>
+          </g>
+          <!-- Left Arm -->
+          <rect x="18" y="82" width="18" height="8" rx="4" fill="#818cf8"/>
+        </svg>
+      </div>
+    </button>
+
+  </div>
+
+  <!-- =========================================================
        JAVASCRIPT FUNCTIONALITY
   ========================================================== -->
   <script>
@@ -1154,6 +1280,106 @@ DETAILED TECHNICAL COMPETENCIES:
       link.href = URL.createObjectURL(blob);
       link.download = 'Obaid_Hasan_Suad_Modern_CV.html';
       link.click();
+    }
+
+    // 6. Functional Cute Robot Guide Logic (Explains What Is Where, Meaning, Function & How To Use)
+    const botTourSteps = [
+      {
+        key: 'about',
+        sectionId: 'about',
+        title: 'About Section — Developer Identity',
+        meaning: 'This section introduces Obaid Hasan Suad and explains his role as a Full stack web developer under StackFusion.',
+        howto: 'Read the 3-line bio to understand his core mission, or click Fiverr / GitHub links right below to visit his profiles.'
+      },
+      {
+        key: 'skills',
+        sectionId: 'skills',
+        title: 'Skills Section — 3 Technical Subsections',
+        meaning: 'Divided into Frontend (user interface & browser code), Backend (servers, APIs & databases), and Deployment (hosting, Git & cloud setup).',
+        howto: 'Scan each box to see the exact technologies used to build complete websites from start to launch.'
+      },
+      {
+        key: 'projects',
+        sectionId: 'projects',
+        title: 'Projects Section — 5 Dedicated Subsections',
+        meaning: 'Organizes project categories into 5 subsections: Frontend, Backend, Full Stack, WordPress, and Apps.',
+        howto: 'These 5 subsections are structured as clean category containers ready for your future organization.'
+      },
+      {
+        key: 'cv',
+        sectionId: 'cv-section',
+        title: 'CV Section — View & Multi-Format Download',
+        meaning: 'Holds Obaid Hasan Suad’s detailed modern CV without project clutter, with export options in PDF, TXT, and HTML.',
+        howto: 'Tap "Tap to View Modern CV" to read the full CV in a popup, or click PDF / TXT / HTML to download it directly.'
+      },
+      {
+        key: 'faq',
+        sectionId: 'faq',
+        title: 'FAQ Section — 10 Common Questions',
+        meaning: 'Answers 10 key questions about timeline, responsiveness, hosting, SEO, source code, payments, support, and ordering.',
+        howto: 'Tap any question bar to expand its answer and tap again to collapse it.'
+      },
+      {
+        key: 'contact',
+        sectionId: 'contact',
+        title: 'Contact Section — Official Direct Channels',
+        meaning: 'Provides direct reach-out options exclusively via Gmail, WhatsApp, LinkedIn, and Facebook.',
+        howto: 'Tap any of the 4 cards to send an email, open WhatsApp chat, or visit the LinkedIn / Facebook profile.'
+      }
+    ];
+
+    let currentBotIndex = 0;
+    let lastHighlightedEl = null;
+
+    function renderBotStep(index, shouldScroll = true) {
+      currentBotIndex = (index + botTourSteps.length) % botTourSteps.length;
+      const step = botTourSteps[currentBotIndex];
+
+      document.getElementById('bot-step-badge').textContent = `${currentBotIndex + 1} / ${botTourSteps.length}`;
+      document.getElementById('bot-topic-title').innerHTML = `<i class="fa-solid fa-sparkles text-teal-400 text-xs"></i><span>${step.title}</span>`;
+      document.getElementById('bot-explanation-text').textContent = step.meaning;
+      document.getElementById('bot-howto-box').innerHTML = `<strong class="text-sky-300">How to use:</strong> ${step.howto}`;
+
+      if (lastHighlightedEl) {
+        lastHighlightedEl.classList.remove('bot-focus-highlight');
+      }
+
+      const targetSection = document.getElementById(step.sectionId);
+      if (targetSection) {
+        targetSection.classList.add('bot-focus-highlight');
+        lastHighlightedEl = targetSection;
+
+        if (shouldScroll) {
+          targetSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    }
+
+    function botNextStep() {
+      renderBotStep(currentBotIndex + 1, true);
+    }
+
+    function botPrevStep() {
+      renderBotStep(currentBotIndex - 1, true);
+    }
+
+    function botExplainTopic(key) {
+      const idx = botTourSteps.findIndex(item => item.key === key);
+      if (idx !== -1) {
+        renderBotStep(idx, true);
+      }
+    }
+
+    function toggleCuteBot(show) {
+      const widget = document.getElementById('cute-bot-widget');
+      const reopenBtn = document.getElementById('cute-bot-reopen');
+      if (show) {
+        widget.classList.remove('hidden');
+        reopenBtn.classList.add('hidden');
+      } else {
+        widget.classList.add('hidden');
+        reopenBtn.classList.remove('hidden');
+      }
     }
   </script>
 </body>
