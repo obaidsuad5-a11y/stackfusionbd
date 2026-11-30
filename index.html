@@ -4,15 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>StackFusion | Obaid Hasan Suad — Full Stack Web Developer</title>
-  
+
+  <!-- SEO & Open Graph Meta Tags -->
+  <meta name="description" content="StackFusion by Obaid Hasan Suad — Full stack web developer building modern frontend UIs, scalable backend APIs, full-stack apps, WordPress solutions, and cloud deployments." />
+  <meta name="keywords" content="StackFusion, Obaid Hasan Suad, Full Stack Web Developer, Frontend, Backend, React, Node.js, PHP, WordPress, Cloud Deployment" />
+  <meta name="author" content="Obaid Hasan Suad" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="StackFusion | Obaid Hasan Suad — Full Stack Web Developer" />
+  <meta property="og:description" content="Modern full-stack web development, skills, 5 project categories, interactive CV, 10 FAQs, and direct contact channels." />
+  <meta property="og:site_name" content="StackFusion" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M18 2L32 10V26L18 34L4 26V10L18 2Z' fill='%23090d1a' stroke='%2338bdf8' stroke-width='2.5'/%3E%3Cpath d='M18 9L26 13.5L18 18L10 13.5L18 9Z' fill='%2338bdf8'/%3E%3Cpath d='M10 22.5L18 27L26 22.5' stroke='%232dd4bf' stroke-width='2.5' fill='none'/%3E%3C/svg%3E" />
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
+
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
@@ -41,7 +51,7 @@
       background-color: #060913;
       color: #f8fafc;
       overflow-x: hidden;
-      background-image: 
+      background-image:
         radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.12) 0%, transparent 40%),
         radial-gradient(circle at 85% 30%, rgba(129, 140, 248, 0.12) 0%, transparent 40%),
         radial-gradient(circle at 50% 80%, rgba(45, 212, 191, 0.08) 0%, transparent 45%);
@@ -197,6 +207,13 @@
 <body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
 
   <!-- =========================================================
+       NEW: SCROLL PROGRESS BAR (Top of Viewport)
+  ========================================================== -->
+  <div class="no-print fixed top-0 left-0 right-0 h-1 z-[9999] bg-transparent pointer-events-none">
+    <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-sky-400 via-indigo-400 to-teal-400 transition-[width] duration-75"></div>
+  </div>
+
+  <!-- =========================================================
        3-SECOND ROBOT WELCOME ANIMATION (Runs every page load)
   ========================================================== -->
   <div id="welcome-overlay" class="fixed inset-0 z-[10000] bg-[#040711] flex flex-col items-center justify-center px-4 transition-opacity duration-500">
@@ -257,8 +274,10 @@
           <!-- Right Functional Pointing Arm (Points to StackFusion Name) -->
           <g class="robot-arm-point">
             <rect x="136" y="108" width="54" height="16" rx="8" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
+            <!-- Mechanical Hand & Pointing Finger -->
             <circle cx="192" cy="116" r="10" fill="#2dd4bf"/>
             <rect x="196" y="111" width="18" height="7" rx="3.5" fill="#ffffff"/>
+            <!-- Energy Spark from Finger -->
             <circle cx="216" cy="114.5" r="3" fill="#38bdf8">
               <animate attributeName="r" values="2;5;2" dur="0.6s" repeatCount="indefinite"/>
               <animate attributeName="opacity" values="1;0.2;1" dur="0.6s" repeatCount="indefinite"/>
@@ -328,18 +347,20 @@
       </a>
 
       <!-- Desktop Menu -->
-      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+      <nav class="hidden xl:flex items-center gap-6 text-sm font-medium text-slate-300">
         <a href="#home" class="hover:text-sky-400 transition">Home</a>
         <a href="#about" class="hover:text-sky-400 transition">About</a>
+        <a href="#process" class="hover:text-sky-400 transition">Process</a>
         <a href="#skills" class="hover:text-sky-400 transition">Skills</a>
         <a href="#projects" class="hover:text-sky-400 transition">Projects</a>
+        <a href="#packages" class="hover:text-sky-400 transition">Packages</a>
         <a href="#cv-section" class="hover:text-sky-400 transition">CV</a>
         <a href="#faq" class="hover:text-sky-400 transition">FAQ</a>
         <a href="#contact" class="hover:text-sky-400 transition">Contact</a>
       </nav>
 
       <!-- Action Buttons -->
-      <div class="hidden sm:flex items-center gap-3">
+      <div class="hidden sm:flex items-center gap-2.5">
         <button onclick="botExplainTopic('cv')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-teal-500/15 hover:bg-teal-500/25 border border-teal-400/30 text-teal-300 transition">
           <i class="fa-solid fa-robot mr-1"></i> Ask Robot
         </button>
@@ -352,17 +373,19 @@
       </div>
 
       <!-- Mobile Menu Button -->
-      <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg bg-white/5 border border-white/10 text-slate-200">
+      <button id="mobile-menu-btn" class="xl:hidden p-2 rounded-lg bg-white/5 border border-white/10 text-slate-200">
         <i class="fa-solid fa-bars text-lg"></i>
       </button>
     </div>
 
     <!-- Mobile Navigation Dropdown -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-[#0a0f1f] border-b border-white/10 px-6 py-4 space-y-3 text-sm">
+    <div id="mobile-menu" class="hidden xl:hidden bg-[#0a0f1f] border-b border-white/10 px-6 py-4 space-y-3 text-sm">
       <a href="#home" class="block py-1.5 text-slate-300 hover:text-sky-400">Home</a>
       <a href="#about" class="block py-1.5 text-slate-300 hover:text-sky-400">About</a>
+      <a href="#process" class="block py-1.5 text-slate-300 hover:text-sky-400">4-Step Process</a>
       <a href="#skills" class="block py-1.5 text-slate-300 hover:text-sky-400">Skills</a>
       <a href="#projects" class="block py-1.5 text-slate-300 hover:text-sky-400">Projects</a>
+      <a href="#packages" class="block py-1.5 text-slate-300 hover:text-sky-400">Service Packages</a>
       <a href="#cv-section" class="block py-1.5 text-slate-300 hover:text-sky-400">CV Section</a>
       <a href="#faq" class="block py-1.5 text-slate-300 hover:text-sky-400">FAQ</a>
       <a href="#contact" class="block py-1.5 text-slate-300 hover:text-sky-400">Contact</a>
@@ -372,7 +395,7 @@
   <!-- =========================================================
        HERO SECTION (Includes Fiverr & GitHub Links)
   ========================================================== -->
-  <section id="home" class="relative pt-16 pb-24 lg:pt-24 lg:pb-32 overflow-hidden">
+  <section id="home" class="relative pt-16 pb-20 lg:pt-24 lg:pb-28 overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid lg:grid-cols-12 gap-12 items-center">
         
@@ -438,7 +461,7 @@
   <!-- =========================================================
        ABOUT SECTION (Full Name Highlighted + 3-Line Bio)
   ========================================================== -->
-  <section id="about" class="py-20 relative">
+  <section id="about" class="py-16 relative">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="glass-card rounded-3xl p-8 sm:p-12 border border-sky-400/20 relative overflow-hidden">
         <div class="absolute -top-24 -right-24 w-64 h-64 bg-sky-500/15 rounded-full blur-3xl pointer-events-none"></div>
@@ -482,9 +505,58 @@
   </section>
 
   <!-- =========================================================
+       NEW: 4-STEP WORKING PROCESS SECTION
+  ========================================================== -->
+  <section id="process" class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Workflow</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">4-Step Development Process</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-3">
+          A structured, transparent workflow from initial idea to live production deployment.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="glass-card rounded-2xl p-6 transition-all">
+          <span class="inline-block px-3 py-1 rounded-lg text-xs font-mono font-bold bg-sky-500/15 text-sky-300 border border-sky-400/30 mb-4">Step 01</span>
+          <h3 class="text-lg font-bold text-white mb-2">Planning & Strategy</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Defining goals, target audience, page structure, database schema, and technical roadmap.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 transition-all">
+          <span class="inline-block px-3 py-1 rounded-lg text-xs font-mono font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-400/30 mb-4">Step 02</span>
+          <h3 class="text-lg font-bold text-white mb-2">Build & Engineering</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Crafting responsive frontend UIs, backend APIs, authentication, and core interactive features.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 transition-all">
+          <span class="inline-block px-3 py-1 rounded-lg text-xs font-mono font-bold bg-teal-500/15 text-teal-300 border border-teal-400/30 mb-4">Step 03</span>
+          <h3 class="text-lg font-bold text-white mb-2">Testing & Optimization</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Cross-device responsiveness checks, bug fixing, speed tuning, security validation, and SEO setup.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 transition-all">
+          <span class="inline-block px-3 py-1 rounded-lg text-xs font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 mb-4">Step 04</span>
+          <h3 class="text-lg font-bold text-white mb-2">Launch & Handover</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Deploying live on cloud or hosting servers with clean source code delivery and launch support.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
        SKILLS SECTION (Frontend, Backend, Deployment Subsections)
   ========================================================== -->
-  <section id="skills" class="py-20">
+  <section id="skills" class="py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-14">
         <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Technical Expertise</span>
@@ -583,7 +655,7 @@
   <!-- =========================================================
        PROJECT SECTION (ONLY 5 Subsections, NO Projects Inside)
   ========================================================== -->
-  <section id="projects" class="py-20">
+  <section id="projects" class="py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
         <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Project Categories</span>
@@ -646,9 +718,80 @@
   </section>
 
   <!-- =========================================================
+       NEW: SERVICE PACKAGES SECTION (Basic, Standard, Premium)
+  ========================================================== -->
+  <section id="packages" class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Service Tiers</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Service Packages</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-3">
+          Flexible development packages tailored for startups, growing businesses, and custom web platforms.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-8">
+        <!-- Basic Package -->
+        <div class="glass-card rounded-2xl p-7 flex flex-col justify-between transition-all">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-sky-400">Starter</span>
+            <h3 class="text-2xl font-extrabold text-white mt-1">Basic Package</h3>
+            <p class="text-xs text-slate-400 mt-1">Ideal for landing pages, portfolios & single-page sites</p>
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-300">
+              <li><i class="fa-solid fa-check text-teal-400 mr-2"></i>Responsive Frontend UI (HTML/CSS/JS/Tailwind)</li>
+              <li><i class="fa-solid fa-check text-teal-400 mr-2"></i>Smooth Animations & Interactive Sections</li>
+              <li><i class="fa-solid fa-check text-teal-400 mr-2"></i>Basic SEO & Fast Load Optimization</li>
+              <li><i class="fa-solid fa-check text-teal-400 mr-2"></i>Free Cloud Deployment (Vercel / Netlify)</li>
+            </ul>
+          </div>
+          <a href="#contact" class="mt-8 w-full py-3 rounded-xl text-center text-xs font-bold bg-white/10 hover:bg-white/15 border border-white/15 text-white transition">
+            Get Started with Basic
+          </a>
+        </div>
+
+        <!-- Standard Package -->
+        <div class="glass-card rounded-2xl p-7 border-2 border-sky-400/50 flex flex-col justify-between transition-all relative">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-teal-300">Most Popular</span>
+            <h3 class="text-2xl font-extrabold text-white mt-1">Standard Package</h3>
+            <p class="text-xs text-slate-400 mt-1">Great for business websites, CMS & API-connected apps</p>
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-300">
+              <li><i class="fa-solid fa-check text-teal-400 mr-2"></i>Multi-Page Responsive Frontend (React / Next.js)</li>
+              <li><i class="fa-solid fa-check text-teal-400 mr-2"></i>Backend API or WordPress / WooCommerce Setup</li>
+              <li><i class="fa-solid fa-check text-teal-400 mr-2"></i>Database Integration (MySQL / PostgreSQL / MongoDB)</li>
+              <li><i class="fa-solid fa-check text-teal-400 mr-2"></i>Domain, SSL & Cloud Deployment Setup</li>
+            </ul>
+          </div>
+          <a href="#contact" class="mt-8 w-full py-3 rounded-xl text-center text-xs font-bold bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white shadow-lg shadow-sky-500/25 transition">
+            Choose Standard Package
+          </a>
+        </div>
+
+        <!-- Premium Package -->
+        <div class="glass-card rounded-2xl p-7 flex flex-col justify-between transition-all">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-indigo-300">Enterprise & Custom</span>
+            <h3 class="text-2xl font-extrabold text-white mt-1">Premium Package</h3>
+            <p class="text-xs text-slate-400 mt-1">End-to-end full-stack applications & custom web apps</p>
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-300">
+              <li><i class="fa-solid fa-check text-teal-400 mr-2"></i>Complete Full-Stack Architecture (Frontend + Backend)</li>
+              <li><i class="fa-solid fa-check text-teal-400 mr-2"></i>Auth, Role Dashboards & Payment/API Integrations</li>
+              <li><i class="fa-solid fa-check text-teal-400 mr-2"></i>Performance Tuning, Security & Full Source Code</li>
+              <li><i class="fa-solid fa-check text-teal-400 mr-2"></i>Production Cloud Launch & Priority Support</li>
+            </ul>
+          </div>
+          <a href="#contact" class="mt-8 w-full py-3 rounded-xl text-center text-xs font-bold bg-white/10 hover:bg-white/15 border border-white/15 text-white transition">
+            Request Premium Build
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
        DEDICATED CV SECTION (Detailed, Modern, No Projects, Multi-Format Download)
   ========================================================== -->
-  <section id="cv-section" class="py-20">
+  <section id="cv-section" class="py-16">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="glass-card rounded-3xl p-8 sm:p-12 border border-indigo-400/25 text-center relative overflow-hidden">
         <div class="absolute -bottom-20 -left-20 w-64 h-64 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
@@ -794,7 +937,7 @@
   <!-- =========================================================
        10 FAQs WITH ANSWERS (Interactive Accordion)
   ========================================================== -->
-  <section id="faq" class="py-20">
+  <section id="faq" class="py-16">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12">
         <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Got Questions?</span>
@@ -917,9 +1060,9 @@
   </section>
 
   <!-- =========================================================
-       CONTACT SECTION (Strictly ONLY Gmail, WhatsApp, LinkedIn, Facebook)
+       CONTACT SECTION (Strictly ONLY Gmail, WhatsApp, LinkedIn, Facebook + Quick Copy)
   ========================================================== -->
-  <section id="contact" class="py-20">
+  <section id="contact" class="py-16">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
         <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Direct Channels</span>
@@ -931,38 +1074,48 @@
 
       <div class="grid sm:grid-cols-2 gap-6">
         
-        <!-- 1. Gmail -->
-        <a href="mailto:workofficiallyfor@gmail.com" class="glass-card rounded-2xl p-6 flex items-center gap-5 group transition-all">
-          <div class="w-14 h-14 rounded-2xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-rose-400 text-2xl group-hover:scale-110 transition-transform">
-            <i class="fa-solid fa-envelope"></i>
-          </div>
-          <div class="overflow-hidden">
-            <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Gmail</span>
-            <h3 class="text-base sm:text-lg font-bold text-white truncate group-hover:text-rose-300 transition">
-              workofficiallyfor@gmail.com
-            </h3>
-          </div>
-        </a>
+        <!-- 1. Gmail + Quick Copy -->
+        <div class="glass-card rounded-2xl p-6 flex items-center justify-between gap-4 group transition-all">
+          <a href="mailto:workofficiallyfor@gmail.com" class="flex items-center gap-4 min-w-0 flex-1">
+            <div class="w-13 h-13 w-12 h-12 shrink-0 rounded-2xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-rose-400 text-xl group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+            <div class="min-w-0">
+              <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Gmail</span>
+              <h3 class="text-sm sm:text-base font-bold text-white truncate group-hover:text-rose-300 transition">
+                workofficiallyfor@gmail.com
+              </h3>
+            </div>
+          </a>
+          <button onclick="copyContactValue('workofficiallyfor@gmail.com', this)" title="Copy Gmail" class="shrink-0 px-3 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/15 border border-white/10 text-slate-200 transition">
+            <i class="fa-regular fa-copy mr-1"></i><span>Copy</span>
+          </button>
+        </div>
 
-        <!-- 2. WhatsApp -->
-        <a href="https://wa.me/8801406164937" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-6 flex items-center gap-5 group transition-all">
-          <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 text-2xl group-hover:scale-110 transition-transform">
-            <i class="fa-brands fa-whatsapp"></i>
-          </div>
-          <div>
-            <span class="text-xs font-mono uppercase tracking-wider text-slate-400">WhatsApp</span>
-            <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-emerald-300 transition">
-              01406164937
-            </h3>
-          </div>
-        </a>
+        <!-- 2. WhatsApp + Quick Copy -->
+        <div class="glass-card rounded-2xl p-6 flex items-center justify-between gap-4 group transition-all">
+          <a href="https://wa.me/8801406164937" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 min-w-0 flex-1">
+            <div class="w-12 h-12 shrink-0 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 text-xl group-hover:scale-110 transition-transform">
+              <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <div class="min-w-0">
+              <span class="text-xs font-mono uppercase tracking-wider text-slate-400">WhatsApp</span>
+              <h3 class="text-sm sm:text-base font-bold text-white group-hover:text-emerald-300 transition">
+                01406164937
+              </h3>
+            </div>
+          </a>
+          <button onclick="copyContactValue('01406164937', this)" title="Copy WhatsApp" class="shrink-0 px-3 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/15 border border-white/10 text-slate-200 transition">
+            <i class="fa-regular fa-copy mr-1"></i><span>Copy</span>
+          </button>
+        </div>
 
         <!-- 3. LinkedIn -->
-        <a href="https://www.linkedin.com/in/obaid-hasan-suad-46aa6b37a" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-6 flex items-center gap-5 group transition-all">
-          <div class="w-14 h-14 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 text-2xl group-hover:scale-110 transition-transform">
+        <a href="https://www.linkedin.com/in/obaid-hasan-suad-46aa6b37a" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-6 flex items-center gap-4 group transition-all">
+          <div class="w-12 h-12 shrink-0 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 text-xl group-hover:scale-110 transition-transform">
             <i class="fa-brands fa-linkedin-in"></i>
           </div>
-          <div class="overflow-hidden">
+          <div class="min-w-0">
             <span class="text-xs font-mono uppercase tracking-wider text-slate-400">LinkedIn</span>
             <h3 class="text-sm sm:text-base font-bold text-white truncate group-hover:text-sky-300 transition">
               www.linkedin.com/in/obaid-hasan-suad-46aa6b37a
@@ -971,11 +1124,11 @@
         </a>
 
         <!-- 4. Facebook -->
-        <a href="https://www.facebook.com/share/19dFMCnGCX/" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-6 flex items-center gap-5 group transition-all">
-          <div class="w-14 h-14 rounded-2xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-blue-400 text-2xl group-hover:scale-110 transition-transform">
+        <a href="https://www.facebook.com/share/19dFMCnGCX/" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-6 flex items-center gap-4 group transition-all">
+          <div class="w-12 h-12 shrink-0 rounded-2xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-blue-400 text-xl group-hover:scale-110 transition-transform">
             <i class="fa-brands fa-facebook-f"></i>
           </div>
-          <div class="overflow-hidden">
+          <div class="min-w-0">
             <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Facebook</span>
             <h3 class="text-sm sm:text-base font-bold text-white truncate group-hover:text-blue-300 transition">
               https://www.facebook.com/share/19dFMCnGCX/
@@ -1012,56 +1165,58 @@
   </footer>
 
   <!-- =========================================================
+       NEW: BACK-TO-TOP BUTTON
+  ========================================================== -->
+  <button id="back-to-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="Back to Top" class="no-print hidden fixed bottom-5 left-5 z-[8400] w-11 h-11 rounded-2xl bg-slate-900/90 hover:bg-sky-500/25 border border-sky-400/35 text-sky-300 shadow-xl flex items-center justify-center transition">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- =========================================================
        FUNCTIONAL CUTE ROBOT GUIDE (Explains What Is Where, Meaning, Function & How To Use)
   ========================================================== -->
-  <!-- Re-open Pill Button (Shown when minimized) -->
   <button id="cute-bot-reopen" onclick="toggleCuteBot(true)" class="no-print hidden fixed bottom-5 right-5 z-[8500] px-4 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white shadow-2xl shadow-sky-500/30 border border-sky-300/40 flex items-center gap-2.5 text-xs sm:text-sm font-bold hover:scale-105 transition">
     <span class="w-2.5 h-2.5 rounded-full bg-teal-300 animate-ping"></span>
     <span>Mochi Bot (Guide)</span>
   </button>
 
-  <!-- Main Cute Robot Guide Container -->
   <div id="cute-bot-widget" class="no-print fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[8500] max-w-sm w-[calc(100vw-2rem)] sm:w-[370px] flex flex-col items-end gap-3">
     
-    <!-- Speech & Explanation Bubble -->
     <div id="cute-bot-bubble" class="w-full rounded-2xl bg-[#0b1224]/95 backdrop-blur-xl border border-sky-400/35 shadow-2xl shadow-black/60 p-4 text-slate-200 transition-all">
       
-      <!-- Top Header -->
       <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-white/10">
         <div class="flex items-center gap-2">
           <span class="px-2 py-0.5 rounded-md text-[10px] font-mono uppercase bg-sky-500/20 text-sky-300 border border-sky-400/30">
             Mochi • Smart Guide
           </span>
-          <span id="bot-step-badge" class="text-[11px] font-mono text-slate-400">1 / 6</span>
+          <span id="bot-step-badge" class="text-[11px] font-mono text-slate-400">1 / 8</span>
         </div>
         <button onclick="toggleCuteBot(false)" title="Minimize Robot" class="w-6 h-6 rounded-lg bg-white/5 hover:bg-rose-500/25 text-slate-400 hover:text-rose-300 flex items-center justify-center text-xs transition">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <!-- Explanation Body -->
       <h4 id="bot-topic-title" class="text-sm font-extrabold text-white mb-1.5 flex items-center gap-1.5">
         <i class="fa-solid fa-sparkles text-teal-400 text-xs"></i>
         <span>Welcome & Website Overview</span>
       </h4>
       <p id="bot-explanation-text" class="text-xs leading-relaxed text-slate-300 mb-2.5">
-        Hi! I'm Mochi! This website belongs to Obaid Hasan Suad (Full stack web developer). Here you can learn about his profile, check skills, browse 5 project categories, view/download his CV, read 10 FAQs, and contact him directly.
+        Hi! I'm Mochi! This website belongs to Obaid Hasan Suad (Full stack web developer). Here you can check his bio, 4-step workflow, skills, 5 project categories, service packages, modern CV, 10 FAQs, and direct contact info.
       </p>
       <div id="bot-howto-box" class="p-2.5 rounded-xl bg-sky-500/10 border border-sky-400/20 text-[11px] text-sky-200 leading-relaxed mb-3">
         <strong class="text-sky-300">How to use:</strong> Click "Next Explain" below or tap any topic chip to jump to a section and hear what it means and what to do!
       </div>
 
-      <!-- Quick Topic Chips -->
       <div class="flex flex-wrap gap-1.5 mb-3">
         <button onclick="botExplainTopic('about')" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-white/5 hover:bg-sky-500/20 border border-white/10 text-slate-200 transition">About</button>
+        <button onclick="botExplainTopic('process')" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-white/5 hover:bg-sky-500/20 border border-white/10 text-slate-200 transition">Process</button>
         <button onclick="botExplainTopic('skills')" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-white/5 hover:bg-sky-500/20 border border-white/10 text-slate-200 transition">Skills</button>
         <button onclick="botExplainTopic('projects')" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-white/5 hover:bg-sky-500/20 border border-white/10 text-slate-200 transition">Projects</button>
+        <button onclick="botExplainTopic('packages')" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-white/5 hover:bg-sky-500/20 border border-white/10 text-slate-200 transition">Packages</button>
         <button onclick="botExplainTopic('cv')" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-white/5 hover:bg-sky-500/20 border border-white/10 text-slate-200 transition">CV</button>
         <button onclick="botExplainTopic('faq')" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-white/5 hover:bg-sky-500/20 border border-white/10 text-slate-200 transition">FAQ</button>
         <button onclick="botExplainTopic('contact')" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-white/5 hover:bg-sky-500/20 border border-white/10 text-slate-200 transition">Contact</button>
       </div>
 
-      <!-- Prev / Next Navigation Controls -->
       <div class="flex items-center justify-between gap-2">
         <button onclick="botPrevStep()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition flex items-center gap-1">
           <i class="fa-solid fa-chevron-left text-[10px]"></i> Prev
@@ -1072,7 +1227,6 @@
       </div>
     </div>
 
-    <!-- Cute Floating Robot Character -->
     <button onclick="botNextStep()" title="Click Mochi to explain the next section!" class="robot-float group relative cursor-pointer focus:outline-none">
       <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-sky-500/25 via-indigo-500/20 to-teal-500/20 backdrop-blur-xl border border-sky-400/45 shadow-xl shadow-sky-500/20 flex items-center justify-center group-hover:scale-105 transition-transform">
         <svg width="72" height="72" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1082,34 +1236,24 @@
               <stop offset="100%" stop-color="#818cf8"/>
             </linearGradient>
           </defs>
-          <!-- Cute Antenna -->
           <line x1="60" y1="22" x2="60" y2="9" stroke="#2dd4bf" stroke-width="3.5" stroke-linecap="round"/>
           <circle cx="60" cy="8" r="5" fill="#f472b6">
             <animate attributeName="opacity" values="1;0.4;1" dur="1s" repeatCount="indefinite"/>
           </circle>
-          <!-- Round Cute Head -->
           <rect x="26" y="22" width="68" height="52" rx="22" fill="url(#cuteBotGrad)" stroke="#e0f2fe" stroke-width="2"/>
-          <!-- Dark Screen -->
           <rect x="34" y="30" width="52" height="36" rx="14" fill="#090d1a"/>
-          <!-- Cute Big Blinking Eyes -->
           <circle class="robot-eye" cx="48" cy="46" r="5.5" fill="#38bdf8"/>
           <circle class="robot-eye" cx="72" cy="46" r="5.5" fill="#38bdf8"/>
-          <!-- Eye Sparkles -->
           <circle cx="46.5" cy="44.2" r="1.8" fill="#ffffff"/>
           <circle cx="70.5" cy="44.2" r="1.8" fill="#ffffff"/>
-          <!-- Rosy Cheeks -->
           <ellipse cx="41" cy="54" rx="4" ry="2.2" fill="#fb7185" opacity="0.75"/>
           <ellipse cx="79" cy="54" rx="4" ry="2.2" fill="#fb7185" opacity="0.75"/>
-          <!-- Cute Smile -->
           <path d="M54 55 Q60 60 66 55" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-          <!-- Cute Mini Body -->
           <rect x="38" y="76" width="44" height="28" rx="12" fill="url(#cuteBotGrad)" stroke="#e0f2fe" stroke-width="1.8"/>
           <circle cx="60" cy="90" r="5" fill="#2dd4bf"/>
-          <!-- Waving Right Arm -->
           <g class="cute-bot-wave">
             <rect x="84" y="78" width="18" height="8" rx="4" fill="#2dd4bf"/>
           </g>
-          <!-- Left Arm -->
           <rect x="18" y="82" width="18" height="8" rx="4" fill="#818cf8"/>
         </svg>
       </div>
@@ -1135,7 +1279,24 @@
       }, 3000);
     });
 
-    // 2. Global Tap / Click Effect Anywhere on the Website
+    // 2. Scroll Progress Bar & Back-to-Top Visibility
+    const progressBar = document.getElementById('scroll-progress-bar');
+    const backToTopBtn = document.getElementById('back-to-top-btn');
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolledPct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = `${scrolledPct}%`;
+
+      if (scrollTop > 350) {
+        backToTopBtn.classList.remove('hidden');
+      } else {
+        backToTopBtn.classList.add('hidden');
+      }
+    });
+
+    // 3. Global Tap / Click Effect Anywhere on the Website
     document.addEventListener('pointerdown', (e) => {
       const ripple = document.createElement('span');
       ripple.className = 'tap-ripple';
@@ -1148,14 +1309,29 @@
       });
     });
 
-    // 3. Mobile Menu Toggle
+    // 4. Mobile Menu Toggle
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     mobileMenuBtn.addEventListener('click', () => {
       mobileMenu.classList.toggle('hidden');
     });
 
-    // 4. FAQ Accordion Logic
+    // 5. Quick Copy for Gmail & WhatsApp
+    function copyContactValue(value, btnEl) {
+      navigator.clipboard.writeText(value).then(() => {
+        const label = btnEl.querySelector('span');
+        const icon = btnEl.querySelector('i');
+        const originalText = label.textContent;
+        label.textContent = 'Copied!';
+        icon.className = 'fa-solid fa-check text-emerald-400 mr-1';
+        setTimeout(() => {
+          label.textContent = originalText;
+          icon.className = 'fa-regular fa-copy mr-1';
+        }, 1600);
+      });
+    }
+
+    // 6. FAQ Accordion Logic
     const faqButtons = document.querySelectorAll('.faq-btn');
     faqButtons.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1163,7 +1339,6 @@
         const icon = btn.querySelector('i');
         const isOpen = !answer.classList.contains('hidden');
 
-        // Close all other FAQs
         document.querySelectorAll('.faq-answer').forEach(item => item.classList.add('hidden'));
         document.querySelectorAll('.faq-btn i').forEach(ic => ic.classList.remove('rotate-180'));
 
@@ -1174,7 +1349,7 @@
       });
     });
 
-    // 5. CV Modal & Multi-Format Download Functions (PDF, TXT, HTML — No Projects)
+    // 7. CV Modal & Multi-Format Download Functions (PDF, TXT, HTML — No Projects)
     const cvModal = document.getElementById('cv-modal');
 
     function openCvModal() {
@@ -1282,7 +1457,7 @@ DETAILED TECHNICAL COMPETENCIES:
       link.click();
     }
 
-    // 6. Functional Cute Robot Guide Logic (Explains What Is Where, Meaning, Function & How To Use)
+    // 8. Functional Cute Robot Guide Logic
     const botTourSteps = [
       {
         key: 'about',
@@ -1290,6 +1465,13 @@ DETAILED TECHNICAL COMPETENCIES:
         title: 'About Section — Developer Identity',
         meaning: 'This section introduces Obaid Hasan Suad and explains his role as a Full stack web developer under StackFusion.',
         howto: 'Read the 3-line bio to understand his core mission, or click Fiverr / GitHub links right below to visit his profiles.'
+      },
+      {
+        key: 'process',
+        sectionId: 'process',
+        title: '4-Step Process — How Work Happens',
+        meaning: 'Shows the 4 stages of building a website: Planning & Strategy, Build & Engineering, Testing & Optimization, and Launch & Handover.',
+        howto: 'Follow these 4 steps to know what to expect from start to finish on any project.'
       },
       {
         key: 'skills',
@@ -1304,6 +1486,13 @@ DETAILED TECHNICAL COMPETENCIES:
         title: 'Projects Section — 5 Dedicated Subsections',
         meaning: 'Organizes project categories into 5 subsections: Frontend, Backend, Full Stack, WordPress, and Apps.',
         howto: 'These 5 subsections are structured as clean category containers ready for your future organization.'
+      },
+      {
+        key: 'packages',
+        sectionId: 'packages',
+        title: 'Service Packages — Basic, Standard & Premium',
+        meaning: 'Outlines 3 service tiers based on project complexity—from single-page frontends to full-stack custom systems.',
+        howto: 'Pick the package that matches your requirements and tap its button to jump to Contact.'
       },
       {
         key: 'cv',
@@ -1323,8 +1512,8 @@ DETAILED TECHNICAL COMPETENCIES:
         key: 'contact',
         sectionId: 'contact',
         title: 'Contact Section — Official Direct Channels',
-        meaning: 'Provides direct reach-out options exclusively via Gmail, WhatsApp, LinkedIn, and Facebook.',
-        howto: 'Tap any of the 4 cards to send an email, open WhatsApp chat, or visit the LinkedIn / Facebook profile.'
+        meaning: 'Provides direct reach-out options via Gmail, WhatsApp, LinkedIn, and Facebook, plus quick Copy buttons for Gmail and WhatsApp.',
+        howto: 'Tap Copy to copy Gmail or WhatsApp instantly, or tap any card to open the link directly.'
       }
     ];
 
