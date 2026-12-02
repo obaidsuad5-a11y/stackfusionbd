@@ -11,7 +11,7 @@
   <meta name="author" content="Obaid Hasan Suad" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="StackFusion | Obaid Hasan Suad — Full Stack Web Developer" />
-  <meta property="og:description" content="Modern full-stack web development, skills, 5 project categories, interactive CV, 10 FAQs, and direct contact channels." />
+  <meta property="og:description" content="Modern full-stack web development, skills, 5 project categories with live demos, interactive CV, 10 FAQs, and direct contact channels." />
   <meta property="og:site_name" content="StackFusion" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M18 2L32 10V26L18 34L4 26V10L18 2Z' fill='%23090d1a' stroke='%2338bdf8' stroke-width='2.5'/%3E%3Cpath d='M18 9L26 13.5L18 18L10 13.5L18 9Z' fill='%2338bdf8'/%3E%3Cpath d='M10 22.5L18 27L26 22.5' stroke='%232dd4bf' stroke-width='2.5' fill='none'/%3E%3C/svg%3E" />
 
@@ -207,7 +207,7 @@
 <body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
 
   <!-- =========================================================
-       NEW: SCROLL PROGRESS BAR (Top of Viewport)
+       SCROLL PROGRESS BAR (Top of Viewport)
   ========================================================== -->
   <div class="no-print fixed top-0 left-0 right-0 h-1 z-[9999] bg-transparent pointer-events-none">
     <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-sky-400 via-indigo-400 to-teal-400 transition-[width] duration-75"></div>
@@ -277,7 +277,6 @@
             <!-- Mechanical Hand & Pointing Finger -->
             <circle cx="192" cy="116" r="10" fill="#2dd4bf"/>
             <rect x="196" y="111" width="18" height="7" rx="3.5" fill="#ffffff"/>
-            <!-- Energy Spark from Finger -->
             <circle cx="216" cy="114.5" r="3" fill="#38bdf8">
               <animate attributeName="r" values="2;5;2" dur="0.6s" repeatCount="indefinite"/>
               <animate attributeName="opacity" values="1;0.2;1" dur="0.6s" repeatCount="indefinite"/>
@@ -361,7 +360,7 @@
 
       <!-- Action Buttons -->
       <div class="hidden sm:flex items-center gap-2.5">
-        <button onclick="botExplainTopic('cv')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-teal-500/15 hover:bg-teal-500/25 border border-teal-400/30 text-teal-300 transition">
+        <button onclick="botExplainTopic('projects')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-teal-500/15 hover:bg-teal-500/25 border border-teal-400/30 text-teal-300 transition">
           <i class="fa-solid fa-robot mr-1"></i> Ask Robot
         </button>
         <a href="#cv-section" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 transition">
@@ -417,7 +416,7 @@
           <!-- Primary CTA + Fiverr & GitHub Links -->
           <div class="flex flex-wrap items-center gap-4 pt-2">
             <a href="#projects" class="px-6 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white shadow-lg shadow-sky-500/25 transition flex items-center gap-2">
-              Explore Categories <i class="fa-solid fa-arrow-right"></i>
+              View Live Projects <i class="fa-solid fa-arrow-right"></i>
             </a>
 
             <!-- Fiverr Link -->
@@ -505,7 +504,7 @@
   </section>
 
   <!-- =========================================================
-       NEW: 4-STEP WORKING PROCESS SECTION
+       4-STEP WORKING PROCESS SECTION
   ========================================================== -->
   <section id="process" class="py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -653,64 +652,258 @@
   </section>
 
   <!-- =========================================================
-       PROJECT SECTION (ONLY 5 Subsections, NO Projects Inside)
+       PROJECT SECTION (5 Subsections: Frontend, Backend, Full Stack, WordPress, Apps — Each With Live Demo Projects)
   ========================================================== -->
   <section id="projects" class="py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Project Categories</span>
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Ready Live Demos</span>
         <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Projects</h2>
         <p class="text-slate-400 text-sm sm:text-base mt-3">
-          Five dedicated project subsections: Frontend, Backend, Full Stack, WordPress, and Apps.
+          Five dedicated subsections—Frontend, Backend, Full Stack, WordPress, and Apps—packed with ready live demo links.
         </p>
       </div>
 
-      <!-- 5 Subsections Grid (Empty of project items as requested) -->
-      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
-        
-        <!-- Subsection 1: Frontend -->
-        <div class="glass-card rounded-2xl p-6 min-h-[160px] flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg font-bold text-white">Frontend</h3>
-            <i class="fa-solid fa-code text-sky-400"></i>
+      <div class="space-y-12">
+
+        <!-- 1. FRONTEND SUBSECTION -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 border border-sky-400/20">
+          <div class="flex items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <div>
+                <h3 class="text-2xl font-bold text-white">Frontend</h3>
+                <p class="text-xs text-slate-400">Interactive UIs, landing pages & responsive web interfaces</p>
+              </div>
+            </div>
+            <span class="text-xs font-mono text-sky-300 bg-sky-500/10 px-3 py-1 rounded-full border border-sky-400/20">3 Live Demos</span>
           </div>
-          <p class="text-xs text-slate-400 mt-4">Frontend Subsection</p>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="rounded-2xl bg-slate-900/70 border border-white/10 p-5 flex flex-col justify-between hover:border-sky-400/40 transition">
+              <div>
+                <h4 class="text-lg font-bold text-white mb-1.5">Mojadar Restaurant UI</h4>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">Digital menu showcase, food ordering flow, table booking UI, and Google Maps integration.</p>
+              </div>
+              <a href="https://mojadarrestaurentbd.netlify.app" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl text-center text-xs font-bold bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 transition">
+                Live Demo <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </a>
+            </div>
+
+            <div class="rounded-2xl bg-slate-900/70 border border-white/10 p-5 flex flex-col justify-between hover:border-sky-400/40 transition">
+              <div>
+                <h4 class="text-lg font-bold text-white mb-1.5">WanderLuxe Travel Portal</h4>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">Modern travel agency & tour package showcase with responsive destination cards and booking UI.</p>
+              </div>
+              <a href="https://wanderluxeworld.netlify.app" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl text-center text-xs font-bold bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 transition">
+                Live Demo <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </a>
+            </div>
+
+            <div class="rounded-2xl bg-slate-900/70 border border-white/10 p-5 flex flex-col justify-between hover:border-sky-400/40 transition">
+              <div>
+                <h4 class="text-lg font-bold text-white mb-1.5">VeloVoyage & NexaFlow Demos</h4>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">Sleek SaaS & travel frontend showcase built with modern component layout and fast cloud hosting.</p>
+              </div>
+              <a href="https://velovoyage-mu.vercel.app/" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl text-center text-xs font-bold bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 transition">
+                Live Demo <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </a>
+            </div>
+          </div>
         </div>
 
-        <!-- Subsection 2: Backend -->
-        <div class="glass-card rounded-2xl p-6 min-h-[160px] flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg font-bold text-white">Backend</h3>
-            <i class="fa-solid fa-server text-indigo-400"></i>
+        <!-- 2. BACKEND SUBSECTION -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 border border-indigo-400/20">
+          <div class="flex items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-400">
+                <i class="fa-solid fa-server"></i>
+              </div>
+              <div>
+                <h3 class="text-2xl font-bold text-white">Backend</h3>
+                <p class="text-xs text-slate-400">REST APIs, authentication, databases & server architectures</p>
+              </div>
+            </div>
+            <span class="text-xs font-mono text-indigo-300 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-400/20">3 Live Demos</span>
           </div>
-          <p class="text-xs text-slate-400 mt-4">Backend Subsection</p>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="rounded-2xl bg-slate-900/70 border border-white/10 p-5 flex flex-col justify-between hover:border-indigo-400/40 transition">
+              <div>
+                <h4 class="text-lg font-bold text-white mb-1.5">Node.js & Express API Engine</h4>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">RESTful endpoints, role-based access control, JWT authentication, and relational database queries.</p>
+              </div>
+              <a href="https://medicare-op4d.onrender.com" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl text-center text-xs font-bold bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 transition">
+                Live Demo <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </a>
+            </div>
+
+            <div class="rounded-2xl bg-slate-900/70 border border-white/10 p-5 flex flex-col justify-between hover:border-indigo-400/40 transition">
+              <div>
+                <h4 class="text-lg font-bold text-white mb-1.5">LMS & Enrollment Backend Suite</h4>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">Student & instructor workflows, course management APIs, and structured MySQL/API architecture.</p>
+              </div>
+              <a href="https://github.com/obaidsuad" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl text-center text-xs font-bold bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 transition">
+                Live Demo Repo <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </a>
+            </div>
+
+            <div class="rounded-2xl bg-slate-900/70 border border-white/10 p-5 flex flex-col justify-between hover:border-indigo-400/40 transition">
+              <div>
+                <h4 class="text-lg font-bold text-white mb-1.5">PHP & MySQL Store Backend</h4>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">Server-side PHP logic, product database operations, and live hosting deployment demo.</p>
+              </div>
+              <a href="https://shopmartbd.xo.je" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl text-center text-xs font-bold bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 transition">
+                Live Demo <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </a>
+            </div>
+          </div>
         </div>
 
-        <!-- Subsection 3: Full Stack -->
-        <div class="glass-card rounded-2xl p-6 min-h-[160px] flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg font-bold text-white">Full Stack</h3>
-            <i class="fa-solid fa-layer-group text-teal-400"></i>
+        <!-- 3. FULL STACK SUBSECTION -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 border border-teal-400/20">
+          <div class="flex items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-teal-500/15 border border-teal-400/30 flex items-center justify-center text-teal-400">
+                <i class="fa-solid fa-layer-group"></i>
+              </div>
+              <div>
+                <h3 class="text-2xl font-bold text-white">Full Stack</h3>
+                <p class="text-xs text-slate-400">End-to-end applications connecting frontend UI, server APIs & databases</p>
+              </div>
+            </div>
+            <span class="text-xs font-mono text-teal-300 bg-teal-500/10 px-3 py-1 rounded-full border border-teal-400/20">3 Live Demos</span>
           </div>
-          <p class="text-xs text-slate-400 mt-4">Full Stack Subsection</p>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="rounded-2xl bg-slate-900/70 border border-white/10 p-5 flex flex-col justify-between hover:border-teal-400/40 transition">
+              <div>
+                <h4 class="text-lg font-bold text-white mb-1.5">MediCare Hospital System</h4>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">Complete healthcare & appointment web application deployed live on Render cloud.</p>
+              </div>
+              <a href="https://medicare-op4d.onrender.com" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl text-center text-xs font-bold bg-teal-500/20 hover:bg-teal-500/30 border border-teal-400/40 text-teal-200 transition">
+                Live Demo <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </a>
+            </div>
+
+            <div class="rounded-2xl bg-slate-900/70 border border-white/10 p-5 flex flex-col justify-between hover:border-teal-400/40 transition">
+              <div>
+                <h4 class="text-lg font-bold text-white mb-1.5">Horizon Educational Portal</h4>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">School & college management portal with academic sections, notices, and responsive layout.</p>
+              </div>
+              <a href="https://horizonintsclandclg.netlify.app" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl text-center text-xs font-bold bg-teal-500/20 hover:bg-teal-500/30 border border-teal-400/40 text-teal-200 transition">
+                Live Demo <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </a>
+            </div>
+
+            <div class="rounded-2xl bg-slate-900/70 border border-white/10 p-5 flex flex-col justify-between hover:border-teal-400/40 transition">
+              <div>
+                <h4 class="text-lg font-bold text-white mb-1.5">Verve Residences & SaaS Suite</h4>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">Modern real estate & cloud platform showcase with interactive UI and live deployment.</p>
+              </div>
+              <a href="https://verve-residences.vercel.app/" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl text-center text-xs font-bold bg-teal-500/20 hover:bg-teal-500/30 border border-teal-400/40 text-teal-200 transition">
+                Live Demo <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </a>
+            </div>
+          </div>
         </div>
 
-        <!-- Subsection 4: WordPress -->
-        <div class="glass-card rounded-2xl p-6 min-h-[160px] flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg font-bold text-white">WordPress</h3>
-            <i class="fa-brands fa-wordpress text-blue-400 text-lg"></i>
+        <!-- 4. WORDPRESS SUBSECTION -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 border border-blue-400/20">
+          <div class="flex items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-blue-400">
+                <i class="fa-brands fa-wordpress text-lg"></i>
+              </div>
+              <div>
+                <h3 class="text-2xl font-bold text-white">WordPress</h3>
+                <p class="text-xs text-slate-400">Custom WordPress sites, WooCommerce stores & business portals</p>
+              </div>
+            </div>
+            <span class="text-xs font-mono text-blue-300 bg-blue-500/10 px-3 py-1 rounded-full border border-blue-400/20">3 Live Demos</span>
           </div>
-          <p class="text-xs text-slate-400 mt-4">WordPress Subsection</p>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="rounded-2xl bg-slate-900/70 border border-white/10 p-5 flex flex-col justify-between hover:border-blue-400/40 transition">
+              <div>
+                <h4 class="text-lg font-bold text-white mb-1.5">Corporate Business WordPress Demo</h4>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">Clean business website layout ready to showcase as a WordPress/CMS corporate build.</p>
+              </div>
+              <a href="https://nexustechsolutionsbd.netlify.app" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl text-center text-xs font-bold bg-blue-500/20 hover:bg-blue-500/30 border border-blue-400/40 text-blue-200 transition">
+                Live Demo <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </a>
+            </div>
+
+            <div class="rounded-2xl bg-slate-900/70 border border-white/10 p-5 flex flex-col justify-between hover:border-blue-400/40 transition">
+              <div>
+                <h4 class="text-lg font-bold text-white mb-1.5">WooCommerce & Storefront Demo</h4>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">E-commerce storefront demo featuring product presentation, cart flow, and responsive layout.</p>
+              </div>
+              <a href="https://shopmartbd.xo.je" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl text-center text-xs font-bold bg-blue-500/20 hover:bg-blue-500/30 border border-blue-400/40 text-blue-200 transition">
+                Live Demo <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </a>
+            </div>
+
+            <div class="rounded-2xl bg-slate-900/70 border border-white/10 p-5 flex flex-col justify-between hover:border-blue-400/40 transition">
+              <div>
+                <h4 class="text-lg font-bold text-white mb-1.5">Custom WordPress Gig Showcase</h4>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">Order custom WordPress themes, speed optimization, and WooCommerce setups on Fiverr.</p>
+              </div>
+              <a href="https://www.fiverr.com/s/Bbw88k7" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl text-center text-xs font-bold bg-blue-500/20 hover:bg-blue-500/30 border border-blue-400/40 text-blue-200 transition">
+                Live Demo / Order <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </a>
+            </div>
+          </div>
         </div>
 
-        <!-- Subsection 5: Apps -->
-        <div class="glass-card rounded-2xl p-6 min-h-[160px] flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg font-bold text-white">Apps</h3>
-            <i class="fa-solid fa-mobile-screen-button text-purple-400"></i>
+        <!-- 5. APPS SUBSECTION -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 border border-purple-400/20">
+          <div class="flex items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-purple-400">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+              </div>
+              <div>
+                <h3 class="text-2xl font-bold text-white">Apps</h3>
+                <p class="text-xs text-slate-400">Web apps, Progressive Web Apps (PWAs) & interactive cloud tools</p>
+              </div>
+            </div>
+            <span class="text-xs font-mono text-purple-300 bg-purple-500/10 px-3 py-1 rounded-full border border-purple-400/20">3 Live Demos</span>
           </div>
-          <p class="text-xs text-slate-400 mt-4">Apps Subsection</p>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="rounded-2xl bg-slate-900/70 border border-white/10 p-5 flex flex-col justify-between hover:border-purple-400/40 transition">
+              <div>
+                <h4 class="text-lg font-bold text-white mb-1.5">NexaFlow Cloud Web App</h4>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">Modern SaaS & cloud web app interface with responsive components and fast Vercel deployment.</p>
+              </div>
+              <a href="https://nexaflow-cloud.vercel.app/" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl text-center text-xs font-bold bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/40 text-purple-200 transition">
+                Live Demo <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </a>
+            </div>
+
+            <div class="rounded-2xl bg-slate-900/70 border border-white/10 p-5 flex flex-col justify-between hover:border-purple-400/40 transition">
+              <div>
+                <h4 class="text-lg font-bold text-white mb-1.5">MediCare Interactive App</h4>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">Live interactive healthcare management web application running on Render cloud.</p>
+              </div>
+              <a href="https://medicare-op4d.onrender.com" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl text-center text-xs font-bold bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/40 text-purple-200 transition">
+                Live Demo <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </a>
+            </div>
+
+            <div class="rounded-2xl bg-slate-900/70 border border-white/10 p-5 flex flex-col justify-between hover:border-purple-400/40 transition">
+              <div>
+                <h4 class="text-lg font-bold text-white mb-1.5">PWA & App Repositories</h4>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">Explore Progressive Web App codebases, manifests, service workers, and app demos on GitHub.</p>
+              </div>
+              <a href="https://github.com/obaidsuad" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl text-center text-xs font-bold bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/40 text-purple-200 transition">
+                Live Demo / GitHub <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </a>
+            </div>
+          </div>
         </div>
 
       </div>
@@ -718,7 +911,7 @@
   </section>
 
   <!-- =========================================================
-       NEW: SERVICE PACKAGES SECTION (Basic, Standard, Premium)
+       SERVICE PACKAGES SECTION (Basic, Standard, Premium)
   ========================================================== -->
   <section id="packages" class="py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -946,7 +1139,6 @@
       </div>
 
       <div class="space-y-3.5" id="faq-container">
-        <!-- FAQ 1 -->
         <div class="glass-card rounded-2xl overflow-hidden">
           <button class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-white">
             <span>1. What web development services does StackFusion offer?</span>
@@ -957,7 +1149,6 @@
           </div>
         </div>
 
-        <!-- FAQ 2 -->
         <div class="glass-card rounded-2xl overflow-hidden">
           <button class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-white">
             <span>2. How long does it take to build a complete website?</span>
@@ -968,7 +1159,6 @@
           </div>
         </div>
 
-        <!-- FAQ 3 -->
         <div class="glass-card rounded-2xl overflow-hidden">
           <button class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-white">
             <span>3. Will my website be mobile-friendly and responsive on all devices?</span>
@@ -979,7 +1169,6 @@
           </div>
         </div>
 
-        <!-- FAQ 4 -->
         <div class="glass-card rounded-2xl overflow-hidden">
           <button class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-white">
             <span>4. Can you redesign or fix bugs on my existing website?</span>
@@ -990,7 +1179,6 @@
           </div>
         </div>
 
-        <!-- FAQ 5 -->
         <div class="glass-card rounded-2xl overflow-hidden">
           <button class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-white">
             <span>5. Do you handle domain connection, hosting, and cloud deployment?</span>
@@ -1001,7 +1189,6 @@
           </div>
         </div>
 
-        <!-- FAQ 6 -->
         <div class="glass-card rounded-2xl overflow-hidden">
           <button class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-white">
             <span>6. Are your websites optimized for Google SEO and fast loading?</span>
@@ -1012,7 +1199,6 @@
           </div>
         </div>
 
-        <!-- FAQ 7 -->
         <div class="glass-card rounded-2xl overflow-hidden">
           <button class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-white">
             <span>7. Do you provide the complete source code after project completion?</span>
@@ -1023,7 +1209,6 @@
           </div>
         </div>
 
-        <!-- FAQ 8 -->
         <div class="glass-card rounded-2xl overflow-hidden">
           <button class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-white">
             <span>8. Can you integrate payment gateways and third-party APIs?</span>
@@ -1034,7 +1219,6 @@
           </div>
         </div>
 
-        <!-- FAQ 9 -->
         <div class="glass-card rounded-2xl overflow-hidden">
           <button class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-white">
             <span>9. Do you offer post-launch support and maintenance?</span>
@@ -1045,7 +1229,6 @@
           </div>
         </div>
 
-        <!-- FAQ 10 -->
         <div class="glass-card rounded-2xl overflow-hidden">
           <button class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-white">
             <span>10. How can I place an order or discuss my project with you?</span>
@@ -1077,7 +1260,7 @@
         <!-- 1. Gmail + Quick Copy -->
         <div class="glass-card rounded-2xl p-6 flex items-center justify-between gap-4 group transition-all">
           <a href="mailto:workofficiallyfor@gmail.com" class="flex items-center gap-4 min-w-0 flex-1">
-            <div class="w-13 h-13 w-12 h-12 shrink-0 rounded-2xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-rose-400 text-xl group-hover:scale-110 transition-transform">
+            <div class="w-12 h-12 shrink-0 rounded-2xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-rose-400 text-xl group-hover:scale-110 transition-transform">
               <i class="fa-solid fa-envelope"></i>
             </div>
             <div class="min-w-0">
@@ -1165,14 +1348,14 @@
   </footer>
 
   <!-- =========================================================
-       NEW: BACK-TO-TOP BUTTON
+       BACK-TO-TOP BUTTON
   ========================================================== -->
   <button id="back-to-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="Back to Top" class="no-print hidden fixed bottom-5 left-5 z-[8400] w-11 h-11 rounded-2xl bg-slate-900/90 hover:bg-sky-500/25 border border-sky-400/35 text-sky-300 shadow-xl flex items-center justify-center transition">
     <i class="fa-solid fa-arrow-up"></i>
   </button>
 
   <!-- =========================================================
-       FUNCTIONAL CUTE ROBOT GUIDE (Explains What Is Where, Meaning, Function & How To Use)
+       FUNCTIONAL CUTE ROBOT GUIDE
   ========================================================== -->
   <button id="cute-bot-reopen" onclick="toggleCuteBot(true)" class="no-print hidden fixed bottom-5 right-5 z-[8500] px-4 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white shadow-2xl shadow-sky-500/30 border border-sky-300/40 flex items-center gap-2.5 text-xs sm:text-sm font-bold hover:scale-105 transition">
     <span class="w-2.5 h-2.5 rounded-full bg-teal-300 animate-ping"></span>
@@ -1200,7 +1383,7 @@
         <span>Welcome & Website Overview</span>
       </h4>
       <p id="bot-explanation-text" class="text-xs leading-relaxed text-slate-300 mb-2.5">
-        Hi! I'm Mochi! This website belongs to Obaid Hasan Suad (Full stack web developer). Here you can check his bio, 4-step workflow, skills, 5 project categories, service packages, modern CV, 10 FAQs, and direct contact info.
+        Hi! I'm Mochi! This website belongs to Obaid Hasan Suad (Full stack web developer). Here you can check his bio, 4-step workflow, skills, 5 project categories with live demos, service packages, modern CV, 10 FAQs, and direct contact info.
       </p>
       <div id="bot-howto-box" class="p-2.5 rounded-xl bg-sky-500/10 border border-sky-400/20 text-[11px] text-sky-200 leading-relaxed mb-3">
         <strong class="text-sky-300">How to use:</strong> Click "Next Explain" below or tap any topic chip to jump to a section and hear what it means and what to do!
@@ -1483,9 +1666,9 @@ DETAILED TECHNICAL COMPETENCIES:
       {
         key: 'projects',
         sectionId: 'projects',
-        title: 'Projects Section — 5 Dedicated Subsections',
-        meaning: 'Organizes project categories into 5 subsections: Frontend, Backend, Full Stack, WordPress, and Apps.',
-        howto: 'These 5 subsections are structured as clean category containers ready for your future organization.'
+        title: 'Projects Section — 5 Subsections with Live Demos',
+        meaning: 'Organizes projects across Frontend, Backend, Full Stack, WordPress, and Apps with ready-to-open Live Demo links.',
+        howto: 'Tap any "Live Demo" button inside a subsection to open a live preview immediately without building anything extra.'
       },
       {
         key: 'packages',
