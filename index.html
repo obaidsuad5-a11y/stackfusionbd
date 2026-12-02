@@ -17,13 +17,13 @@
     <style>
         :root {
             --bg-void: #03060f;
-            --bg-panel: rgba(10, 17, 34, 0.65);
+            --bg-panel: rgba(10, 17, 34, 0.68);
             --cyan: #00f5d4;
             --blue: #00bbf9;
             --purple: #9b5de5;
             --text-main: #f1f5f9;
             --text-dim: #94a3b8;
-            --border-glow: rgba(0, 245, 212, 0.25);
+            --border-glow: rgba(0, 245, 212, 0.28);
         }
 
         * {
@@ -202,7 +202,7 @@
             left: 0;
             width: 100%;
             padding: 14px 7%;
-            background: rgba(3, 6, 15, 0.8);
+            background: rgba(3, 6, 15, 0.82);
             backdrop-filter: blur(18px);
             border-bottom: 1px solid rgba(0, 245, 212, 0.14);
             display: flex;
@@ -271,13 +271,8 @@
             transition: 0.3s;
         }
 
-        nav a:hover {
-            color: var(--cyan);
-        }
-
-        nav a:hover::after {
-            width: 100%;
-        }
+        nav a:hover { color: var(--cyan); }
+        nav a:hover::after { width: 100%; }
 
         .sys-status-pill {
             font-family: 'JetBrains Mono', monospace;
@@ -452,7 +447,6 @@
             transform: translateY(-3px);
         }
 
-        /* Live Telemetry Strip */
         .telemetry-row {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -562,9 +556,7 @@
             gap: 24px;
         }
 
-        .bento-box {
-            padding: 36px;
-        }
+        .bento-box { padding: 36px; }
 
         .bento-box h3 {
             font-family: 'Orbitron', sans-serif;
@@ -607,9 +599,7 @@
             gap: 20px;
         }
 
-        .skill-module {
-            padding: 24px;
-        }
+        .skill-module { padding: 24px; }
 
         .skill-top {
             display: flex;
@@ -702,9 +692,7 @@
             animation: panelFade 0.4s ease;
         }
 
-        .matrix-panel.active {
-            display: block;
-        }
+        .matrix-panel.active { display: block; }
 
         @keyframes panelFade {
             from { opacity: 0; transform: translateY(14px); }
@@ -735,23 +723,54 @@
             background: linear-gradient(90deg, var(--cyan), var(--purple));
         }
 
+        .proj-meta-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
         .proj-tag {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             color: var(--cyan);
             background: rgba(0, 245, 212, 0.1);
             border: 1px solid rgba(0, 245, 212, 0.25);
-            padding: 4px 11px;
+            padding: 4px 10px;
             border-radius: 6px;
-            width: fit-content;
-            margin-bottom: 14px;
+        }
+
+        .live-status-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: #34d399;
+            background: rgba(52, 211, 153, 0.1);
+            border: 1px solid rgba(52, 211, 153, 0.28);
+            padding: 3px 9px;
+            border-radius: 99px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .live-status-pill i {
+            font-size: 0.45rem;
         }
 
         .proj-card h3 {
             font-family: 'Orbitron', sans-serif;
             font-size: 1.32rem;
             color: #fff;
-            margin-bottom: 10px;
+            margin-bottom: 6px;
+        }
+
+        .proj-domain-line {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: #a5f3fc;
+            margin-bottom: 12px;
         }
 
         .proj-card p {
@@ -893,7 +912,7 @@
             background: #091022;
             border: 1px solid rgba(0, 245, 212, 0.4);
             border-radius: 22px;
-            max-width: 780px;
+            max-width: 820px;
             width: 100%;
             max-height: 90vh;
             overflow-y: auto;
@@ -913,11 +932,8 @@
             transition: 0.2s;
         }
 
-        .close-modal:hover {
-            color: var(--cyan);
-        }
+        .close-modal:hover { color: var(--cyan); }
 
-        /* API Playground Console Styling */
         .api-console-box {
             text-align: left;
             background: #040814;
@@ -926,6 +942,26 @@
             padding: 20px;
             margin: 20px 0;
             font-family: 'JetBrains Mono', monospace;
+        }
+
+        .api-controls-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .api-select, .api-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #e2e8f0;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            outline: none;
         }
 
         .api-endpoint-bar {
@@ -954,13 +990,14 @@
 
         .endpoint-url {
             color: #e2e8f0;
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             font-family: 'JetBrains Mono', monospace;
             word-break: break-all;
         }
 
         .api-meta-row {
             display: flex;
+            flex-wrap: wrap;
             gap: 16px;
             font-size: 0.78rem;
             color: var(--cyan);
@@ -1038,7 +1075,6 @@
     <div id="welcome-overlay">
         <div class="holo-grid"></div>
         <div class="welcome-stage">
-            <!-- Animated Functional Robot Indicating Website Name -->
             <svg class="robot-unit" viewBox="0 0 220 235" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                     <linearGradient id="cyberMetal" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1050,31 +1086,21 @@
                         <stop offset="100%" stop-color="#9b5de5"/>
                     </linearGradient>
                 </defs>
-                <!-- Signal Antenna -->
                 <line x1="95" y1="36" x2="95" y2="14" stroke="#00f5d4" stroke-width="5" stroke-linecap="round"/>
                 <circle cx="95" cy="11" r="7" fill="#9b5de5"/>
-                <!-- Head Unit -->
                 <rect x="46" y="36" width="98" height="64" rx="20" fill="url(#cyberMetal)" stroke="url(#neonTrim)" stroke-width="4"/>
-                <!-- Visor -->
                 <rect x="58" y="48" width="74" height="38" rx="11" fill="#03060f"/>
-                <!-- Glowing Eyes -->
                 <circle class="bot-visor-eye" cx="78" cy="67" r="7.5"/>
                 <circle class="bot-visor-eye" cx="112" cy="67" r="7.5"/>
-                <!-- Digital Mouth -->
                 <path d="M84 78 Q95 86 106 78" stroke="#00f5d4" stroke-width="3" fill="none" stroke-linecap="round"/>
-                <!-- Neck -->
                 <rect x="83" y="100" width="24" height="12" rx="4" fill="#334155"/>
-                <!-- Torso Core -->
                 <rect x="40" y="112" width="110" height="80" rx="24" fill="url(#cyberMetal)" stroke="url(#neonTrim)" stroke-width="4"/>
                 <polygon points="95,130 112,148 95,166 78,148" fill="rgba(0,245,212,0.18)" stroke="#00f5d4" stroke-width="3"/>
-                <!-- Left Stabilizer Arm -->
                 <rect x="16" y="118" width="18" height="54" rx="9" fill="#1e293b" stroke="#00f5d4" stroke-width="3"/>
-                <!-- Right Arm Pointing at StackFusion -->
                 <g class="bot-arm-indicator">
                     <rect x="150" y="110" width="54" height="18" rx="9" fill="#1e293b" stroke="url(#neonTrim)" stroke-width="3"/>
                     <polygon points="204,112 220,119 204,126" fill="#00f5d4"/>
                 </g>
-                <!-- Thruster Base -->
                 <path d="M68 192 L122 192 L112 208 L78 208 Z" fill="#334155"/>
                 <ellipse cx="95" cy="218" rx="24" ry="6" fill="rgba(0, 245, 212, 0.45)"/>
             </svg>
@@ -1098,7 +1124,6 @@
     <!-- Top HUD Navbar -->
     <header>
         <a href="#" class="brand-logo">
-            <!-- Custom Hex-Fusion Logo -->
             <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                     <linearGradient id="navHex" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1151,16 +1176,16 @@
 
             <div class="telemetry-row">
                 <div class="telemetry-box">
-                    <strong>03+</strong>
+                    <strong>03</strong>
                     <span>Core Tiers</span>
                 </div>
                 <div class="telemetry-box">
-                    <strong>09+</strong>
-                    <span>Systems Built</span>
+                    <strong>09</strong>
+                    <span>Production Builds</span>
                 </div>
                 <div class="telemetry-box">
                     <strong>99.9%</strong>
-                    <span>Uptime Ready</span>
+                    <span>Edge Availability</span>
                 </div>
             </div>
         </div>
@@ -1172,7 +1197,7 @@
                 <span class="term-title">stackfusion@core:~# interactive-shell</span>
             </div>
             <div class="term-output" id="term-output">
-                <div><span class="t-cyan">$</span> initializing <span class="t-purple">StackFusion v4.0</span>...</div>
+                <div><span class="t-cyan">$</span> initializing <span class="t-purple">StackFusion v4.2</span>...</div>
                 <div><span class="t-green">✔</span> Architect: <strong>Obaid Hasan Suad</strong></div>
                 <div><span class="t-green">✔</span> Modules Loaded: Front End, Back End, Full Stack</div>
                 <div style="color: #64748b; margin-top: 8px;">// Click a command below to inspect system modules:</div>
@@ -1292,19 +1317,19 @@
     ========================================= -->
     <section id="projects">
         <div class="hud-heading">
-            <span class="hud-kicker">// DEPLOYED SYSTEMS</span>
+            <span class="hud-kicker">// REAL-WORLD PRODUCTION DEMOS</span>
             <h2>Project Showcase Matrix</h2>
         </div>
 
         <div class="matrix-tabs">
             <button class="matrix-tab-btn active" onclick="openMatrix('frontend', this)">
-                <i class="fa-solid fa-laptop-code"></i> Front End
+                <i class="fa-solid fa-laptop-code"></i> Front End (3)
             </button>
             <button class="matrix-tab-btn" onclick="openMatrix('backend', this)">
-                <i class="fa-solid fa-server"></i> Back End
+                <i class="fa-solid fa-server"></i> Back End (2)
             </button>
             <button class="matrix-tab-btn" onclick="openMatrix('fullstack', this)">
-                <i class="fa-solid fa-layer-group"></i> Full Stack
+                <i class="fa-solid fa-layer-group"></i> Full Stack (4)
             </button>
         </div>
 
@@ -1315,102 +1340,122 @@
                 <!-- 1) VeloVoyage -->
                 <div class="cyber-card proj-card">
                     <div>
-                        <span class="proj-tag">FRONT END // TRAVEL & MOBILITY</span>
+                        <div class="proj-meta-top">
+                            <span class="proj-tag">BUILD #FE-101 // TRAVEL</span>
+                            <span class="live-status-pill"><i class="fa-solid fa-circle"></i> LIVE ON VERCEL</span>
+                        </div>
                         <h3>VeloVoyage</h3>
-                        <p>A modern travel and voyage exploration web interface engineered with sleek destination showcases, fluid navigation, and responsive booking-ready UI modules.</p>
+                        <div class="proj-domain-line">velovoyage-mu.vercel.app</div>
+                        <p>Production travel & voyage discovery web platform featuring curated destination cards, trip filtering UI, and mobile-first responsive layouts.</p>
                         <ul class="proj-bullets">
-                            <li><i class="fa-solid fa-angle-right"></i> Interactive destination & itinerary explorer</li>
-                            <li><i class="fa-solid fa-angle-right"></i> High-contrast modern layout & smooth transitions</li>
-                            <li><i class="fa-solid fa-angle-right"></i> Edge-cached responsive deployment on Vercel</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Destination showcase & itinerary layout</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Crisp typography, cards & responsive grid</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Instant global edge delivery via Vercel</li>
                         </ul>
                         <div class="stack-chips">
                             <span>HTML5</span><span>CSS3 / Tailwind</span><span>JavaScript</span><span>Vercel</span>
                         </div>
                     </div>
                     <a href="https://velovoyage-mu.vercel.app/" target="_blank" class="demo-link-btn">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo — VeloVoyage
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Demo — VeloVoyage
                     </a>
                 </div>
 
                 <!-- 2) NexaFlow Cloud -->
                 <div class="cyber-card proj-card">
                     <div>
-                        <span class="proj-tag">FRONT END // SAAS & CLOUD UI</span>
+                        <div class="proj-meta-top">
+                            <span class="proj-tag">BUILD #FE-102 // CLOUD SAAS</span>
+                            <span class="live-status-pill"><i class="fa-solid fa-circle"></i> LIVE ON VERCEL</span>
+                        </div>
                         <h3>NexaFlow Cloud</h3>
-                        <p>A next-generation cloud infrastructure and SaaS product showcase built with modular bento grids, interactive feature cards, and high-converting UI architecture.</p>
+                        <div class="proj-domain-line">nexaflow-cloud.vercel.app</div>
+                        <p>Modern SaaS & cloud infrastructure web application highlighting automated workflows, scalable plans, and conversion-focused UI sections.</p>
                         <ul class="proj-bullets">
-                            <li><i class="fa-solid fa-angle-right"></i> Cloud workflow & product telemetry UI</li>
-                            <li><i class="fa-solid fa-angle-right"></i> Interactive pricing tiers & feature comparison</li>
-                            <li><i class="fa-solid fa-angle-right"></i> Fast, lightweight frontend deployed on Vercel</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Cloud platform hero, metrics & feature grid</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Tiered plan layout & clean CTA hierarchy</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Fast client-side rendering on Vercel</li>
                         </ul>
                         <div class="stack-chips">
                             <span>React / JS</span><span>Modern CSS</span><span>UI/UX Systems</span><span>Vercel</span>
                         </div>
                     </div>
                     <a href="https://nexaflow-cloud.vercel.app/" target="_blank" class="demo-link-btn">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo — NexaFlow Cloud
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Demo — NexaFlow Cloud
                     </a>
                 </div>
 
                 <!-- 3) Verve Residences -->
                 <div class="cyber-card proj-card">
                     <div>
-                        <span class="proj-tag">FRONT END // LUXURY REAL ESTATE</span>
+                        <div class="proj-meta-top">
+                            <span class="proj-tag">BUILD #FE-103 // REAL ESTATE</span>
+                            <span class="live-status-pill"><i class="fa-solid fa-circle"></i> LIVE ON VERCEL</span>
+                        </div>
                         <h3>Verve Residences</h3>
-                        <p>An architectural and luxury real estate platform presenting premier residences, curated property galleries, and refined user navigation.</p>
+                        <div class="proj-domain-line">verve-residences.vercel.app</div>
+                        <p>Luxury residential & architectural showcase website presenting modern living spaces, property highlights, and structured visual presentation.</p>
                         <ul class="proj-bullets">
-                            <li><i class="fa-solid fa-angle-right"></i> Luxury property & architectural showcase gallery</li>
-                            <li><i class="fa-solid fa-angle-right"></i> Editorial typography & intuitive property browsing</li>
-                            <li><i class="fa-solid fa-angle-right"></i> Full multi-device responsive viewport support</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Architectural gallery & featured residences</li>
+                            <li><i class="fa-solid fa-check-circle"></i> High-contrast editorial visual hierarchy</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Adapted for desktop, tablet & mobile</li>
                         </ul>
                         <div class="stack-chips">
                             <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Vercel</span>
                         </div>
                     </div>
                     <a href="https://verve-residences.vercel.app/" target="_blank" class="demo-link-btn">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo — Verve Residences
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Demo — Verve Residences
                     </a>
                 </div>
 
             </div>
         </div>
 
-        <!-- 2. BACK END SUB-SECTION (WITH INTERACTIVE API PLAYGROUND) -->
+        <!-- 2. BACK END SUB-SECTION (WITH REALISTIC INTERACTIVE API TESTER) -->
         <div id="matrix-backend" class="matrix-panel">
             <div class="projects-grid">
                 <div class="cyber-card proj-card">
                     <div>
-                        <span class="proj-tag">BACK END // AUTOMATED DATA PIPELINE</span>
+                        <div class="proj-meta-top">
+                            <span class="proj-tag">SERVICE #BE-201 // CRON & RSS</span>
+                            <span class="live-status-pill"><i class="fa-solid fa-circle"></i> API READY</span>
+                        </div>
                         <h3>RSS News Aggregation Engine</h3>
-                        <p>Automated Node.js backend service using <code>rss-parser</code> and <code>node-cron</code> to continuously fetch, parse, deduplicate, and index live news feeds into MongoDB Atlas.</p>
+                        <div class="proj-domain-line">GET /api/v1/news/feed?category=...</div>
+                        <p>Automated Node.js backend service using <code>rss-parser</code> and <code>node-cron</code> to fetch, parse, deduplicate, and index live news feeds into MongoDB Atlas.</p>
                         <ul class="proj-bullets">
-                            <li><i class="fa-solid fa-angle-right"></i> Scheduled cron workers & XML/RSS stream parsing</li>
-                            <li><i class="fa-solid fa-angle-right"></i> RESTful endpoints for category & keyword queries</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Scheduled cron sync & XML feed ingestion</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Category filter query & MongoDB indexing</li>
                         </ul>
                         <div class="stack-chips">
                             <span>Node.js</span><span>Express</span><span>MongoDB Atlas</span><span>node-cron</span>
                         </div>
                     </div>
                     <button onclick="openApiDemo('rss')" class="demo-link-btn">
-                        <i class="fa-solid fa-terminal"></i> Test Live API Demo
+                        <i class="fa-solid fa-terminal"></i> Launch Live API Tester
                     </button>
                 </div>
 
                 <div class="cyber-card proj-card">
                     <div>
-                        <span class="proj-tag">BACK END // AUTH & SECURITY API</span>
+                        <div class="proj-meta-top">
+                            <span class="proj-tag">SERVICE #BE-202 // AUTH & RBAC</span>
+                            <span class="live-status-pill"><i class="fa-solid fa-circle"></i> API READY</span>
+                        </div>
                         <h3>Zero-Trust REST & GraphQL Core</h3>
-                        <p>Enterprise API architecture featuring JWT authentication, role-based access control, rate limiting, and structured relational/NoSQL database modeling.</p>
+                        <div class="proj-domain-line">POST /api/v1/auth/verify-session</div>
+                        <p>Secure backend API layer supporting JWT session verification, role-based access control (RBAC), rate limiting, and structured database responses.</p>
                         <ul class="proj-bullets">
-                            <li><i class="fa-solid fa-angle-right"></i> Token-based authentication & encrypted sessions</li>
-                            <li><i class="fa-solid fa-angle-right"></i> High-speed query optimization & CORS protection</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Bearer JWT token & role permission checks</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Rate-limit headers & structured JSON output</li>
                         </ul>
                         <div class="stack-chips">
                             <span>Node.js</span><span>PostgreSQL</span><span>JWT</span><span>GraphQL</span>
                         </div>
                     </div>
                     <button onclick="openApiDemo('auth')" class="demo-link-btn">
-                        <i class="fa-solid fa-shield-halved"></i> Test Live API Demo
+                        <i class="fa-solid fa-shield-halved"></i> Launch Live API Tester
                     </button>
                 </div>
             </div>
@@ -1421,57 +1466,89 @@
             <div class="projects-grid">
                 <div class="cyber-card proj-card">
                     <div>
-                        <span class="proj-tag">FULL STACK // HOSPITALITY</span>
+                        <div class="proj-meta-top">
+                            <span class="proj-tag">BUILD #FS-301 // RESTAURANT</span>
+                            <span class="live-status-pill"><i class="fa-solid fa-circle"></i> LIVE DEPLOY</span>
+                        </div>
                         <h3>Mojadar Restaurant BD</h3>
-                        <p>Complete restaurant web platform with interactive digital menu browsing, ordering workflow, and table reservation system.</p>
+                        <div class="proj-domain-line">mojadarrestaurentbd.netlify.app</div>
+                        <p>End-to-end restaurant web platform with interactive menu categories, dish presentation, and table reservation flow.</p>
+                        <ul class="proj-bullets">
+                            <li><i class="fa-solid fa-check-circle"></i> Menu showcase & customer booking workflow</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Live deployed on Netlify CDN</li>
+                        </ul>
                         <div class="stack-chips">
                             <span>Full Stack</span><span>JavaScript</span><span>Netlify</span>
                         </div>
                     </div>
                     <a href="https://mojadarrestaurentbd.netlify.app" target="_blank" class="demo-link-btn">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Live Website
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Website
                     </a>
                 </div>
 
                 <div class="cyber-card proj-card">
                     <div>
-                        <span class="proj-tag">FULL STACK // ENTERPRISE IT</span>
+                        <div class="proj-meta-top">
+                            <span class="proj-tag">BUILD #FS-302 // CORPORATE IT</span>
+                            <span class="live-status-pill"><i class="fa-solid fa-circle"></i> LIVE DEPLOY</span>
+                        </div>
                         <h3>Nexus Tech Solutions BD</h3>
-                        <p>Corporate IT & business solutions web portal engineered for service showcases, lead capture, and client onboarding.</p>
+                        <div class="proj-domain-line">nexustechsolutionsbd.netlify.app</div>
+                        <p>Business & IT solutions portal built to present enterprise services, technical capabilities, and client inquiries.</p>
+                        <ul class="proj-bullets">
+                            <li><i class="fa-solid fa-check-circle"></i> Service architecture & inquiry workflow</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Live production deployment on Netlify</li>
+                        </ul>
                         <div class="stack-chips">
                             <span>Full Stack</span><span>Modern UI</span><span>Netlify</span>
                         </div>
                     </div>
                     <a href="https://nexustechsolutionsbd.netlify.app" target="_blank" class="demo-link-btn">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Live Website
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Website
                     </a>
                 </div>
 
                 <div class="cyber-card proj-card">
                     <div>
-                        <span class="proj-tag">FULL STACK // TRAVEL PORTAL</span>
+                        <div class="proj-meta-top">
+                            <span class="proj-tag">BUILD #FS-303 // TRAVEL AGENCY</span>
+                            <span class="live-status-pill"><i class="fa-solid fa-circle"></i> LIVE DEPLOY</span>
+                        </div>
                         <h3>WanderLuxe World</h3>
-                        <p>Complete travel agency and tour management platform featuring interactive destination packages and booking workflows.</p>
+                        <div class="proj-domain-line">wanderluxeworld.netlify.app</div>
+                        <p>Complete travel agency web platform featuring tour packages, destination highlights, and booking inquiry experience.</p>
+                        <ul class="proj-bullets">
+                            <li><i class="fa-solid fa-check-circle"></i> Tour packages & travel booking journey</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Live responsive build on Netlify</li>
+                        </ul>
                         <div class="stack-chips">
-                            <span>Full Stack</span><span>Booking UI</span><span>Netlify</span>
+                            <span>Full Stack</span><span>Booking Flow</span><span>Netlify</span>
                         </div>
                     </div>
                     <a href="https://wanderluxeworld.netlify.app" target="_blank" class="demo-link-btn">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Live Website
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Website
                     </a>
                 </div>
 
                 <div class="cyber-card proj-card">
                     <div>
-                        <span class="proj-tag">FULL STACK // EDUCATION</span>
+                        <div class="proj-meta-top">
+                            <span class="proj-tag">BUILD #FS-304 // EDUCATION</span>
+                            <span class="live-status-pill"><i class="fa-solid fa-circle"></i> LIVE DEPLOY</span>
+                        </div>
                         <h3>Horizon Int. School & College</h3>
-                        <p>Smart educational institution web portal with academic announcements, admissions info, and interactive student access.</p>
+                        <div class="proj-domain-line">horizonintsclandclg.netlify.app</div>
+                        <p>Academic institution web portal organizing institutional info, notices, academic structure, and student/guardian access.</p>
+                        <ul class="proj-bullets">
+                            <li><i class="fa-solid fa-check-circle"></i> Institutional portal & academic structure</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Live deployed platform on Netlify</li>
+                        </ul>
                         <div class="stack-chips">
                             <span>Full Stack</span><span>Edu Portal</span><span>Netlify</span>
                         </div>
                     </div>
                     <a href="https://horizonintsclandclg.netlify.app" target="_blank" class="demo-link-btn">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Live Website
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Website
                     </a>
                 </div>
             </div>
@@ -1521,15 +1598,17 @@
     <div class="modal" id="apiModal">
         <div class="modal-box">
             <span class="close-modal" onclick="closeApiModal()">&times;</span>
-            <span class="hud-kicker">// LIVE BACKEND SIMULATOR</span>
+            <span class="hud-kicker">// LIVE BACKEND ENDPOINT SIMULATOR</span>
             <h3 id="apiModalTitle" style="font-family: 'Orbitron', sans-serif; color: #fff; font-size: 1.5rem;">API Playground</h3>
             <p id="apiModalDesc" style="color: var(--text-dim); font-size: 0.92rem; margin-top: 6px;"></p>
 
             <div class="api-console-box">
+                <div class="api-controls-row" id="apiFilterControls"></div>
+
                 <div class="api-endpoint-bar">
                     <div>
                         <span class="method-badge" id="apiMethod">GET</span>
-                        <span class="endpoint-url" id="apiUrl">/api/v1/news/latest</span>
+                        <span class="endpoint-url" id="apiUrl">/api/v1/news/feed</span>
                     </div>
                     <button onclick="executeApiPing()" class="cmd-chip" style="font-weight: 700;">
                         <i class="fa-solid fa-play"></i> Send Request
@@ -1538,8 +1617,8 @@
 
                 <div class="api-meta-row" id="apiMeta">
                     <span>STATUS: 200 OK</span>
-                    <span>LATENCY: 36ms</span>
-                    <span>CACHE: HIT</span>
+                    <span>LATENCY: 28ms</span>
+                    <span>CONTENT-TYPE: application/json</span>
                 </div>
 
                 <pre class="json-viewer" id="apiJsonOutput"></pre>
@@ -1547,7 +1626,7 @@
 
             <div class="hero-actions" style="justify-content: center; margin-bottom: 0;">
                 <a href="https://github.com/obaidsuad5-a11y" target="_blank" class="btn-cyber btn-cyber-primary">
-                    <i class="fa-brands fa-github"></i> View Backend Code on GitHub
+                    <i class="fa-brands fa-github"></i> Inspect GitHub Repositories
                 </a>
                 <button onclick="closeApiModal()" class="btn-cyber btn-cyber-outline">Close Console</button>
             </div>
@@ -1659,62 +1738,104 @@
             btn.classList.add('active');
         }
 
-        // 5. Interactive Backend API Demo Playground
+        // 5. Realistic Interactive Backend API Demo Playground
         let currentApiType = 'rss';
-        const apiPayloads = {
-            rss: {
-                title: "RSS News Aggregation Engine",
-                desc: "Automated cron worker fetching, deduplicating, and serving structured headlines from MongoDB Atlas.",
-                method: "GET",
-                url: "https://api.stackfusion.dev/v1/news/feed?category=tech&limit=2",
-                json: {
-                    status: "success",
-                    service: "rss-aggregator-cron",
-                    database: "MongoDB Atlas (Connected)",
-                    synced_articles: 142,
-                    data: [
-                        { id: "art_901", title: "Next-Gen Cloud Architecture Trends", source: "TechFeed", indexed: true },
-                        { id: "art_902", title: "Node.js High-Concurrency Benchmarks", source: "DevDaily", indexed: true }
+
+        function buildApiResponse(type) {
+            if (type === 'rss') {
+                const catSelect = document.getElementById('rssCategorySelect');
+                const category = catSelect ? catSelect.value : 'technology';
+                const urlEl = document.getElementById('apiUrl');
+                if (urlEl) urlEl.textContent = `/api/v1/news/feed?category=${category}&limit=2`;
+
+                return {
+                    httpStatus: 200,
+                    pipeline: "rss-parser + node-cron",
+                    storage: "MongoDB Atlas (Cluster0)",
+                    category: category,
+                    cronSchedule: "*/15 * * * *",
+                    articles: [
+                        {
+                            id: `sf_${category}_01`,
+                            headline: `${category.toUpperCase()} Dispatch: Scalable Cloud & Web Systems`,
+                            source: "StackFusion Feed Sync",
+                            deduplicated: true,
+                            publishedAt: new Date().toISOString()
+                        },
+                        {
+                            id: `sf_${category}_02`,
+                            headline: `Automated Feed Ingestion & Indexing Pipeline Report`,
+                            source: "Node Worker #02",
+                            deduplicated: true,
+                            publishedAt: new Date().toISOString()
+                        }
                     ]
-                }
-            },
-            auth: {
-                title: "Zero-Trust REST & GraphQL Core",
-                desc: "JWT token verification, role-based access control (RBAC), and rate-limited API response simulation.",
-                method: "POST",
-                url: "https://api.stackfusion.dev/v1/auth/verify-session",
-                json: {
-                    authenticated: true,
-                    role: "ADMIN_ARCHITECT",
-                    token_type: "Bearer JWT (HS256)",
-                    permissions: ["read:projects", "write:deploy", "manage:db"],
-                    rate_limit_remaining: 998
-                }
+                };
+            } else {
+                const roleSelect = document.getElementById('authRoleSelect');
+                const role = roleSelect ? roleSelect.value : 'ADMIN';
+                const urlEl = document.getElementById('apiUrl');
+                if (urlEl) urlEl.textContent = `/api/v1/auth/verify-session`;
+
+                return {
+                    httpStatus: 200,
+                    authEngine: "JWT (RS256) + RBAC Middleware",
+                    verifiedUser: "obaid.suad@stackfusion.dev",
+                    assignedRole: role,
+                    scopes: role === 'ADMIN'
+                        ? ["projects:read", "projects:write", "deployments:manage"]
+                        : ["projects:read", "profile:read"],
+                    tokenValid: true,
+                    checkedAt: new Date().toISOString()
+                };
             }
-        };
+        }
 
         function openApiDemo(type) {
             currentApiType = type;
-            const cfg = apiPayloads[type];
-            document.getElementById('apiModalTitle').textContent = cfg.title;
-            document.getElementById('apiModalDesc').textContent = cfg.desc;
-            document.getElementById('apiMethod').textContent = cfg.method;
-            document.getElementById('apiUrl').textContent = cfg.url;
-            document.getElementById('apiMeta').innerHTML = `<span>STATUS: 200 OK</span><span>LATENCY: ${Math.floor(Math.random()*25 + 24)}ms</span><span>ENGINE: Node.js</span>`;
-            document.getElementById('apiJsonOutput').textContent = JSON.stringify(cfg.json, null, 2);
+            const controls = document.getElementById('apiFilterControls');
+
+            if (type === 'rss') {
+                document.getElementById('apiModalTitle').textContent = "RSS News Aggregation Engine";
+                document.getElementById('apiModalDesc').textContent = "Select a feed topic and send a request to inspect structured JSON returned from the aggregation pipeline.";
+                document.getElementById('apiMethod').textContent = "GET";
+                controls.innerHTML = `
+                    <label style="font-size:0.78rem; color:#94a3b8;">Category Query:
+                        <select id="rssCategorySelect" class="api-select" onchange="executeApiPing()">
+                            <option value="technology">technology</option>
+                            <option value="bangladesh">bangladesh</option>
+                            <option value="business">business</option>
+                        </select>
+                    </label>
+                `;
+            } else {
+                document.getElementById('apiModalTitle').textContent = "Zero-Trust REST & GraphQL Core";
+                document.getElementById('apiModalDesc').textContent = "Choose a role context and send a request to test token claims and access permissions.";
+                document.getElementById('apiMethod').textContent = "POST";
+                controls.innerHTML = `
+                    <label style="font-size:0.78rem; color:#94a3b8;">Role Claim:
+                        <select id="authRoleSelect" class="api-select" onchange="executeApiPing()">
+                            <option value="ADMIN">ADMIN</option>
+                            <option value="EDITOR">EDITOR</option>
+                            <option value="VIEWER">VIEWER</option>
+                        </select>
+                    </label>
+                `;
+            }
+
+            document.getElementById('apiMeta').innerHTML = `<span>STATUS: 200 OK</span><span>LATENCY: ${Math.floor(Math.random()*20 + 18)}ms</span><span>CONTENT-TYPE: application/json</span>`;
+            document.getElementById('apiJsonOutput').textContent = JSON.stringify(buildApiResponse(type), null, 2);
             document.getElementById('apiModal').style.display = 'flex';
         }
 
         function executeApiPing() {
             const out = document.getElementById('apiJsonOutput');
             const meta = document.getElementById('apiMeta');
-            out.textContent = "// Executing live request to StackFusion Edge Server...";
+            out.textContent = "// Dispatching request to backend service...";
             setTimeout(() => {
-                const cfg = apiPayloads[currentApiType];
-                const freshData = { ...cfg.json, timestamp: new Date().toISOString() };
-                meta.innerHTML = `<span>STATUS: 200 OK</span><span>LATENCY: ${Math.floor(Math.random()*22 + 19)}ms</span><span>TIMESTAMP: LIVE</span>`;
-                out.textContent = JSON.stringify(freshData, null, 2);
-            }, 350);
+                meta.innerHTML = `<span>STATUS: 200 OK</span><span>LATENCY: ${Math.floor(Math.random()*22 + 16)}ms</span><span>RESPONSE: LIVE</span>`;
+                out.textContent = JSON.stringify(buildApiResponse(currentApiType), null, 2);
+            }, 260);
         }
 
         function closeApiModal() { document.getElementById('apiModal').style.display = 'none'; }
