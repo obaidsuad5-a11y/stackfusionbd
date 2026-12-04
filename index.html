@@ -3,54 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StackFusion | Obaid Hasan Suad — Next-Gen Full Stack Architecture</title>
+  <title>StackFusion | Obaid Hasan Suad — Full Stack Digital Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
-            display: ['Space Grotesk', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
           },
           animation: {
-            'blob': 'blob 12s infinite',
-            'robot-float': 'robotFloat 1.6s ease-in-out infinite',
-            'visor-scan': 'visorScan 1.4s ease-in-out infinite',
-            'core-pulse': 'corePulse 1.1s ease-in-out infinite',
-            'arm-wave': 'armWave 1.4s ease-in-out infinite',
-            'scan-beam': 'scanBeam 1.6s linear infinite',
+            'aurora': 'aurora 14s ease-in-out infinite',
+            'robot-hover': 'robotHover 1.5s ease-in-out infinite',
+            'eye-sweep': 'eyeSweep 1.35s ease-in-out infinite',
+            'pulse-ring': 'pulseRing 1.1s ease-in-out infinite',
+            'arm-tilt': 'armTilt 1.35s ease-in-out infinite',
           },
           keyframes: {
-            blob: {
-              '0%': { transform: 'translate(0px, 0px) scale(1)' },
-              '33%': { transform: 'translate(28px, -36px) scale(1.08)' },
-              '66%': { transform: 'translate(-20px, 24px) scale(0.96)' },
-              '100%': { transform: 'translate(0px, 0px) scale(1)' },
+            aurora: {
+              '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+              '33%': { transform: 'translate(36px, -28px) scale(1.08)' },
+              '66%': { transform: 'translate(-28px, 24px) scale(0.95)' },
             },
-            robotFloat: {
+            robotHover: {
               '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-9px)' },
+              '50%': { transform: 'translateY(-10px)' },
             },
-            visorScan: {
-              '0%, 100%': { transform: 'translateX(-12px)' },
-              '50%': { transform: 'translateX(12px)' },
+            eyeSweep: {
+              '0%, 100%': { transform: 'translateX(-11px)' },
+              '50%': { transform: 'translateX(11px)' },
             },
-            corePulse: {
-              '0%, 100%': { transform: 'scale(0.9)', opacity: '0.75' },
+            pulseRing: {
+              '0%, 100%': { transform: 'scale(0.92)', opacity: '0.75' },
               '50%': { transform: 'scale(1.18)', opacity: '1' },
             },
-            armWave: {
+            armTilt: {
               '0%, 100%': { transform: 'rotate(0deg)' },
-              '50%': { transform: 'rotate(-16deg)' },
-            },
-            scanBeam: {
-              '0%': { transform: 'translateY(-100%)' },
-              '100%': { transform: 'translateY(250%)' },
+              '50%': { transform: 'rotate(-18deg)' },
             }
           }
         }
@@ -59,11 +53,11 @@
   </script>
   <style>
     :root {
-      --bg-primary: #03060e;
+      --bg-canvas: #040711;
     }
     body {
-      background-color: var(--bg-primary);
-      color: #e2e8f0;
+      background-color: var(--bg-canvas);
+      color: #f1f5f9;
       overflow-x: hidden;
     }
 
@@ -73,9 +67,9 @@
       inset: 0;
       z-index: 9999;
       background:
-        radial-gradient(circle at 50% 38%, rgba(34, 211, 238, 0.14), transparent 45%),
-        radial-gradient(circle at 75% 70%, rgba(99, 102, 241, 0.12), transparent 50%),
-        #03060e;
+        radial-gradient(circle at 50% 36%, rgba(6, 182, 212, 0.18), transparent 44%),
+        radial-gradient(circle at 72% 68%, rgba(168, 85, 247, 0.14), transparent 48%),
+        #040711;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -85,60 +79,60 @@
     #robot-preloader.fade-out {
       opacity: 0;
       visibility: hidden;
-      transform: scale(1.03);
+      transform: scale(1.04);
       pointer-events: none;
     }
 
-    /* Subtle Tech Grid */
-    .cyber-grid {
-      background-size: 48px 48px;
-      background-image:
-        linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
-      mask-image: radial-gradient(ellipse 82% 72% at 50% 18%, #000 62%, transparent 100%);
+    /* Dot Matrix Backdrop */
+    .dot-matrix {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 20%, #000 58%, transparent 100%);
     }
 
-    /* Liquid Glass + Spotlight Card */
-    .spotlight-card {
+    /* Interactive Glow Card */
+    .glow-panel {
       position: relative;
-      background: linear-gradient(155deg, rgba(15, 23, 42, 0.78), rgba(6, 10, 20, 0.94));
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: linear-gradient(160deg, rgba(17, 25, 46, 0.82), rgba(8, 13, 26, 0.95));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       border: 1px solid rgba(148, 163, 184, 0.14);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+      border-radius: 22px;
       overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
     }
-    .spotlight-card::before {
+    .glow-panel::before {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: inherit;
       padding: 1px;
       background: radial-gradient(
-        520px circle at var(--mouse-x, -520px) var(--mouse-y, -520px),
-        rgba(34, 211, 238, 0.42),
-        transparent 42%
+        480px circle at var(--mx, -480px) var(--my, -480px),
+        rgba(34, 211, 238, 0.45),
+        rgba(168, 85, 247, 0.22) 35%,
+        transparent 60%
       );
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
       pointer-events: none;
     }
-    .spotlight-card::after {
+    .glow-panel::after {
       content: "";
       position: absolute;
       inset: 0;
       background: radial-gradient(
-        460px circle at var(--mouse-x, -460px) var(--mouse-y, -460px),
+        420px circle at var(--mx, -420px) var(--my, -420px),
         rgba(34, 211, 238, 0.08),
-        transparent 48%
+        transparent 50%
       );
       pointer-events: none;
     }
-    .spotlight-card:hover {
+    .glow-panel:hover {
       transform: translateY(-4px);
       border-color: rgba(34, 211, 238, 0.36);
-      box-shadow: 0 22px 44px -16px rgba(0, 0, 0, 0.75), 0 0 28px -6px rgba(34, 211, 238, 0.16);
+      box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.8), 0 0 30px -8px rgba(34, 211, 238, 0.18);
     }
 
     .reveal {
@@ -146,13 +140,13 @@
       transform: translateY(20px);
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .reveal.active {
+    .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
     ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #03060e; }
+    ::-webkit-scrollbar-track { background: #040711; }
     ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: #22d3ee; }
 
@@ -167,206 +161,195 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+<body class="antialiased selection:bg-cyan-400/25 selection:text-cyan-200">
 
   <!-- ========================================== -->
   <!-- 3-SECOND FUNCTIONAL ROBOT INTRO ANIMATION  -->
   <!-- ========================================== -->
   <div id="robot-preloader" aria-label="StackFusion 3-Second Robot Boot Screen">
     <div class="absolute w-72 h-72 rounded-full border border-cyan-400/15 animate-ping" style="animation-duration: 2s;"></div>
-    <div class="absolute w-[24rem] h-[24rem] rounded-full border border-indigo-400/10"></div>
+    <div class="absolute w-96 h-96 rounded-full border border-purple-400/10"></div>
 
     <button onclick="dismissPreloader()" class="fixed top-6 right-6 z-20 px-3.5 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-300 hover:text-cyan-300 font-mono text-xs transition">
       SKIP <span id="robot-countdown" class="text-cyan-400 font-bold">3.0s</span> →
     </button>
 
-    <div onclick="pulseRobotCore()" class="relative z-10 cursor-pointer select-none animate-robot-float" title="Click robot to boost core signal">
-      <svg id="sf-robot-svg" width="176" height="196" viewBox="0 0 176 196" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-[0_0_32px_rgba(34,211,238,0.38)]">
-        <!-- Antenna -->
+    <div onclick="pulseRobotCore()" class="relative z-10 cursor-pointer select-none animate-robot-hover" title="Click robot to boost signal">
+      <svg width="176" height="196" viewBox="0 0 176 196" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-[0_0_34px_rgba(34,211,238,0.4)]">
         <line x1="88" y1="12" x2="88" y2="32" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
-        <circle id="robot-antenna-tip" cx="88" cy="10" r="6.5" fill="#22d3ee" class="animate-core-pulse"/>
+        <circle id="robot-antenna-tip" cx="88" cy="10" r="6.5" fill="#22d3ee" class="animate-pulse-ring"/>
 
-        <!-- Head -->
-        <rect x="44" y="32" width="88" height="54" rx="15" fill="#0b1326" stroke="#38bdf8" stroke-width="2.5"/>
-        <rect x="31" y="47" width="10" height="24" rx="4" fill="#1e293b" stroke="#6366f1" stroke-width="2"/>
-        <rect x="135" y="47" width="10" height="24" rx="4" fill="#1e293b" stroke="#6366f1" stroke-width="2"/>
+        <rect x="44" y="32" width="88" height="54" rx="15" fill="#0c152b" stroke="#22d3ee" stroke-width="2.5"/>
+        <rect x="31" y="47" width="10" height="24" rx="4" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+        <rect x="135" y="47" width="10" height="24" rx="4" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
 
-        <!-- Visor & Scanning Eyes -->
         <rect x="54" y="43" width="68" height="30" rx="8.5" fill="#030712" stroke="#1e293b" stroke-width="1.5"/>
-        <g class="animate-visor-scan">
+        <g class="animate-eye-sweep">
           <rect x="65" y="52" width="14" height="12" rx="4" fill="#22d3ee"/>
           <rect x="97" y="52" width="14" height="12" rx="4" fill="#22d3ee"/>
         </g>
 
-        <!-- Neck -->
         <rect x="78" y="86" width="20" height="12" rx="3" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
 
-        <!-- Torso -->
-        <rect x="48" y="98" width="80" height="62" rx="16" fill="#0b1326" stroke="#38bdf8" stroke-width="2.5"/>
-        <circle cx="88" cy="127" r="15.5" fill="#061024" stroke="#6366f1" stroke-width="2"/>
-        <circle id="robot-chest-core" cx="88" cy="127" r="7.5" fill="#10b981" class="animate-core-pulse"/>
+        <rect x="48" y="98" width="80" height="62" rx="16" fill="#0c152b" stroke="#22d3ee" stroke-width="2.5"/>
+        <circle cx="88" cy="127" r="15.5" fill="#061024" stroke="#a855f7" stroke-width="2"/>
+        <circle id="robot-chest-core" cx="88" cy="127" r="7.5" fill="#10b981" class="animate-pulse-ring"/>
 
-        <!-- Arms -->
-        <g class="origin-[48px_110px] animate-arm-wave">
-          <rect x="19" y="104" width="24" height="12" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+        <g class="origin-[48px_110px] animate-arm-tilt">
+          <rect x="19" y="104" width="24" height="12" rx="6" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
           <circle cx="17" cy="110" r="5" fill="#22d3ee"/>
         </g>
-        <rect x="133" y="104" width="24" height="12" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-        <circle cx="159" cy="110" r="5" fill="#6366f1"/>
+        <rect x="133" y="104" width="24" height="12" rx="6" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
+        <circle cx="159" cy="110" r="5" fill="#a855f7"/>
 
-        <!-- Base & Thrusters -->
-        <rect x="58" y="164" width="20" height="10" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
-        <rect x="98" y="164" width="20" height="10" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+        <rect x="58" y="164" width="20" height="10" rx="4" fill="#1e293b" stroke="#22d3ee" stroke-width="1.8"/>
+        <rect x="98" y="164" width="20" height="10" rx="4" fill="#1e293b" stroke="#22d3ee" stroke-width="1.8"/>
         <ellipse cx="68" cy="181" rx="11" ry="3.5" fill="#22d3ee" opacity="0.55"/>
         <ellipse cx="108" cy="181" rx="11" ry="3.5" fill="#22d3ee" opacity="0.55"/>
       </svg>
     </div>
 
     <div class="relative z-10 mt-4 w-72 sm:w-80 text-center font-mono">
-      <div class="text-xs tracking-widest text-cyan-400 font-semibold">STACKFUSION BOT // v5.2</div>
-      <div id="robot-status-text" class="text-[11px] text-slate-400 mt-1 h-4">BOOTING NEURAL CORE...</div>
+      <div class="text-xs tracking-widest text-cyan-400 font-semibold">StackFusion BOT // INIT</div>
+      <div id="robot-status-text" class="text-[11px] text-slate-400 mt-1 h-4">BOOTING WORKSPACE...</div>
 
       <div class="w-full h-2 bg-slate-900 border border-slate-800 rounded-full overflow-hidden mt-3 p-0.5">
-        <div id="robot-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-indigo-500 to-emerald-400 rounded-full transition-all duration-75" style="width: 0%;"></div>
+        <div id="robot-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-purple-500 to-emerald-400 rounded-full transition-all duration-75" style="width: 0%;"></div>
       </div>
       <div class="flex justify-between text-[10px] text-slate-500 mt-1.5">
         <span id="robot-percent">0%</span>
-        <span>AUTO-LAUNCH: 3.0s</span>
+        <span>3.0s BOOT</span>
       </div>
     </div>
   </div>
 
-  <!-- Top Scroll Progress Bar -->
-  <div id="scroll-progress" class="fixed top-0 left-0 h-[2.5px] bg-gradient-to-r from-cyan-400 via-indigo-500 to-emerald-400 z-50 transition-all duration-150" style="width: 0%"></div>
+  <!-- Top Scroll Bar -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[2.5px] bg-gradient-to-r from-cyan-400 via-purple-500 to-emerald-400 z-50" style="width: 0%"></div>
 
-  <!-- Ambient Background -->
+  <!-- Ambient Aurora & Dot Matrix -->
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-    <div class="absolute inset-0 cyber-grid"></div>
-    <div class="absolute -top-32 -left-24 w-[480px] h-[480px] bg-cyan-500/10 rounded-full blur-[135px] animate-blob"></div>
-    <div class="absolute top-1/3 -right-24 w-[440px] h-[440px] bg-indigo-600/10 rounded-full blur-[135px] animate-blob" style="animation-delay: 3s;"></div>
-    <div class="absolute bottom-0 left-1/3 w-[400px] h-[400px] bg-emerald-500/5 rounded-full blur-[135px] animate-blob" style="animation-delay: 6s;"></div>
+    <div class="absolute inset-0 dot-matrix"></div>
+    <div class="absolute -top-24 left-1/4 w-[460px] h-[460px] bg-cyan-500/12 rounded-full blur-[135px] animate-aurora"></div>
+    <div class="absolute top-1/3 right-1/5 w-[420px] h-[420px] bg-purple-600/12 rounded-full blur-[135px] animate-aurora" style="animation-delay: 4s;"></div>
+    <div class="absolute bottom-0 left-1/3 w-[380px] h-[380px] bg-emerald-500/8 rounded-full blur-[135px] animate-aurora" style="animation-delay: 8s;"></div>
   </div>
 
-  <!-- Floating Glass Header -->
+  <!-- Navbar -->
   <header class="sticky top-3 z-40 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto rounded-2xl border border-slate-800/80 bg-[#070c18]/80 backdrop-blur-xl px-4 sm:px-6 h-16 flex items-center justify-between shadow-2xl shadow-black/50">
+    <div class="max-w-7xl mx-auto rounded-2xl border border-slate-800/80 bg-[#070c19]/80 backdrop-blur-xl px-4 sm:px-6 h-16 flex items-center justify-between shadow-2xl shadow-black/50">
       <a href="#" class="flex items-center gap-3 group">
-        <div class="relative w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-sky-500 to-indigo-600 p-[1px] shadow-lg shadow-cyan-500/20">
-          <div class="w-full h-full bg-[#050914] rounded-[11px] flex items-center justify-center font-mono font-bold text-cyan-400 group-hover:text-white transition">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-sky-500 to-purple-600 p-[1px] shadow-lg shadow-cyan-500/20">
+          <div class="w-full h-full bg-[#060a15] rounded-[11px] flex items-center justify-center font-mono font-bold text-cyan-400 group-hover:text-white transition">
             SF
           </div>
         </div>
-        <div>
-          <span class="font-display font-bold text-lg tracking-tight text-white block leading-none">
-            StackFusion
-          </span>
-          <span class="font-mono text-[10px] text-slate-400 tracking-widest">v5.2 // STUDIO</span>
-        </div>
+        <span class="font-display font-extrabold text-xl tracking-tight text-white">
+          StackFusion
+        </span>
       </a>
 
       <nav class="hidden md:flex items-center gap-1 bg-slate-900/75 p-1 rounded-xl border border-slate-800/80 font-mono text-xs">
-        <a href="#core" class="px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 transition">Core</a>
-        <a href="#system" class="px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 transition">System</a>
-        <a href="#stack" class="px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 transition">Stack</a>
+        <a href="#home" class="px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 transition">Home</a>
+        <a href="#about" class="px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 transition">About</a>
+        <a href="#skills" class="px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 transition">Skills</a>
         <a href="#projects" class="px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 transition">Projects</a>
         <a href="#contact" class="px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 transition">Contact</a>
       </nav>
 
       <div class="flex items-center gap-2.5">
         <button onclick="openCmdModal()" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-400 hover:text-cyan-300 font-mono text-xs transition">
-          <span>Search...</span>
+          <span>Quick Find</span>
           <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] bg-slate-800 text-slate-300 rounded border border-slate-700">Ctrl K</kbd>
         </button>
-
         <span class="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 font-mono text-xs">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-          ONLINE
+          AVAILABLE
         </span>
       </div>
     </div>
   </header>
 
   <!-- Hero Section -->
-  <section id="core" class="relative pt-14 pb-20 z-10">
+  <section id="home" class="relative pt-14 pb-20 z-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid lg:grid-cols-12 gap-10 items-center">
         
         <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 font-mono text-xs text-cyan-300">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-400/30 font-mono text-xs text-purple-300">
             <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-            <span>NEXT-GEN FULL STACK ENGINEERING // 2026</span>
+            <span>FULL STACK WEB STUDIO // OBAID HASAN SUAD</span>
           </div>
 
-          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.65rem] font-bold tracking-tight text-white leading-[1.08]">
-            Architecting <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400">High-Velocity</span> Digital Systems.
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.7rem] font-extrabold tracking-tight text-white leading-[1.07]">
+            Crafting Bold & Scalable <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-400 to-purple-400">Web Experiences</span> with StackFusion.
           </h1>
 
           <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-            Founded by <strong class="text-white font-semibold">Obaid Hasan Suad</strong>, <strong class="text-cyan-400 font-semibold">StackFusion</strong> engineers ultra-responsive frontends, automated backend data engines, and production-grade full-stack applications built for speed and scale.
+            <strong class="text-white font-semibold">StackFusion</strong> delivers sleek front-end interfaces, reliable back-end APIs, secure payment flows, and complete full-stack web applications tailored for modern businesses.
           </p>
 
           <div class="flex flex-wrap items-center gap-3.5 pt-2">
-            <a href="#projects" class="group relative inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-mono font-bold text-sm shadow-lg shadow-cyan-500/25 hover:shadow-cyan-400/40 transition-all">
-              <span>Explore Project Matrix</span>
-              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-purple-500 text-slate-950 font-mono font-bold text-sm shadow-lg shadow-cyan-500/20 hover:opacity-95 transition">
+              <span>View Live Projects</span>
+              <span>→</span>
             </a>
-            <button onclick="openCvModal()" class="px-6 py-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-cyan-500/50 text-slate-200 font-mono text-sm transition">
-              Access Dossier / CV
+            <button onclick="openCvModal()" class="px-6 py-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400/50 text-slate-200 font-mono text-sm transition">
+              Resume / CV
             </button>
-            <button onclick="openApiModal('GET /api/v1/system/health')" class="px-4 py-3.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 font-mono text-xs transition">
-              ⚡ API Sandbox
+            <button onclick="openApiModal('GET /api/v1/news/feed?category=tech')" class="px-4 py-3.5 rounded-xl bg-purple-500/10 hover:bg-purple-500/20 border border-purple-400/30 text-purple-300 font-mono text-xs transition">
+              ⚡ API Tester
             </button>
           </div>
 
           <div class="grid grid-cols-3 gap-4 pt-6">
-            <div class="spotlight-card rounded-2xl p-4">
-              <div class="text-2xl sm:text-3xl font-display font-bold text-cyan-400">03</div>
-              <div class="text-[11px] font-mono text-slate-400 uppercase mt-1">Core Architecture Tiers</div>
+            <div class="glow-panel p-4">
+              <div class="text-2xl sm:text-3xl font-display font-extrabold text-cyan-400">03</div>
+              <div class="text-[11px] font-mono text-slate-400 uppercase mt-1">Solution Tracks</div>
             </div>
-            <div class="spotlight-card rounded-2xl p-4">
-              <div class="text-2xl sm:text-3xl font-display font-bold text-white">14+</div>
-              <div class="text-[11px] font-mono text-slate-400 uppercase mt-1">Production Builds</div>
+            <div class="glow-panel p-4">
+              <div class="text-2xl sm:text-3xl font-display font-extrabold text-white">14</div>
+              <div class="text-[11px] font-mono text-slate-400 uppercase mt-1">Live Builds & APIs</div>
             </div>
-            <div class="spotlight-card rounded-2xl p-4">
-              <div class="text-2xl sm:text-3xl font-display font-bold text-emerald-400">99.9%</div>
-              <div class="text-[11px] font-mono text-slate-400 uppercase mt-1">Global Edge Uptime</div>
+            <div class="glow-panel p-4">
+              <div class="text-2xl sm:text-3xl font-display font-extrabold text-emerald-400">100%</div>
+              <div class="text-[11px] font-mono text-slate-400 uppercase mt-1">Responsive Craft</div>
             </div>
           </div>
         </div>
 
-        <!-- Right Interactive Terminal -->
+        <!-- Right Interactive Console -->
         <div class="lg:col-span-5">
-          <div class="spotlight-card rounded-2xl shadow-2xl font-mono text-xs sm:text-sm">
+          <div class="glow-panel shadow-2xl font-mono text-xs sm:text-sm">
             <div class="px-4 py-3 bg-slate-900/90 border-b border-slate-800/90 flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
                 <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
                 <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
               </div>
-              <span class="text-slate-400 text-[11px]">stackfusion@core:~# zsh</span>
-              <span class="text-[10px] px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">INTERACTIVE</span>
+              <span class="text-slate-400 text-[11px]">StackFusion://console</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-400/25">LIVE SHELL</span>
             </div>
 
-            <div class="p-5 space-y-4 min-h-[300px] flex flex-col justify-between">
+            <div class="p-5 space-y-4 min-h-[295px] flex flex-col justify-between">
               <div id="terminal-output" class="space-y-2.5 text-slate-300 leading-relaxed">
-                <p class="text-cyan-400">$ boot stackfusion --mode=production</p>
-                <p class="text-emerald-400">✔ Lead Architect: <strong class="text-white">Obaid Hasan Suad</strong></p>
-                <p class="text-emerald-400">✔ Active Nodes: Front End (3) | Back End (4) | Full Stack (7)</p>
-                <p class="text-slate-400 text-xs pt-1">// Run a command below or press <span class="text-cyan-300">Ctrl+K</span> for Command Palette:</p>
+                <p class="text-cyan-400">$ StackFusion --status</p>
+                <p class="text-emerald-400">✔ Founder & Developer: <strong class="text-white">Obaid Hasan Suad</strong></p>
+                <p class="text-purple-300">✔ Builds Ready: Front End (3) • Back End (4) • Full Stack (7)</p>
+                <p class="text-slate-400 text-xs pt-1">// Click a quick action below to inspect:</p>
               </div>
 
               <div class="pt-4 border-t border-slate-800/80 flex flex-wrap gap-2">
-                <button onclick="runTerminalCmd('whoami')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-cyan-500/20 border border-slate-700 hover:border-cyan-500/50 text-cyan-300 text-xs transition">
-                  whoami
+                <button onclick="runTerminalCmd('whoami')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-cyan-500/20 border border-slate-700 hover:border-cyan-400/50 text-cyan-300 text-xs transition">
+                  about-me
                 </button>
-                <button onclick="runTerminalCmd('stack')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-cyan-500/20 border border-slate-700 hover:border-cyan-500/50 text-cyan-300 text-xs transition">
-                  --stack
+                <button onclick="runTerminalCmd('stack')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-cyan-500/20 border border-slate-700 hover:border-cyan-400/50 text-cyan-300 text-xs transition">
+                  tech-stack
                 </button>
-                <button onclick="runTerminalCmd('projects')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-cyan-500/20 border border-slate-700 hover:border-cyan-500/50 text-cyan-300 text-xs transition">
-                  ls /builds
+                <button onclick="runTerminalCmd('projects')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-cyan-500/20 border border-slate-700 hover:border-cyan-400/50 text-cyan-300 text-xs transition">
+                  all-projects
                 </button>
-                <button onclick="runTerminalCmd('connect')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-cyan-500/20 border border-slate-700 hover:border-cyan-500/50 text-cyan-300 text-xs transition">
-                  --uplink
+                <button onclick="runTerminalCmd('connect')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-cyan-500/20 border border-slate-700 hover:border-cyan-400/50 text-cyan-300 text-xs transition">
+                  contact-info
                 </button>
               </div>
             </div>
@@ -377,178 +360,178 @@
     </div>
   </section>
 
-  <!-- Bento Grid System Section -->
-  <section id="system" class="py-16 relative z-10 reveal">
+  <!-- About & Process Section -->
+  <section id="about" class="py-16 relative z-10 reveal">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="mb-10">
-        <span class="font-mono text-xs text-cyan-400 tracking-widest uppercase">// BENTO SYSTEM OVERVIEW</span>
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Lead Architect & Engineering Core</h2>
+        <span class="font-mono text-xs text-purple-400 tracking-widest uppercase">// ABOUT StackFusion</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">Modern Engineering & Workflow</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
-        <div class="md:col-span-7 spotlight-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+        <div class="md:col-span-7 glow-panel p-6 sm:p-8 flex flex-col justify-between">
           <div class="space-y-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 font-mono text-xs text-indigo-300">
-              <span>FOUNDER // LEAD FULL STACK ENGINEER</span>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 font-mono text-xs text-cyan-300">
+              <span>OBAID HASAN SUAD // FULL STACK DEVELOPER</span>
             </div>
-            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">Obaid Hasan Suad</h3>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">From Clean UI to Production Databases</h3>
             <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
-              Full Stack Web Developer & Founder of <strong class="text-cyan-400">StackFusion</strong>. Bridging modern UI/UX precision with resilient server-side architectures, automated cron/webhook workflows, and global cloud deployments.
+              At <strong class="text-cyan-400">StackFusion</strong>, every project is built with clean architecture, fast loading speed, and mobile-first responsiveness—covering interactive React/Tailwind front ends, Node/Express/PHP APIs, Stripe webhooks, and MySQL/PostgreSQL/MongoDB backends.
             </p>
           </div>
           <div class="grid sm:grid-cols-2 gap-3 pt-6 mt-6 border-t border-slate-800/80 font-mono text-xs">
             <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
-              <span class="text-cyan-400 block mb-1">FRONTEND CRAFT</span>
-              <span class="text-slate-300">React, Next.js, Tailwind & High-FPS Motion</span>
+              <span class="text-cyan-400 block mb-1">UI & INTERACTION</span>
+              <span class="text-slate-300">React, Next.js, Tailwind CSS & Modern JS</span>
             </div>
             <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
-              <span class="text-emerald-400 block mb-1">BACKEND ENGINES</span>
-              <span class="text-slate-300">Node, Express, REST/GraphQL, Stripe & SQL/NoSQL</span>
+              <span class="text-purple-400 block mb-1">API & CLOUD DEPLOY</span>
+              <span class="text-slate-300">Node, Express, MySQL, MongoDB, Vercel & Render</span>
             </div>
           </div>
         </div>
 
-        <div class="md:col-span-5 spotlight-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+        <div class="md:col-span-5 glow-panel p-6 sm:p-8 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between font-mono text-xs mb-4">
-              <span class="text-emerald-400">● TELEMETRY & AVAILABILITY</span>
-              <span class="text-slate-400">DHAKA // UTC+6</span>
+              <span class="text-emerald-400">● PROJECT INQUIRIES OPEN</span>
+              <span class="text-slate-400">BANGLADESH // GLOBAL</span>
             </div>
-            <h4 class="font-display text-xl font-bold text-white mb-2">Open for Full-Stack Builds & Freelance Contracts</h4>
+            <h4 class="font-display text-xl font-bold text-white mb-2">Need a Custom Website, Dashboard, or API?</h4>
             <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              Available for custom SaaS MVP development, REST API integrations, payment gateway setup, and high-converting business platforms.
+              Whether you need a business landing page, booking/hospitality platform, management portal, or REST API integration, <strong class="text-white">StackFusion</strong> turns ideas into live products.
             </p>
           </div>
           <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
             <div class="font-mono text-xs">
-              <span class="text-slate-400 block">RESPONSE SLA</span>
-              <span class="text-white font-bold">&lt; 2 Hours</span>
+              <span class="text-slate-400 block">DIRECT WHATSAPP</span>
+              <span class="text-cyan-300 font-bold">01406164937</span>
             </div>
-            <a href="#contact" class="px-4 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-400 text-cyan-300 hover:text-slate-950 border border-cyan-500/40 font-mono text-xs font-bold transition">
-              Initiate Uplink ↗
+            <a href="#contact" class="px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-mono text-xs font-bold transition">
+              Get in Touch ↗
             </a>
           </div>
         </div>
 
-        <div class="md:col-span-3 spotlight-card rounded-2xl p-5">
-          <div class="font-mono text-xs text-cyan-400 mb-2">01 // BLUEPRINT</div>
-          <h4 class="font-bold text-white text-base">System Architecture</h4>
-          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">ER database schemas, API contracts & responsive wireframing.</p>
+        <div class="md:col-span-3 glow-panel p-5">
+          <div class="font-mono text-xs text-cyan-400 mb-2">STEP 01</div>
+          <h4 class="font-bold text-white text-base">Plan & Wireframe</h4>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Clear feature scope, page layout & database structure.</p>
         </div>
 
-        <div class="md:col-span-3 spotlight-card rounded-2xl p-5">
-          <div class="font-mono text-xs text-indigo-400 mb-2">02 // SYNTHESIS</div>
-          <h4 class="font-bold text-white text-base">Front End UI/UX</h4>
-          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Modular React/Tailwind components with accessible micro-interactions.</p>
+        <div class="md:col-span-3 glow-panel p-5">
+          <div class="font-mono text-xs text-purple-400 mb-2">STEP 02</div>
+          <h4 class="font-bold text-white text-base">Front End Build</h4>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Sharp, responsive & animated interfaces across all screens.</p>
         </div>
 
-        <div class="md:col-span-3 spotlight-card rounded-2xl p-5">
-          <div class="font-mono text-xs text-emerald-400 mb-2">03 // CORE LOGIC</div>
-          <h4 class="font-bold text-white text-base">Back End & Auth</h4>
-          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">JWT RBAC security, Stripe webhooks, cron jobs & query indexing.</p>
+        <div class="md:col-span-3 glow-panel p-5">
+          <div class="font-mono text-xs text-emerald-400 mb-2">STEP 03</div>
+          <h4 class="font-bold text-white text-base">Back End & Logic</h4>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Authentication, APIs, payments, cron & database storage.</p>
         </div>
 
-        <div class="md:col-span-3 spotlight-card rounded-2xl p-5">
-          <div class="font-mono text-xs text-amber-400 mb-2">04 // EDGE LAUNCH</div>
-          <h4 class="font-bold text-white text-base">CI/CD Deployment</h4>
-          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Zero-downtime global CDN launch on Vercel, Netlify, Render & AWS.</p>
+        <div class="md:col-span-3 glow-panel p-5">
+          <div class="font-mono text-xs text-amber-400 mb-2">STEP 04</div>
+          <h4 class="font-bold text-white text-base">Live Deployment</h4>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Tested & launched on Vercel, Netlify, Render or custom hosting.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Tech Stack Section -->
-  <section id="stack" class="py-16 relative z-10 reveal">
+  <!-- Skills Matrix Section -->
+  <section id="skills" class="py-16 relative z-10 reveal">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="mb-10">
-        <span class="font-mono text-xs text-cyan-400 tracking-widest uppercase">// CAPABILITY MODULES</span>
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Full Stack Technology Matrix</h2>
+        <span class="font-mono text-xs text-cyan-400 tracking-widest uppercase">// TECHNICAL STACK</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">Core Capabilities</h2>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="spotlight-card rounded-2xl p-5">
+        <div class="glow-panel p-5">
           <div class="flex justify-between items-center font-mono text-xs text-cyan-400 mb-2">
-            <span>FRONTEND CORE</span><span>96%</span>
+            <span>FRONTEND</span><span>96%</span>
           </div>
           <h4 class="font-bold text-white">React & Next.js</h4>
-          <p class="text-xs text-slate-400 mt-1">Component Architecture & SSR</p>
+          <p class="text-xs text-slate-400 mt-1">SPA Components, Hooks & SSR</p>
           <div class="w-full bg-slate-800/80 h-1.5 rounded-full mt-3 overflow-hidden">
             <div class="bg-gradient-to-r from-cyan-400 to-sky-500 h-full w-[96%]"></div>
           </div>
         </div>
 
-        <div class="spotlight-card rounded-2xl p-5">
+        <div class="glow-panel p-5">
           <div class="flex justify-between items-center font-mono text-xs text-cyan-400 mb-2">
-            <span>LANGUAGE</span><span>95%</span>
+            <span>SCRIPTING</span><span>95%</span>
           </div>
           <h4 class="font-bold text-white">JavaScript (ES6+)</h4>
-          <p class="text-xs text-slate-400 mt-1">Async Logic, DOM & TypeScript</p>
+          <p class="text-xs text-slate-400 mt-1">Async/Await, DOM & TypeScript</p>
           <div class="w-full bg-slate-800/80 h-1.5 rounded-full mt-3 overflow-hidden">
             <div class="bg-gradient-to-r from-cyan-400 to-sky-500 h-full w-[95%]"></div>
           </div>
         </div>
 
-        <div class="spotlight-card rounded-2xl p-5">
+        <div class="glow-panel p-5">
           <div class="flex justify-between items-center font-mono text-xs text-cyan-400 mb-2">
-            <span>UI SYSTEMS</span><span>98%</span>
+            <span>STYLING</span><span>98%</span>
           </div>
           <h4 class="font-bold text-white">HTML5, CSS3 & Tailwind</h4>
-          <p class="text-xs text-slate-400 mt-1">Bento Grids & Glassmorphism</p>
+          <p class="text-xs text-slate-400 mt-1">Flex/Grid Layouts & Glass UI</p>
           <div class="w-full bg-slate-800/80 h-1.5 rounded-full mt-3 overflow-hidden">
             <div class="bg-gradient-to-r from-cyan-400 to-sky-500 h-full w-[98%]"></div>
           </div>
         </div>
 
-        <div class="spotlight-card rounded-2xl p-5">
-          <div class="flex justify-between items-center font-mono text-xs text-indigo-400 mb-2">
-            <span>RUNTIME & API</span><span>92%</span>
+        <div class="glow-panel p-5">
+          <div class="flex justify-between items-center font-mono text-xs text-purple-400 mb-2">
+            <span>BACKEND</span><span>92%</span>
           </div>
           <h4 class="font-bold text-white">Node.js & Express</h4>
-          <p class="text-xs text-slate-400 mt-1">RESTful APIs, GraphQL & Cron</p>
+          <p class="text-xs text-slate-400 mt-1">REST APIs, JWT, Stripe & Cron</p>
           <div class="w-full bg-slate-800/80 h-1.5 rounded-full mt-3 overflow-hidden">
-            <div class="bg-gradient-to-r from-indigo-400 to-purple-500 h-full w-[92%]"></div>
+            <div class="bg-gradient-to-r from-purple-400 to-indigo-500 h-full w-[92%]"></div>
           </div>
         </div>
 
-        <div class="spotlight-card rounded-2xl p-5">
-          <div class="flex justify-between items-center font-mono text-xs text-indigo-400 mb-2">
-            <span>SERVER SCRIPTING</span><span>88%</span>
+        <div class="glow-panel p-5">
+          <div class="flex justify-between items-center font-mono text-xs text-purple-400 mb-2">
+            <span>SERVER</span><span>88%</span>
           </div>
           <h4 class="font-bold text-white">Python & PHP</h4>
-          <p class="text-xs text-slate-400 mt-1">Automation & MVC Applications</p>
+          <p class="text-xs text-slate-400 mt-1">Backend Scripts & Web Apps</p>
           <div class="w-full bg-slate-800/80 h-1.5 rounded-full mt-3 overflow-hidden">
-            <div class="bg-gradient-to-r from-indigo-400 to-purple-500 h-full w-[88%]"></div>
+            <div class="bg-gradient-to-r from-purple-400 to-indigo-500 h-full w-[88%]"></div>
           </div>
         </div>
 
-        <div class="spotlight-card rounded-2xl p-5">
+        <div class="glow-panel p-5">
           <div class="flex justify-between items-center font-mono text-xs text-emerald-400 mb-2">
-            <span>DATA LAYER</span><span>91%</span>
+            <span>DATABASES</span><span>91%</span>
           </div>
-          <h4 class="font-bold text-white">MongoDB, PostgreSQL & MySQL</h4>
-          <p class="text-xs text-slate-400 mt-1">NoSQL & Relational Schemas</p>
+          <h4 class="font-bold text-white">MySQL, MongoDB & PostgreSQL</h4>
+          <p class="text-xs text-slate-400 mt-1">Relational & Document Schemas</p>
           <div class="w-full bg-slate-800/80 h-1.5 rounded-full mt-3 overflow-hidden">
             <div class="bg-gradient-to-r from-emerald-400 to-teal-500 h-full w-[91%]"></div>
           </div>
         </div>
 
-        <div class="spotlight-card rounded-2xl p-5">
+        <div class="glow-panel p-5">
           <div class="flex justify-between items-center font-mono text-xs text-emerald-400 mb-2">
-            <span>DEVOPS & VCS</span><span>94%</span>
+            <span>VERSIONING</span><span>94%</span>
           </div>
           <h4 class="font-bold text-white">Git & GitHub</h4>
-          <p class="text-xs text-slate-400 mt-1">Version Control & CI Workflows</p>
+          <p class="text-xs text-slate-400 mt-1">Repositories & CI Workflows</p>
           <div class="w-full bg-slate-800/80 h-1.5 rounded-full mt-3 overflow-hidden">
             <div class="bg-gradient-to-r from-emerald-400 to-teal-500 h-full w-[94%]"></div>
           </div>
         </div>
 
-        <div class="spotlight-card rounded-2xl p-5">
+        <div class="glow-panel p-5">
           <div class="flex justify-between items-center font-mono text-xs text-emerald-400 mb-2">
-            <span>CLOUD & EDGE</span><span>95%</span>
+            <span>HOSTING</span><span>95%</span>
           </div>
           <h4 class="font-bold text-white">Vercel, Netlify, Render & AWS</h4>
-          <p class="text-xs text-slate-400 mt-1">Cloud Edge Hosting & Security</p>
+          <p class="text-xs text-slate-400 mt-1">Fast Cloud & Edge Deployments</p>
           <div class="w-full bg-slate-800/80 h-1.5 rounded-full mt-3 overflow-hidden">
             <div class="bg-gradient-to-r from-emerald-400 to-teal-500 h-full w-[95%]"></div>
           </div>
@@ -557,13 +540,13 @@
     </div>
   </section>
 
-  <!-- Project Showcase Matrix Section -->
+  <!-- Projects Section -->
   <section id="projects" class="py-16 relative z-10 reveal">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
         <div>
-          <span class="font-mono text-xs text-cyan-400 tracking-widest uppercase">// REAL-WORLD PRODUCTION DEMOS</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Project Showcase Matrix</h2>
+          <span class="font-mono text-xs text-purple-400 tracking-widest uppercase">// PORTFOLIO SHOWCASE</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">Featured Builds & Live Demos</h2>
         </div>
 
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -571,7 +554,7 @@
             type="text" 
             id="project-search" 
             oninput="applyProjectFilters()" 
-            placeholder="Filter by tech or name (e.g. Stripe, MySQL, React)..." 
+            placeholder="Search project or stack (Stripe, MySQL, React)..." 
             class="px-4 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 focus:border-cyan-400 focus:outline-none text-xs font-mono text-white placeholder-slate-500 sm:w-64"
           />
 
@@ -579,13 +562,13 @@
             <button onclick="setProjectCategory('all')" id="tab-all" class="px-3.5 py-2 rounded-xl bg-cyan-400 text-slate-950 font-bold transition">
               All (14)
             </button>
-            <button onclick="setProjectCategory('frontend')" id="tab-frontend" class="px-3.5 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-500/50 transition">
+            <button onclick="setProjectCategory('frontend')" id="tab-frontend" class="px-3.5 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-400/50 transition">
               Front End (3)
             </button>
-            <button onclick="setProjectCategory('backend')" id="tab-backend" class="px-3.5 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-500/50 transition">
+            <button onclick="setProjectCategory('backend')" id="tab-backend" class="px-3.5 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-400/50 transition">
               Back End (4)
             </button>
-            <button onclick="setProjectCategory('fullstack')" id="tab-fullstack" class="px-3.5 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-500/50 transition">
+            <button onclick="setProjectCategory('fullstack')" id="tab-fullstack" class="px-3.5 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-400/50 transition">
               Full Stack (7)
             </button>
           </div>
@@ -595,22 +578,22 @@
       <!-- FRONT END (3) -->
       <div id="section-frontend" class="mb-14 project-group" data-category="frontend">
         <div class="flex items-center gap-3 mb-6">
-          <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/30 font-mono text-xs text-cyan-400">TIER 01</span>
-          <h3 class="text-lg sm:text-xl font-bold text-white font-mono">Front End Architecture (3)</h3>
+          <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-400/30 font-mono text-xs text-cyan-400">01</span>
+          <h3 class="text-lg sm:text-xl font-bold text-white font-mono">Front End Projects (3)</h3>
           <div class="h-px bg-slate-800/80 flex-1"></div>
         </div>
 
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="velovoyage travel html5 css3 tailwind javascript vercel frontend">
+          <div class="glow-panel project-card p-6 flex flex-col justify-between" data-tags="velovoyage travel html5 css3 tailwind javascript vercel frontend">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
-                <span class="text-cyan-400">BUILD #FE-101 // TRAVEL</span>
-                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">LIVE ON VERCEL</span>
+                <span class="text-cyan-400">#FE-101 // TRAVEL</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">LIVE</span>
               </div>
               <h4 class="font-display text-xl font-bold text-white">VeloVoyage</h4>
               <p class="font-mono text-xs text-slate-400 mt-0.5">velovoyage-mu.vercel.app</p>
               <p class="text-sm text-slate-300 mt-3 leading-relaxed">
-                Production travel & voyage discovery web platform featuring curated destination cards, trip filtering UI, and mobile-first responsive layouts.
+                Travel & voyage discovery website featuring curated destination cards, trip filtering UI, and mobile-first responsive layout.
               </p>
             </div>
             <div class="pt-5 mt-5 border-t border-slate-800/80">
@@ -620,47 +603,47 @@
                 <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-cyan-300">JavaScript</span>
                 <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-cyan-300">Vercel</span>
               </div>
-              <a href="https://velovoyage-mu.vercel.app" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-400 text-cyan-300 hover:text-slate-950 border border-cyan-500/40 font-mono text-xs font-bold transition">
+              <a href="https://velovoyage-mu.vercel.app" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-400 text-cyan-300 hover:text-slate-950 border border-cyan-400/40 font-mono text-xs font-bold transition">
                 Open Live Demo — VeloVoyage ↗
               </a>
             </div>
           </div>
 
-          <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="nexaflow cloud saas react js css ui ux vercel frontend">
+          <div class="glow-panel project-card p-6 flex flex-col justify-between" data-tags="nexaflow cloud saas react js css ui ux vercel frontend">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
-                <span class="text-cyan-400">BUILD #FE-102 // CLOUD SAAS</span>
-                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">LIVE ON VERCEL</span>
+                <span class="text-cyan-400">#FE-102 // CLOUD SAAS</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">LIVE</span>
               </div>
               <h4 class="font-display text-xl font-bold text-white">NexaFlow Cloud</h4>
               <p class="font-mono text-xs text-slate-400 mt-0.5">nexaflow-cloud.vercel.app</p>
               <p class="text-sm text-slate-300 mt-3 leading-relaxed">
-                Modern SaaS & cloud infrastructure web application highlighting automated workflows, scalable plans, and conversion-focused UI sections.
+                SaaS & cloud infrastructure web UI highlighting automated workflows, pricing tiers, and clean conversion sections.
               </p>
             </div>
             <div class="pt-5 mt-5 border-t border-slate-800/80">
               <div class="flex flex-wrap gap-1.5 mb-4 font-mono text-[11px]">
                 <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-cyan-300">React / JS</span>
                 <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-cyan-300">Modern CSS</span>
-                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-cyan-300">UI/UX Systems</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-cyan-300">UI/UX</span>
                 <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-cyan-300">Vercel</span>
               </div>
-              <a href="https://nexaflow-cloud.vercel.app" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-400 text-cyan-300 hover:text-slate-950 border border-cyan-500/40 font-mono text-xs font-bold transition">
+              <a href="https://nexaflow-cloud.vercel.app" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-400 text-cyan-300 hover:text-slate-950 border border-cyan-400/40 font-mono text-xs font-bold transition">
                 Open Live Demo — NexaFlow Cloud ↗
               </a>
             </div>
           </div>
 
-          <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="verve residences real estate html5 css3 javascript vercel frontend">
+          <div class="glow-panel project-card p-6 flex flex-col justify-between" data-tags="verve residences real estate html5 css3 javascript vercel frontend">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
-                <span class="text-cyan-400">BUILD #FE-103 // REAL ESTATE</span>
-                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">LIVE ON VERCEL</span>
+                <span class="text-cyan-400">#FE-103 // REAL ESTATE</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">LIVE</span>
               </div>
               <h4 class="font-display text-xl font-bold text-white">Verve Residences</h4>
               <p class="font-mono text-xs text-slate-400 mt-0.5">verve-residences.vercel.app</p>
               <p class="text-sm text-slate-300 mt-3 leading-relaxed">
-                Luxury residential & architectural showcase website presenting modern living spaces, property highlights, and structured visual presentation.
+                Residential & architectural showcase website presenting modern living spaces, property highlights, and responsive layouts.
               </p>
             </div>
             <div class="pt-5 mt-5 border-t border-slate-800/80">
@@ -670,7 +653,7 @@
                 <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-cyan-300">JavaScript</span>
                 <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-cyan-300">Vercel</span>
               </div>
-              <a href="https://verve-residences.vercel.app" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-400 text-cyan-300 hover:text-slate-950 border border-cyan-500/40 font-mono text-xs font-bold transition">
+              <a href="https://verve-residences.vercel.app" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-400 text-cyan-300 hover:text-slate-950 border border-cyan-400/40 font-mono text-xs font-bold transition">
                 Open Live Demo — Verve Residences ↗
               </a>
             </div>
@@ -681,116 +664,116 @@
       <!-- BACK END (4) -->
       <div id="section-backend" class="mb-14 project-group" data-category="backend">
         <div class="flex items-center gap-3 mb-6">
-          <span class="px-2.5 py-1 rounded-lg bg-indigo-500/10 border border-indigo-500/30 font-mono text-xs text-indigo-400">TIER 02</span>
-          <h3 class="text-lg sm:text-xl font-bold text-white font-mono">Back End & Microservices (4)</h3>
+          <span class="px-2.5 py-1 rounded-lg bg-purple-500/10 border border-purple-400/30 font-mono text-xs text-purple-400">02</span>
+          <h3 class="text-lg sm:text-xl font-bold text-white font-mono">Back End & APIs (4)</h3>
           <div class="h-px bg-slate-800/80 flex-1"></div>
         </div>
 
         <div class="grid md:grid-cols-2 gap-6">
-          <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="rss news aggregation engine node express mongodb atlas cron backend api">
+          <div class="glow-panel project-card p-6 flex flex-col justify-between" data-tags="rss news aggregation engine node express mongodb atlas cron backend api">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
-                <span class="text-indigo-400">SERVICE #BE-201 // CRON & RSS</span>
-                <span class="px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/30">API READY</span>
+                <span class="text-purple-400">#BE-201 // CRON & RSS</span>
+                <span class="px-2 py-0.5 rounded-md bg-purple-500/10 text-purple-300 border border-purple-400/30">API READY</span>
               </div>
               <h4 class="font-display text-xl font-bold text-white">RSS News Aggregation Engine</h4>
               <p class="font-mono text-xs text-cyan-400 mt-0.5">GET /api/v1/news/feed?category=tech</p>
               <p class="text-sm text-slate-300 mt-3 leading-relaxed">
-                Automated Node.js backend service using <code class="text-cyan-300">rss-parser</code> and <code class="text-cyan-300">node-cron</code> to fetch, parse, deduplicate, and index live news feeds into MongoDB Atlas.
+                Automated Node.js service using <code class="text-cyan-300">rss-parser</code> and <code class="text-cyan-300">node-cron</code> to fetch, deduplicate, and serve categorized news feeds from MongoDB Atlas.
               </p>
             </div>
             <div class="pt-5 mt-5 border-t border-slate-800/80">
               <div class="flex flex-wrap gap-1.5 mb-4 font-mono text-[11px]">
-                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-indigo-300">Node.js</span>
-                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-indigo-300">Express</span>
-                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-indigo-300">MongoDB Atlas</span>
-                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-indigo-300">node-cron</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-purple-300">Node.js</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-purple-300">Express</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-purple-300">MongoDB Atlas</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-purple-300">node-cron</span>
               </div>
-              <button onclick="openApiModal('GET /api/v1/news/feed?category=tech')" class="block w-full text-center py-2.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500 text-indigo-300 hover:text-white border border-indigo-500/40 font-mono text-xs font-bold transition">
+              <button onclick="openApiModal('GET /api/v1/news/feed?category=tech')" class="block w-full text-center py-2.5 rounded-xl bg-purple-500/15 hover:bg-purple-500 text-purple-300 hover:text-white border border-purple-400/40 font-mono text-xs font-bold transition">
                 Launch Live API Tester ⚡
               </button>
             </div>
           </div>
 
-          <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="zero trust rest graphql auth rbac postgresql jwt node backend api">
+          <div class="glow-panel project-card p-6 flex flex-col justify-between" data-tags="zero trust rest graphql auth rbac postgresql jwt node backend api">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
-                <span class="text-indigo-400">SERVICE #BE-202 // AUTH & RBAC</span>
-                <span class="px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/30">API READY</span>
+                <span class="text-purple-400">#BE-202 // AUTH & RBAC</span>
+                <span class="px-2 py-0.5 rounded-md bg-purple-500/10 text-purple-300 border border-purple-400/30">API READY</span>
               </div>
               <h4 class="font-display text-xl font-bold text-white">Zero-Trust REST & GraphQL Core</h4>
               <p class="font-mono text-xs text-cyan-400 mt-0.5">POST /api/v1/auth/verify-session</p>
               <p class="text-sm text-slate-300 mt-3 leading-relaxed">
-                Secure backend API layer supporting JWT session verification, role-based access control (RBAC), rate limiting, and structured database responses.
+                Backend authentication & permission layer supporting JWT session checks, role-based access control (RBAC), rate limiting, and structured JSON responses.
               </p>
             </div>
             <div class="pt-5 mt-5 border-t border-slate-800/80">
               <div class="flex flex-wrap gap-1.5 mb-4 font-mono text-[11px]">
-                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-indigo-300">Node.js</span>
-                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-indigo-300">PostgreSQL</span>
-                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-indigo-300">JWT</span>
-                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-indigo-300">GraphQL</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-purple-300">Node.js</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-purple-300">PostgreSQL</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-purple-300">JWT</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-purple-300">GraphQL</span>
               </div>
-              <button onclick="openApiModal('POST /api/v1/auth/verify-session')" class="block w-full text-center py-2.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500 text-indigo-300 hover:text-white border border-indigo-500/40 font-mono text-xs font-bold transition">
+              <button onclick="openApiModal('POST /api/v1/auth/verify-session')" class="block w-full text-center py-2.5 rounded-xl bg-purple-500/15 hover:bg-purple-500 text-purple-300 hover:text-white border border-purple-400/40 font-mono text-xs font-bold transition">
                 Launch Live API Tester ⚡
               </button>
             </div>
           </div>
 
-          <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="medicare hospital management api node express mysql render backend healthcare">
+          <div class="glow-panel project-card p-6 flex flex-col justify-between" data-tags="medicare hospital management api node express mysql render backend healthcare">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
-                <span class="text-indigo-400">SERVICE #BE-203 // HEALTHCARE API</span>
+                <span class="text-purple-400">#BE-203 // HEALTHCARE API</span>
                 <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">LIVE ON RENDER</span>
               </div>
               <h4 class="font-display text-xl font-bold text-white">MediCare Hospital Management API</h4>
               <p class="font-mono text-xs text-slate-400 mt-0.5">medicare-op4d.onrender.com</p>
               <p class="text-sm text-slate-300 mt-3 leading-relaxed">
-                RESTful Node.js & Express backend service handling patient appointment scheduling, doctor roster allocation, digital prescriptions, and MySQL relational records.
+                RESTful Node.js & Express backend handling appointments, doctor schedules, patient records, and relational MySQL data.
               </p>
             </div>
             <div class="pt-5 mt-5 border-t border-slate-800/80">
               <div class="flex flex-wrap gap-1.5 mb-4 font-mono text-[11px]">
-                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-indigo-300">Node.js</span>
-                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-indigo-300">Express.js</span>
-                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-indigo-300">MySQL</span>
-                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-indigo-300">Render Cloud</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-purple-300">Node.js</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-purple-300">Express.js</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-purple-300">MySQL</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-purple-300">Render</span>
               </div>
               <div class="grid grid-cols-2 gap-2.5">
                 <a href="https://medicare-op4d.onrender.com" target="_blank" rel="noopener noreferrer" class="text-center py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-400 text-emerald-300 hover:text-slate-950 border border-emerald-500/40 font-mono text-xs font-bold transition">
                   Live Server ↗
                 </a>
-                <button onclick="openApiModal('GET /api/v1/medicare/appointments')" class="text-center py-2.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500 text-indigo-300 hover:text-white border border-indigo-500/40 font-mono text-xs font-bold transition">
+                <button onclick="openApiModal('GET /api/v1/medicare/appointments')" class="text-center py-2.5 rounded-xl bg-purple-500/15 hover:bg-purple-500 text-purple-300 hover:text-white border border-purple-400/40 font-mono text-xs font-bold transition">
                   Test Endpoint ⚡
                 </button>
               </div>
             </div>
           </div>
 
-          <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="paypulse stripe webhook fintech node mongodb backend payment">
+          <div class="glow-panel project-card p-6 flex flex-col justify-between" data-tags="paypulse stripe webhook fintech node mongodb backend payment">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
-                <span class="text-indigo-400">SERVICE #BE-204 // FINTECH & WEBHOOKS</span>
-                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">LIVE GATEWAY</span>
+                <span class="text-purple-400">#BE-204 // PAYMENTS & WEBHOOKS</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">LIVE SERVICE</span>
               </div>
               <h4 class="font-display text-xl font-bold text-white">PayPulse Stripe & Webhook Engine</h4>
               <p class="font-mono text-xs text-slate-400 mt-0.5">POST /api/v1/payments/stripe-webhook</p>
               <p class="text-sm text-slate-300 mt-3 leading-relaxed">
-                Dedicated payment microservice engineered for secure Stripe checkout intent generation, cryptographic webhook signature verification, and automated ledger logging.
+                Payment backend microservice for Stripe payment intents, webhook signature verification, and transaction audit logs.
               </p>
             </div>
             <div class="pt-5 mt-5 border-t border-slate-800/80">
               <div class="flex flex-wrap gap-1.5 mb-4 font-mono text-[11px]">
-                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-indigo-300">Node.js</span>
-                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-indigo-300">Stripe API</span>
-                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-indigo-300">Webhooks</span>
-                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-indigo-300">MongoDB</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-purple-300">Node.js</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-purple-300">Stripe API</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-purple-300">Webhooks</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-purple-300">MongoDB</span>
               </div>
               <div class="grid grid-cols-2 gap-2.5">
                 <a href="https://github.com/obaidsuad" target="_blank" rel="noopener noreferrer" class="text-center py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-mono text-xs font-bold transition">
-                  Source Repo ↗
+                  GitHub ↗
                 </a>
-                <button onclick="openApiModal('POST /api/v1/payments/stripe-webhook')" class="text-center py-2.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500 text-indigo-300 hover:text-white border border-indigo-500/40 font-mono text-xs font-bold transition">
+                <button onclick="openApiModal('POST /api/v1/payments/stripe-webhook')" class="text-center py-2.5 rounded-xl bg-purple-500/15 hover:bg-purple-500 text-purple-300 hover:text-white border border-purple-400/40 font-mono text-xs font-bold transition">
                   Test Webhook ⚡
                 </button>
               </div>
@@ -802,22 +785,22 @@
       <!-- FULL STACK (7) -->
       <div id="section-fullstack" class="project-group" data-category="fullstack">
         <div class="flex items-center gap-3 mb-6">
-          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 font-mono text-xs text-emerald-400">TIER 03</span>
-          <h3 class="text-lg sm:text-xl font-bold text-white font-mono">Full Stack Production Platforms (7)</h3>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 font-mono text-xs text-emerald-400">03</span>
+          <h3 class="text-lg sm:text-xl font-bold text-white font-mono">Full Stack Web Platforms (7)</h3>
           <div class="h-px bg-slate-800/80 flex-1"></div>
         </div>
 
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="mojadar restaurant bd fullstack javascript netlify">
+          <div class="glow-panel project-card p-6 flex flex-col justify-between" data-tags="mojadar restaurant bd fullstack javascript netlify">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
-                <span class="text-emerald-400">BUILD #FS-301 // RESTAURANT</span>
-                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">LIVE DEPLOY</span>
+                <span class="text-emerald-400">#FS-301 // RESTAURANT</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">LIVE</span>
               </div>
               <h4 class="font-display text-xl font-bold text-white">Mojadar Restaurant BD</h4>
               <p class="font-mono text-xs text-slate-400 mt-0.5">mojadarrestaurentbd.netlify.app</p>
               <p class="text-sm text-slate-300 mt-3 leading-relaxed">
-                End-to-end restaurant web platform with interactive menu categories, dish presentation, and table reservation flow.
+                Restaurant web platform featuring categorized menu showcase, dish presentation, and table reservation flow.
               </p>
             </div>
             <div class="pt-5 mt-5 border-t border-slate-800/80">
@@ -832,16 +815,16 @@
             </div>
           </div>
 
-          <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="nexus tech solutions bd corporate it fullstack netlify">
+          <div class="glow-panel project-card p-6 flex flex-col justify-between" data-tags="nexus tech solutions bd corporate it fullstack netlify">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
-                <span class="text-emerald-400">BUILD #FS-302 // CORPORATE IT</span>
-                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">LIVE DEPLOY</span>
+                <span class="text-emerald-400">#FS-302 // CORPORATE IT</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">LIVE</span>
               </div>
               <h4 class="font-display text-xl font-bold text-white">Nexus Tech Solutions BD</h4>
               <p class="font-mono text-xs text-slate-400 mt-0.5">nexustechsolutionsbd.netlify.app</p>
               <p class="text-sm text-slate-300 mt-3 leading-relaxed">
-                Business & IT solutions portal built to present enterprise services, technical capabilities, and client inquiries.
+                Business & IT solutions portal presenting enterprise services, technical capabilities, and client inquiries.
               </p>
             </div>
             <div class="pt-5 mt-5 border-t border-slate-800/80">
@@ -856,16 +839,16 @@
             </div>
           </div>
 
-          <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="wanderluxe world travel agency fullstack booking netlify">
+          <div class="glow-panel project-card p-6 flex flex-col justify-between" data-tags="wanderluxe world travel agency fullstack booking netlify">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
-                <span class="text-emerald-400">BUILD #FS-303 // TRAVEL AGENCY</span>
-                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">LIVE DEPLOY</span>
+                <span class="text-emerald-400">#FS-303 // TRAVEL AGENCY</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">LIVE</span>
               </div>
               <h4 class="font-display text-xl font-bold text-white">WanderLuxe World</h4>
               <p class="font-mono text-xs text-slate-400 mt-0.5">wanderluxeworld.netlify.app</p>
               <p class="text-sm text-slate-300 mt-3 leading-relaxed">
-                Complete travel agency web platform featuring tour packages, destination highlights, and booking inquiry experience.
+                Travel agency platform with tour packages, destination highlights, and booking inquiry experience.
               </p>
             </div>
             <div class="pt-5 mt-5 border-t border-slate-800/80">
@@ -880,16 +863,16 @@
             </div>
           </div>
 
-          <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="horizon school college education portal fullstack netlify">
+          <div class="glow-panel project-card p-6 flex flex-col justify-between" data-tags="horizon school college education portal fullstack netlify">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
-                <span class="text-emerald-400">BUILD #FS-304 // EDUCATION</span>
-                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">LIVE DEPLOY</span>
+                <span class="text-emerald-400">#FS-304 // EDUCATION</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">LIVE</span>
               </div>
               <h4 class="font-display text-xl font-bold text-white">Horizon Int. School & College</h4>
               <p class="font-mono text-xs text-slate-400 mt-0.5">horizonintsclandclg.netlify.app</p>
               <p class="text-sm text-slate-300 mt-3 leading-relaxed">
-                Academic institution web portal organizing institutional info, notices, academic structure, and student/guardian access.
+                Academic portal organizing institutional info, notices, academic structure, and student/guardian access.
               </p>
             </div>
             <div class="pt-5 mt-5 border-t border-slate-800/80">
@@ -904,16 +887,16 @@
             </div>
           </div>
 
-          <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="medicare hospital system healthcare node express mysql render fullstack">
+          <div class="glow-panel project-card p-6 flex flex-col justify-between" data-tags="medicare hospital system healthcare node express mysql render fullstack">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
-                <span class="text-emerald-400">BUILD #FS-305 // HEALTHCARE ERP</span>
+                <span class="text-emerald-400">#FS-305 // HEALTHCARE</span>
                 <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">LIVE ON RENDER</span>
               </div>
               <h4 class="font-display text-xl font-bold text-white">MediCare Hospital System</h4>
               <p class="font-mono text-xs text-slate-400 mt-0.5">medicare-op4d.onrender.com</p>
               <p class="text-sm text-slate-300 mt-3 leading-relaxed">
-                Full-stack healthcare management application featuring doctor scheduling, patient appointment booking, medical records, and admin control panels.
+                Full-stack hospital management platform with doctor schedules, patient appointments, medical records, and admin panels.
               </p>
             </div>
             <div class="pt-5 mt-5 border-t border-slate-800/80">
@@ -929,16 +912,16 @@
             </div>
           </div>
 
-          <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="luxestay hotel booking hospitality react node express stripe mysql vercel fullstack">
+          <div class="glow-panel project-card p-6 flex flex-col justify-between" data-tags="luxestay hotel booking hospitality react node express stripe mysql vercel fullstack">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
-                <span class="text-emerald-400">BUILD #FS-306 // HOSPITALITY</span>
+                <span class="text-emerald-400">#FS-306 // HOSPITALITY</span>
                 <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">LIVE ON VERCEL</span>
               </div>
               <h4 class="font-display text-xl font-bold text-white">LuxeStay Hotel Booking</h4>
               <p class="font-mono text-xs text-slate-400 mt-0.5">luxestay-booking.vercel.app</p>
               <p class="text-sm text-slate-300 mt-3 leading-relaxed">
-                Full-stack hotel reservation & property management platform with real-time room availability, Stripe checkout, JWT auth, and Cloudinary storage.
+                Full-stack hotel booking & management platform with room availability, Stripe checkout, JWT auth, and Cloudinary images.
               </p>
             </div>
             <div class="pt-5 mt-5 border-t border-slate-800/80">
@@ -954,16 +937,16 @@
             </div>
           </div>
 
-          <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="primeestate bd real estate crm react node mongodb vercel fullstack">
+          <div class="glow-panel project-card p-6 flex flex-col justify-between" data-tags="primeestate bd real estate crm react node mongodb vercel fullstack">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
-                <span class="text-emerald-400">BUILD #FS-307 // REAL ESTATE CRM</span>
+                <span class="text-emerald-400">#FS-307 // REAL ESTATE</span>
                 <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">LIVE ON VERCEL</span>
               </div>
               <h4 class="font-display text-xl font-bold text-white">PrimeEstate BD Platform</h4>
               <p class="font-mono text-xs text-slate-400 mt-0.5">primeestate-bd.vercel.app</p>
               <p class="text-sm text-slate-300 mt-3 leading-relaxed">
-                Full-stack property marketplace and lead CRM enabling dynamic multi-criteria property search, agent listings, and direct buyer inquiry management.
+                Full-stack property listing & lead platform with dynamic property filtering, agent showcase, and inquiry handling.
               </p>
             </div>
             <div class="pt-5 mt-5 border-t border-slate-800/80">
@@ -981,41 +964,41 @@
         </div>
       </div>
 
-      <!-- Empty Search / Filter State -->
-      <div id="empty-projects-state" class="hidden spotlight-card rounded-2xl p-10 text-center font-mono">
-        <p class="text-cyan-400 text-sm mb-2">// NO MATCHING BUILDS FOUND</p>
-        <p class="text-slate-400 text-xs mb-4">Try searching for another stack keyword or reset the active filter.</p>
+      <!-- Empty Filter State -->
+      <div id="empty-projects-state" class="hidden glow-panel p-10 text-center font-mono">
+        <p class="text-cyan-400 text-sm mb-2">// NO MATCHING PROJECTS</p>
+        <p class="text-slate-400 text-xs mb-4">No builds match your current search or category filter.</p>
         <button onclick="resetProjectFilters()" class="px-4 py-2 rounded-xl bg-cyan-400 text-slate-950 text-xs font-bold transition">
-          Reset Filters
+          Show All 14 Projects
         </button>
       </div>
     </div>
   </section>
 
-  <!-- Direct Uplink / Contact Section -->
+  <!-- Contact Section -->
   <section id="contact" class="py-16 relative z-10 reveal">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="mb-10">
-        <span class="font-mono text-xs text-cyan-400 tracking-widest uppercase">// DIRECT UPLINK</span>
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Initiate Communication</h2>
+        <span class="font-mono text-xs text-cyan-400 tracking-widest uppercase">// CONTACT</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">Let’s Build Together</h2>
       </div>
 
       <div class="grid md:grid-cols-3 gap-6">
-        <a href="mailto:workofficiallyfor@gmail.com" class="spotlight-card rounded-2xl p-6 block group">
-          <div class="font-mono text-xs text-cyan-400 mb-1">01 // ELECTRONIC MAIL</div>
+        <a href="mailto:workofficiallyfor@gmail.com" class="glow-panel p-6 block group">
+          <div class="font-mono text-xs text-cyan-400 mb-1">01 // EMAIL</div>
           <h4 class="font-display text-lg font-bold text-white group-hover:text-cyan-300 transition">Gmail</h4>
           <p class="font-mono text-sm text-slate-300 mt-1 break-all">workofficiallyfor@gmail.com</p>
         </a>
 
-        <a href="https://wa.me/8801406164937" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-6 block group">
-          <div class="font-mono text-xs text-emerald-400 mb-1">02 // INSTANT MESSAGING</div>
+        <a href="https://wa.me/8801406164937" target="_blank" rel="noopener noreferrer" class="glow-panel p-6 block group">
+          <div class="font-mono text-xs text-emerald-400 mb-1">02 // WHATSAPP</div>
           <h4 class="font-display text-lg font-bold text-white group-hover:text-emerald-300 transition">WhatsApp</h4>
           <p class="font-mono text-sm text-slate-300 mt-1">+880 1406-164937</p>
         </a>
 
-        <a href="https://www.linkedin.com/in/obaid-hasan-suad-46aa6b37a" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-6 block group">
-          <div class="font-mono text-xs text-indigo-400 mb-1">03 // PROFESSIONAL NETWORK</div>
-          <h4 class="font-display text-lg font-bold text-white group-hover:text-indigo-300 transition">LinkedIn</h4>
+        <a href="https://www.linkedin.com/in/obaid-hasan-suad-46aa6b37a" target="_blank" rel="noopener noreferrer" class="glow-panel p-6 block group">
+          <div class="font-mono text-xs text-purple-400 mb-1">03 // LINKEDIN</div>
+          <h4 class="font-display text-lg font-bold text-white group-hover:text-purple-300 transition">LinkedIn</h4>
           <p class="font-mono text-xs text-slate-300 mt-1 truncate">linkedin.com/in/obaid-hasan-suad-46aa6b37a</p>
         </a>
       </div>
@@ -1025,56 +1008,56 @@
   <!-- Footer -->
   <footer class="py-8 border-t border-slate-800/80 text-center font-mono text-xs text-slate-500 relative z-10">
     <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <span>© 2026 StackFusion // Engineered by Obaid Hasan Suad.</span>
-      <span class="text-slate-600">Press <kbd class="px-1.5 py-0.5 bg-slate-900 border border-slate-800 rounded text-slate-400">Ctrl + K</kbd> for Quick Command Menu</span>
+      <span>© 2026 StackFusion // Obaid Hasan Suad</span>
+      <span class="text-slate-600">Press <kbd class="px-1.5 py-0.5 bg-slate-900 border border-slate-800 rounded text-slate-400">Ctrl + K</kbd> for Quick Find</span>
     </div>
   </footer>
 
-  <!-- MODAL 1: COMMAND PALETTE -->
+  <!-- MODAL 1: QUICK COMMAND PALETTE -->
   <div id="cmd-modal" class="fixed inset-0 z-50 hidden items-start justify-center pt-20 bg-black/80 backdrop-blur-md p-4" onclick="if(event.target===this) closeCmdModal()">
     <div class="bg-[#090f1e] border border-slate-700/90 rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl font-mono">
       <div class="p-3.5 border-b border-slate-800 flex items-center gap-3">
         <span class="text-cyan-400 text-sm">❯</span>
-        <input id="cmd-input" type="text" oninput="filterCommands()" placeholder="Type a command or jump to project..." class="w-full bg-transparent text-sm text-white focus:outline-none placeholder-slate-500" />
+        <input id="cmd-input" type="text" oninput="filterCommands()" placeholder="Search sections, CV, API sandbox, or live builds..." class="w-full bg-transparent text-sm text-white focus:outline-none placeholder-slate-500" />
         <button onclick="closeCmdModal()" class="text-xs text-slate-500 hover:text-white px-2 py-1 rounded bg-slate-900">ESC</button>
       </div>
       <div id="cmd-list" class="max-h-72 overflow-y-auto p-2 space-y-1 text-xs">
         <button onclick="execCmd('#projects')" class="cmd-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-cyan-500/15 text-slate-300 hover:text-cyan-300 flex justify-between">
-          <span>Jump to Project Showcase Matrix (14 Builds)</span><span class="text-slate-500">#projects</span>
+          <span>Go to Projects (14 Builds)</span><span class="text-slate-500">#projects</span>
         </button>
         <button onclick="execCmd('cv')" class="cmd-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-cyan-500/15 text-slate-300 hover:text-cyan-300 flex justify-between">
-          <span>Open Architect Dossier / CV</span><span class="text-slate-500">MODAL</span>
+          <span>Open Resume / CV</span><span class="text-slate-500">MODAL</span>
         </button>
         <button onclick="execCmd('api')" class="cmd-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-cyan-500/15 text-slate-300 hover:text-cyan-300 flex justify-between">
-          <span>Launch Live Backend API Sandbox</span><span class="text-slate-500">SANDBOX</span>
+          <span>Open Live API Playground</span><span class="text-slate-500">API</span>
         </button>
         <a href="https://luxestay-booking.vercel.app" target="_blank" class="cmd-item px-3 py-2.5 rounded-xl hover:bg-emerald-500/15 text-slate-300 hover:text-emerald-300 flex justify-between">
-          <span>Open LuxeStay Hotel Booking (Full Stack)</span><span class="text-emerald-400">LIVE ↗</span>
+          <span>LuxeStay Hotel Booking</span><span class="text-emerald-400">LIVE ↗</span>
         </a>
         <a href="https://medicare-op4d.onrender.com" target="_blank" class="cmd-item px-3 py-2.5 rounded-xl hover:bg-emerald-500/15 text-slate-300 hover:text-emerald-300 flex justify-between">
-          <span>Open MediCare Hospital System (Full Stack & API)</span><span class="text-emerald-400">LIVE ↗</span>
+          <span>MediCare Hospital System</span><span class="text-emerald-400">LIVE ↗</span>
         </a>
-        <a href="https://github.com/obaidsuad" target="_blank" class="cmd-item px-3 py-2.5 rounded-xl hover:bg-indigo-500/15 text-slate-300 hover:text-indigo-300 flex justify-between">
-          <span>Inspect GitHub Repositories (@obaidsuad)</span><span class="text-indigo-400">GITHUB ↗</span>
+        <a href="https://github.com/obaidsuad" target="_blank" class="cmd-item px-3 py-2.5 rounded-xl hover:bg-purple-500/15 text-slate-300 hover:text-purple-300 flex justify-between">
+          <span>GitHub (@obaidsuad)</span><span class="text-purple-400">GITHUB ↗</span>
         </a>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 2: LIVE BACKEND ENDPOINT SIMULATOR -->
+  <!-- MODAL 2: LIVE API PLAYGROUND -->
   <div id="api-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4" onclick="if(event.target===this) closeApiModal()">
     <div class="bg-[#080d1a] border border-slate-700 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl font-mono">
       <div class="px-5 py-3.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
         <div>
-          <span class="text-[11px] text-cyan-400 block">// LIVE BACKEND ENDPOINT SIMULATOR</span>
-          <h3 class="text-base font-bold text-white">API Playground</h3>
+          <span class="text-[11px] text-purple-400 block">// StackFusion API SANDBOX</span>
+          <h3 class="text-base font-bold text-white">Endpoint Tester</h3>
         </div>
         <button onclick="closeApiModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
       </div>
 
       <div class="p-5 space-y-4">
         <div class="flex flex-col sm:flex-row gap-2">
-          <input id="api-endpoint-input" type="text" value="GET /api/v1/news/feed?category=tech" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-cyan-300 focus:outline-none focus:border-cyan-500" />
+          <input id="api-endpoint-input" type="text" value="GET /api/v1/news/feed?category=tech" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-cyan-300 focus:outline-none focus:border-cyan-400" />
           <button onclick="simulateApiCall()" class="px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs transition">
             Send Request
           </button>
@@ -1082,32 +1065,32 @@
 
         <div class="flex flex-wrap items-center gap-4 text-xs bg-slate-900/70 px-3.5 py-2 rounded-xl border border-slate-800">
           <span class="text-emerald-400">STATUS: <strong>200 OK</strong></span>
-          <span class="text-slate-400">LATENCY: <strong id="api-latency" class="text-white">22ms</strong></span>
-          <span class="text-slate-400">CONTENT-TYPE: <strong class="text-cyan-300">application/json</strong></span>
+          <span class="text-slate-400">LATENCY: <strong id="api-latency" class="text-white">21ms</strong></span>
+          <span class="text-slate-400">TYPE: <strong class="text-cyan-300">application/json</strong></span>
         </div>
 
         <pre id="api-response-box" class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-emerald-300 overflow-x-auto max-h-60 leading-relaxed"></pre>
 
         <div class="flex items-center justify-between pt-2">
           <a href="https://github.com/obaidsuad" target="_blank" rel="noopener noreferrer" class="text-xs text-cyan-400 hover:underline">
-            Inspect GitHub Repositories ↗
+            View GitHub Profile ↗
           </a>
           <button onclick="closeApiModal()" class="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs">
-            Close Console
+            Close
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 3: DOSSIER / CV MODAL -->
+  <!-- MODAL 3: RESUME / CV MODAL -->
   <div id="cv-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4" onclick="if(event.target===this) closeCvModal()">
     <div id="cv-printable" class="bg-[#0b1120] border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 relative">
       <button onclick="closeCvModal()" class="no-print absolute top-5 right-5 text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
 
       <div class="border-b border-slate-800 pb-5">
         <h3 class="font-display text-2xl font-bold text-white">Obaid Hasan Suad</h3>
-        <p class="text-cyan-400 font-mono text-sm mt-0.5">Full Stack Web Developer & Founder of StackFusion</p>
+        <p class="text-cyan-400 font-mono text-sm mt-0.5">Full Stack Web Developer • StackFusion</p>
         <p class="text-xs text-slate-400 font-mono mt-2">
           Gmail: workofficiallyfor@gmail.com | WhatsApp: 01406164937 | LinkedIn: linkedin.com/in/obaid-hasan-suad-46aa6b37a
         </p>
@@ -1115,9 +1098,9 @@
 
       <div class="space-y-5 py-5 text-sm text-slate-300">
         <div>
-          <h4 class="font-mono text-xs font-bold text-cyan-400 uppercase tracking-wider mb-1.5">Professional Summary</h4>
+          <h4 class="font-mono text-xs font-bold text-cyan-400 uppercase tracking-wider mb-1.5">Summary</h4>
           <p class="leading-relaxed">
-            Full Stack Web Developer specializing in high-performance Front End interfaces, automated Back End APIs, payment integrations, and production-ready Full Stack cloud web platforms.
+            Full Stack Web Developer building responsive front-end interfaces, REST/GraphQL back-end APIs, payment integrations, and full-stack web applications.
           </p>
         </div>
 
@@ -1125,16 +1108,16 @@
           <h4 class="font-mono text-xs font-bold text-cyan-400 uppercase tracking-wider mb-1.5">Technical Stack</h4>
           <ul class="space-y-1 text-xs font-mono text-slate-300">
             <li><strong class="text-white">Front End:</strong> HTML5, CSS3, JavaScript (ES6+), React.js, Next.js, Tailwind CSS, Bootstrap</li>
-            <li><strong class="text-white">Back End:</strong> Node.js, Express.js, Python, PHP, RESTful APIs, GraphQL, Stripe Webhooks, Cron Automation</li>
+            <li><strong class="text-white">Back End:</strong> Node.js, Express.js, Python, PHP, RESTful APIs, GraphQL, Stripe Webhooks, Cron</li>
             <li><strong class="text-white">Databases & Cloud:</strong> MongoDB, PostgreSQL, MySQL, Vercel, Netlify, Render, AWS, Git & GitHub</li>
           </ul>
         </div>
 
         <div>
-          <h4 class="font-mono text-xs font-bold text-cyan-400 uppercase tracking-wider mb-1.5">Deployed Projects & Services</h4>
+          <h4 class="font-mono text-xs font-bold text-cyan-400 uppercase tracking-wider mb-1.5">Projects (14)</h4>
           <ul class="space-y-1.5 text-xs font-mono text-slate-300">
             <li><strong class="text-cyan-300">Front End:</strong> VeloVoyage, NexaFlow Cloud, Verve Residences</li>
-            <li><strong class="text-indigo-300">Back End:</strong> RSS News Aggregation Engine, Zero-Trust Auth Core, MediCare API, PayPulse Stripe Gateway</li>
+            <li><strong class="text-purple-300">Back End:</strong> RSS News Aggregation Engine, Zero-Trust REST & GraphQL Core, MediCare API, PayPulse Stripe Gateway</li>
             <li><strong class="text-emerald-300">Full Stack:</strong> Mojadar Restaurant BD, Nexus Tech Solutions BD, WanderLuxe World, Horizon Int. School & College, MediCare Hospital System, LuxeStay Hotel Booking, PrimeEstate BD</li>
           </ul>
         </div>
@@ -1151,7 +1134,7 @@
     </div>
   </div>
 
-  <!-- Interactive Scripts -->
+  <!-- Scripts -->
   <script>
     // 0. Exact 3-Second Functional Robot Preloader
     (function initRobotPreloader() {
@@ -1172,10 +1155,10 @@
         if (countdownText) countdownText.textContent = remaining + 's';
 
         if (statusText) {
-          if (progress < 35) statusText.textContent = 'INITIALIZING NEURAL CORE...';
-          else if (progress < 70) statusText.textContent = 'SYNCING FRONTEND, API & DB NODES...';
-          else if (progress < 98) statusText.textContent = 'VERIFYING EDGE DEPLOYMENTS...';
-          else statusText.textContent = 'SYSTEM ONLINE // LAUNCHING UI';
+          if (progress < 35) statusText.textContent = 'BOOTING WORKSPACE...';
+          else if (progress < 70) statusText.textContent = 'LOADING UI, API & DB MODULES...';
+          else if (progress < 98) statusText.textContent = 'CHECKING LIVE DEPLOYMENTS...';
+          else statusText.textContent = 'READY // OPENING StackFusion';
         }
 
         if (elapsed < duration) {
@@ -1201,24 +1184,24 @@
       const tip = document.getElementById('robot-antenna-tip');
       const statusText = document.getElementById('robot-status-text');
       if (core) core.setAttribute('fill', '#22d3ee');
-      if (tip) tip.setAttribute('fill', '#10b981');
-      if (statusText) statusText.textContent = 'CORE OVERDRIVE BOOSTED ⚡';
+      if (tip) tip.setAttribute('fill', '#a855f7');
+      if (statusText) statusText.textContent = 'SIGNAL BOOSTED ⚡';
       setTimeout(() => {
         if (core) core.setAttribute('fill', '#10b981');
         if (tip) tip.setAttribute('fill', '#22d3ee');
       }, 360);
     }
 
-    // 1. Dynamic Mouse Spotlight on Cards
+    // 1. Mouse Glow Effect
     document.addEventListener('mousemove', e => {
-      document.querySelectorAll('.spotlight-card').forEach(card => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      document.querySelectorAll('.glow-panel').forEach(panel => {
+        const rect = panel.getBoundingClientRect();
+        panel.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        panel.style.setProperty('--my', `${e.clientY - rect.top}px`);
       });
     });
 
-    // 2. Scroll Progress & Reveal Animations
+    // 2. Scroll Progress & Reveal
     window.addEventListener('scroll', () => {
       const winScroll = document.documentElement.scrollTop;
       const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
@@ -1226,13 +1209,13 @@
 
       document.querySelectorAll('.reveal').forEach(el => {
         if (el.getBoundingClientRect().top < window.innerHeight - 60) {
-          el.classList.add('active');
+          el.classList.add('visible');
         }
       });
     });
     window.dispatchEvent(new Event('scroll'));
 
-    // 3. Keyboard Shortcut (Ctrl+K / Cmd+K)
+    // 3. Ctrl+K Quick Find
     document.addEventListener('keydown', e => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -1262,42 +1245,42 @@
     function execCmd(target) {
       closeCmdModal();
       if (target === 'cv') openCvModal();
-      else if (target === 'api') openApiModal('GET /api/v1/system/health');
+      else if (target === 'api') openApiModal('GET /api/v1/news/feed?category=tech');
       else document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' });
     }
 
-    // 4. Terminal Shell Commands
+    // 4. Console Actions
     function runTerminalCmd(cmd) {
       const out = document.getElementById('terminal-output');
       const responses = {
         whoami: `
-          <p class="text-cyan-400">$ whoami</p>
-          <p class="text-white">Obaid Hasan Suad — Full Stack Architect & Founder of StackFusion.</p>
-          <p class="text-slate-400 text-xs">Specializing in high-FPS React UIs, Node/Express microservices & cloud deployments.</p>
+          <p class="text-cyan-400">$ about-me</p>
+          <p class="text-white">Obaid Hasan Suad — Full Stack Developer behind StackFusion.</p>
+          <p class="text-slate-400 text-xs">Building modern front ends, REST/GraphQL APIs, and full-stack web apps.</p>
         `,
         stack: `
-          <p class="text-cyan-400">$ --stack</p>
-          <p class="text-emerald-400">Frontend: React, Next.js, Tailwind CSS, ES6+ JS</p>
-          <p class="text-indigo-400">Backend: Node.js, Express, REST/GraphQL, Stripe, Cron</p>
-          <p class="text-amber-400">Data/Cloud: MySQL, MongoDB, PostgreSQL, Vercel, Netlify, Render</p>
+          <p class="text-cyan-400">$ tech-stack</p>
+          <p class="text-cyan-300">Front End: React, Next.js, Tailwind CSS, JavaScript</p>
+          <p class="text-purple-300">Back End: Node.js, Express, Python, PHP, Stripe, Cron</p>
+          <p class="text-emerald-300">Cloud & DB: MySQL, MongoDB, PostgreSQL, Vercel, Netlify, Render</p>
         `,
         projects: `
-          <p class="text-cyan-400">$ ls /builds --verified</p>
-          <p class="text-slate-300 text-xs">[FE] VeloVoyage | NexaFlow Cloud | Verve Residences</p>
-          <p class="text-indigo-300 text-xs">[BE] RSS Engine | Zero-Trust Auth | MediCare API | PayPulse Gateway</p>
-          <p class="text-emerald-300 text-xs">[FS] Mojadar | Nexus | WanderLuxe | Horizon | MediCare | LuxeStay | PrimeEstate</p>
+          <p class="text-cyan-400">$ all-projects</p>
+          <p class="text-cyan-300 text-xs">Front End: VeloVoyage, NexaFlow Cloud, Verve Residences</p>
+          <p class="text-purple-300 text-xs">Back End: RSS Engine, Auth Core, MediCare API, PayPulse</p>
+          <p class="text-emerald-300 text-xs">Full Stack: Mojadar, Nexus Tech, WanderLuxe, Horizon, MediCare, LuxeStay, PrimeEstate</p>
         `,
         connect: `
-          <p class="text-cyan-400">$ --uplink</p>
+          <p class="text-cyan-400">$ contact-info</p>
           <p class="text-white">Email: workofficiallyfor@gmail.com</p>
           <p class="text-emerald-400">WhatsApp: +880 1406-164937</p>
-          <p class="text-indigo-400">GitHub: github.com/obaidsuad</p>
+          <p class="text-purple-300">GitHub: github.com/obaidsuad</p>
         `
       };
       out.innerHTML = responses[cmd] || '';
     }
 
-    // 5. Combined Project Category & Search Filter with Empty State
+    // 5. Project Filter & Search
     let activeCategory = 'all';
 
     function setProjectCategory(category) {
@@ -1306,7 +1289,7 @@
         const btn = document.getElementById('tab-' + t);
         btn.className = t === category
           ? 'px-3.5 py-2 rounded-xl bg-cyan-400 text-slate-950 font-bold transition'
-          : 'px-3.5 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-500/50 transition';
+          : 'px-3.5 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-400/50 transition';
       });
       applyProjectFilters();
     }
@@ -1339,7 +1322,7 @@
       setProjectCategory('all');
     }
 
-    // 6. API Simulator Modal
+    // 6. API Sandbox
     function openApiModal(endpoint) {
       document.getElementById('api-endpoint-input').value = endpoint;
       document.getElementById('api-modal').classList.remove('hidden');
@@ -1357,12 +1340,12 @@
       document.getElementById('api-response-box').textContent = JSON.stringify({
         status: "200 OK",
         endpoint: ep,
-        edge_node: "StackFusion-SIN1-2026",
+        studio: "StackFusion",
         latency: latency + "ms",
-        architect: "Obaid Hasan Suad",
+        developer: "Obaid Hasan Suad",
         payload: {
-          authenticated: true,
-          database_pool: "HEALTHY",
+          ok: true,
+          status: "OPERATIONAL",
           timestamp: new Date().toISOString()
         }
       }, null, 2);
@@ -1379,16 +1362,16 @@
     }
     function downloadTxtCv() {
       const text = `OBAID HASAN SUAD
-Full Stack Web Developer & Founder of StackFusion
+Full Stack Web Developer • StackFusion
 Email: workofficiallyfor@gmail.com | WhatsApp: 01406164937
 LinkedIn: https://www.linkedin.com/in/obaid-hasan-suad-46aa6b37a
 
 TECHNICAL STACK
 - Front End: HTML5, CSS3, JavaScript (ES6+), React.js, Next.js, Tailwind CSS, Bootstrap
-- Back End: Node.js, Express.js, Python, PHP, RESTful APIs, GraphQL, Stripe Webhooks, Cron Automation
+- Back End: Node.js, Express.js, Python, PHP, RESTful APIs, GraphQL, Stripe Webhooks, Cron
 - Databases & Cloud: MongoDB, PostgreSQL, MySQL, Vercel, Netlify, Render, AWS, Git & GitHub
 
-DEPLOYED PROJECTS (14)
+PROJECTS (14)
 - Front End: VeloVoyage, NexaFlow Cloud, Verve Residences
 - Back End: RSS News Aggregation Engine, Zero-Trust REST & GraphQL Core, MediCare Hospital API, PayPulse Stripe Gateway
 - Full Stack: Mojadar Restaurant BD, Nexus Tech Solutions BD, WanderLuxe World, Horizon Int. School & College, MediCare Hospital System, LuxeStay Hotel Booking, PrimeEstate BD`;
