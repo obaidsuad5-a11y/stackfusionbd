@@ -19,8 +19,10 @@
           },
           animation: {
             'blob': 'blob 10s infinite',
-            'shimmer': 'shimmer 2.5s linear infinite',
-            'float': 'float 6s ease-in-out infinite',
+            'robot-float': 'robotFloat 1.8s ease-in-out infinite',
+            'visor-scan': 'visorScan 1.5s linear infinite',
+            'core-pulse': 'corePulse 1s ease-in-out infinite',
+            'arm-wave': 'armWave 1.5s ease-in-out infinite',
           },
           keyframes: {
             blob: {
@@ -29,13 +31,21 @@
               '66%': { transform: 'translate(-20px, 20px) scale(0.95)' },
               '100%': { transform: 'translate(0px, 0px) scale(1)' },
             },
-            shimmer: {
-              '0%': { backgroundPosition: '-200% 0' },
-              '100%': { backgroundPosition: '200% 0' },
+            robotFloat: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
             },
-            float: {
-              '0%, 100%': { transform: 'translateY(0)' },
-              '50%': { transform: 'translateY(-6px)' },
+            visorScan: {
+              '0%, 100%': { transform: 'translateX(-14px)' },
+              '50%': { transform: 'translateX(14px)' },
+            },
+            corePulse: {
+              '0%, 100%': { transform: 'scale(0.92)', opacity: '0.75' },
+              '50%': { transform: 'scale(1.15)', opacity: '1' },
+            },
+            armWave: {
+              '0%, 100%': { transform: 'rotate(0deg)' },
+              '50%': { transform: 'rotate(-14deg)' },
             }
           }
         }
@@ -45,13 +55,31 @@
   <style>
     :root {
       --bg-primary: #03060d;
-      --border-subtle: rgba(148, 163, 184, 0.12);
     }
     body {
       background-color: var(--bg-primary);
       color: #e2e8f0;
       overflow-x: hidden;
     }
+    /* 3-Second Robot Preloader */
+    #robot-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 40%, #0b162c 0%, #03060d 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.45s ease, visibility 0.45s ease, transform 0.45s ease;
+    }
+    #robot-preloader.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
     /* Ambient Mesh & Grid */
     .cyber-grid {
       background-size: 48px 48px;
@@ -102,7 +130,6 @@
       border-color: rgba(34, 211, 238, 0.35);
       box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 25px -5px rgba(6, 182, 212, 0.15);
     }
-    /* Scroll Reveal */
     .reveal {
       opacity: 0;
       transform: translateY(22px);
@@ -112,7 +139,6 @@
       opacity: 1;
       transform: translateY(0);
     }
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #03060d; }
     ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
@@ -130,6 +156,82 @@
   </style>
 </head>
 <body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- ========================================== -->
+  <!-- 3-SECOND FUNCTIONAL ROBOT INTRO ANIMATION  -->
+  <!-- ========================================== -->
+  <div id="robot-preloader" aria-label="StackFusion 3-Second Robot Boot Screen">
+    <!-- Subtle Radar Rings -->
+    <div class="absolute w-72 h-72 rounded-full border border-cyan-500/15 animate-ping" style="animation-duration: 2.2s;"></div>
+    <div class="absolute w-96 h-96 rounded-full border border-indigo-500/10"></div>
+
+    <!-- Skip Button -->
+    <button onclick="dismissPreloader()" class="fixed top-6 right-6 z-20 px-3.5 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-300 hover:text-cyan-300 font-mono text-xs transition">
+      SKIP <span id="robot-countdown" class="text-cyan-400 font-bold">3.0s</span> →
+    </button>
+
+    <!-- Functional SVG Robot -->
+    <div onclick="pulseRobotCore()" class="relative z-10 cursor-pointer select-none animate-robot-float group" title="Click robot to boost core signal">
+      <svg id="sf-robot-svg" width="168" height="190" viewBox="0 0 168 190" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-[0_0_28px_rgba(34,211,238,0.35)]">
+        <!-- Antenna -->
+        <line x1="84" y1="10" x2="84" y2="30" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+        <circle id="robot-antenna-tip" cx="84" cy="9" r="6" fill="#22d3ee" class="animate-core-pulse"/>
+
+        <!-- Head -->
+        <rect x="40" y="30" width="88" height="54" rx="14" fill="#0b1326" stroke="#38bdf8" stroke-width="2.5"/>
+        <!-- Ear Pods -->
+        <rect x="28" y="45" width="10" height="24" rx="4" fill="#1e293b" stroke="#6366f1" stroke-width="2"/>
+        <rect x="130" y="45" width="10" height="24" rx="4" fill="#1e293b" stroke="#6366f1" stroke-width="2"/>
+
+        <!-- Visor Screen -->
+        <rect x="50" y="41" width="68" height="30" rx="8" fill="#030712" stroke="#1e293b" stroke-width="1.5"/>
+        <!-- Animated Scanning Eyes -->
+        <g class="animate-visor-scan">
+          <rect x="61" y="50" width="14" height="12" rx="4" fill="#22d3ee"/>
+          <rect x="93" y="50" width="14" height="12" rx="4" fill="#22d3ee"/>
+        </g>
+
+        <!-- Neck -->
+        <rect x="74" y="84" width="20" height="12" rx="3" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+
+        <!-- Torso -->
+        <rect x="44" y="96" width="80" height="62" rx="16" fill="#0b1326" stroke="#38bdf8" stroke-width="2.5"/>
+        <!-- Chest Core -->
+        <circle cx="84" cy="125" r="15" fill="#061024" stroke="#6366f1" stroke-width="2"/>
+        <circle id="robot-chest-core" cx="84" cy="125" r="7" fill="#10b981" class="animate-core-pulse"/>
+
+        <!-- Left Arm -->
+        <g class="origin-[44px_108px] animate-arm-wave">
+          <rect x="16" y="102" width="24" height="12" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <circle cx="14" cy="108" r="5" fill="#22d3ee"/>
+        </g>
+
+        <!-- Right Arm -->
+        <rect x="128" y="102" width="24" height="12" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+        <circle cx="154" cy="108" r="5" fill="#6366f1"/>
+
+        <!-- Base Thruster / Feet -->
+        <rect x="54" y="162" width="20" height="10" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+        <rect x="94" y="162" width="20" height="10" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+        <ellipse cx="64" cy="179" rx="11" ry="3.5" fill="#22d3ee" opacity="0.55"/>
+        <ellipse cx="104" cy="179" rx="11" ry="3.5" fill="#22d3ee" opacity="0.55"/>
+      </svg>
+    </div>
+
+    <!-- Robot Status & 3-Second Progress Bar -->
+    <div class="relative z-10 mt-4 w-72 sm:w-80 text-center font-mono">
+      <div class="text-xs tracking-widest text-cyan-400 font-semibold">STACKFUSION BOT // v5.0</div>
+      <div id="robot-status-text" class="text-[11px] text-slate-400 mt-1 h-4">BOOTING NEURAL CORE...</div>
+
+      <div class="w-full h-2 bg-slate-900 border border-slate-800 rounded-full overflow-hidden mt-3 p-0.5">
+        <div id="robot-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-indigo-500 to-emerald-400 rounded-full transition-all duration-75" style="width: 0%;"></div>
+      </div>
+      <div class="flex justify-between text-[10px] text-slate-500 mt-1.5">
+        <span id="robot-percent">0%</span>
+        <span>AUTO-LAUNCH: 3.0s</span>
+      </div>
+    </div>
+  </div>
 
   <!-- Top Scroll Progress Bar -->
   <div id="scroll-progress" class="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-cyan-400 via-indigo-500 to-emerald-400 z-50 transition-all duration-150" style="width: 0%"></div>
@@ -168,7 +270,6 @@
       </nav>
 
       <div class="flex items-center gap-2.5">
-        <!-- Quick Command Palette Trigger -->
         <button onclick="openCmdModal()" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-400 hover:text-cyan-300 font-mono text-xs transition">
           <span>Search...</span>
           <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] bg-slate-800 text-slate-300 rounded border border-slate-700">Ctrl K</kbd>
@@ -285,10 +386,7 @@
         <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Lead Architect & Engineering Core</h2>
       </div>
 
-      <!-- 2026 Asymmetric Bento Grid -->
       <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
-        
-        <!-- Bento Card 1: Main Bio (7 cols) -->
         <div class="md:col-span-7 spotlight-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
           <div class="space-y-4">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 font-mono text-xs text-indigo-300">
@@ -311,7 +409,6 @@
           </div>
         </div>
 
-        <!-- Bento Card 2: Live Status & Focus (5 cols) -->
         <div class="md:col-span-5 spotlight-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between font-mono text-xs mb-4">
@@ -334,7 +431,6 @@
           </div>
         </div>
 
-        <!-- Bento Cards 3-6: 4-Stage Pipeline (3 cols each) -->
         <div class="md:col-span-3 spotlight-card rounded-2xl p-5">
           <div class="font-mono text-xs text-cyan-400 mb-2">01 // BLUEPRINT</div>
           <h4 class="font-bold text-white text-base">System Architecture</h4>
@@ -358,7 +454,6 @@
           <h4 class="font-bold text-white text-base">CI/CD Deployment</h4>
           <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Zero-downtime global CDN launch on Vercel, Netlify, Render & AWS.</p>
         </div>
-
       </div>
     </div>
   </section>
@@ -472,7 +567,6 @@
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Project Showcase Matrix</h2>
         </div>
 
-        <!-- Search + Category Filter Controls -->
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <input 
             type="text" 
@@ -499,9 +593,7 @@
         </div>
       </div>
 
-      <!-- ========================================== -->
-      <!-- SUB-SECTION 1: FRONT END (3)               -->
-      <!-- ========================================== -->
+      <!-- FRONT END (3) -->
       <div id="section-frontend" class="mb-14 project-group" data-category="frontend">
         <div class="flex items-center gap-3 mb-6">
           <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/30 font-mono text-xs text-cyan-400">TIER 01</span>
@@ -510,7 +602,6 @@
         </div>
 
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- FE-101 -->
           <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="velovoyage travel html5 css3 tailwind javascript vercel frontend">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
@@ -536,7 +627,6 @@
             </div>
           </div>
 
-          <!-- FE-102 -->
           <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="nexaflow cloud saas react js css ui ux vercel frontend">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
@@ -562,7 +652,6 @@
             </div>
           </div>
 
-          <!-- FE-103 -->
           <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="verve residences real estate html5 css3 javascript vercel frontend">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
@@ -590,9 +679,7 @@
         </div>
       </div>
 
-      <!-- ========================================== -->
-      <!-- SUB-SECTION 2: BACK END (4)                -->
-      <!-- ========================================== -->
+      <!-- BACK END (4) -->
       <div id="section-backend" class="mb-14 project-group" data-category="backend">
         <div class="flex items-center gap-3 mb-6">
           <span class="px-2.5 py-1 rounded-lg bg-indigo-500/10 border border-indigo-500/30 font-mono text-xs text-indigo-400">TIER 02</span>
@@ -601,7 +688,6 @@
         </div>
 
         <div class="grid md:grid-cols-2 gap-6">
-          <!-- BE-201 -->
           <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="rss news aggregation engine node express mongodb atlas cron backend api">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
@@ -627,7 +713,6 @@
             </div>
           </div>
 
-          <!-- BE-202 -->
           <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="zero trust rest graphql auth rbac postgresql jwt node backend api">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
@@ -653,7 +738,6 @@
             </div>
           </div>
 
-          <!-- BE-203 -->
           <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="medicare hospital management api node express mysql render backend healthcare">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
@@ -684,7 +768,6 @@
             </div>
           </div>
 
-          <!-- BE-204 -->
           <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="paypulse stripe webhook fintech node mongodb backend payment">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
@@ -717,9 +800,7 @@
         </div>
       </div>
 
-      <!-- ========================================== -->
-      <!-- SUB-SECTION 3: FULL STACK (7)              -->
-      <!-- ========================================== -->
+      <!-- FULL STACK (7) -->
       <div id="section-fullstack" class="project-group" data-category="fullstack">
         <div class="flex items-center gap-3 mb-6">
           <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 font-mono text-xs text-emerald-400">TIER 03</span>
@@ -728,7 +809,6 @@
         </div>
 
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- FS-301 -->
           <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="mojadar restaurant bd fullstack javascript netlify">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
@@ -753,7 +833,6 @@
             </div>
           </div>
 
-          <!-- FS-302 -->
           <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="nexus tech solutions bd corporate it fullstack netlify">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
@@ -778,7 +857,6 @@
             </div>
           </div>
 
-          <!-- FS-303 -->
           <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="wanderluxe world travel agency fullstack booking netlify">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
@@ -803,7 +881,6 @@
             </div>
           </div>
 
-          <!-- FS-304 -->
           <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="horizon school college education portal fullstack netlify">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
@@ -828,7 +905,6 @@
             </div>
           </div>
 
-          <!-- FS-305 -->
           <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="medicare hospital system healthcare node express mysql render fullstack">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
@@ -854,7 +930,6 @@
             </div>
           </div>
 
-          <!-- FS-306 -->
           <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="luxestay hotel booking hospitality react node express stripe mysql vercel fullstack">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
@@ -880,7 +955,6 @@
             </div>
           </div>
 
-          <!-- FS-307 -->
           <div class="spotlight-card project-card rounded-2xl p-6 flex flex-col justify-between" data-tags="primeestate bd real estate crm react node mongodb vercel fullstack">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
@@ -905,7 +979,6 @@
               </a>
             </div>
           </div>
-
         </div>
       </div>
     </div>
@@ -949,9 +1022,7 @@
     </div>
   </footer>
 
-  <!-- ========================================== -->
-  <!-- MODAL 1: COMMAND PALETTE (CTRL + K)        -->
-  <!-- ========================================== -->
+  <!-- MODAL 1: COMMAND PALETTE -->
   <div id="cmd-modal" class="fixed inset-0 z-50 hidden items-start justify-center pt-20 bg-black/80 backdrop-blur-md p-4" onclick="if(event.target===this) closeCmdModal()">
     <div class="bg-[#090f1e] border border-slate-700/90 rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl font-mono">
       <div class="p-3.5 border-b border-slate-800 flex items-center gap-3">
@@ -982,9 +1053,7 @@
     </div>
   </div>
 
-  <!-- ========================================== -->
-  <!-- MODAL 2: LIVE BACKEND ENDPOINT SIMULATOR   -->
-  <!-- ========================================== -->
+  <!-- MODAL 2: LIVE BACKEND ENDPOINT SIMULATOR -->
   <div id="api-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4" onclick="if(event.target===this) closeApiModal()">
     <div class="bg-[#080d1a] border border-slate-700 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl font-mono">
       <div class="px-5 py-3.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
@@ -1023,9 +1092,7 @@
     </div>
   </div>
 
-  <!-- ========================================== -->
-  <!-- MODAL 3: DOSSIER / CV MODAL                -->
-  <!-- ========================================== -->
+  <!-- MODAL 3: DOSSIER / CV MODAL -->
   <div id="cv-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4" onclick="if(event.target===this) closeCvModal()">
     <div id="cv-printable" class="bg-[#0b1120] border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 relative">
       <button onclick="closeCvModal()" class="no-print absolute top-5 right-5 text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
@@ -1078,6 +1145,62 @@
 
   <!-- Interactive Scripts -->
   <script>
+    // 0. Exact 3-Second Functional Robot Preloader
+    (function initRobotPreloader() {
+      const duration = 3000; // 3 seconds
+      const startTime = performance.now();
+      const bar = document.getElementById('robot-progress-bar');
+      const percentText = document.getElementById('robot-percent');
+      const statusText = document.getElementById('robot-status-text');
+      const countdownText = document.getElementById('robot-countdown');
+
+      function updateFrame(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(100, (elapsed / duration) * 100);
+        const remaining = Math.max(0, (duration - elapsed) / 1000).toFixed(1);
+
+        if (bar) bar.style.width = progress + '%';
+        if (percentText) percentText.textContent = Math.round(progress) + '%';
+        if (countdownText) countdownText.textContent = remaining + 's';
+
+        if (statusText) {
+          if (progress < 35) statusText.textContent = 'INITIALIZING NEURAL CORE...';
+          else if (progress < 70) statusText.textContent = 'SYNCING FRONTEND, API & DB NODES...';
+          else if (progress < 98) statusText.textContent = 'VERIFYING EDGE DEPLOYMENTS...';
+          else statusText.textContent = 'SYSTEM ONLINE // LAUNCHING UI';
+        }
+
+        if (elapsed < duration) {
+          requestAnimationFrame(updateFrame);
+        } else {
+          dismissPreloader();
+        }
+      }
+
+      requestAnimationFrame(updateFrame);
+    })();
+
+    function dismissPreloader() {
+      const loader = document.getElementById('robot-preloader');
+      if (loader && !loader.classList.contains('fade-out')) {
+        loader.classList.add('fade-out');
+        setTimeout(() => { loader.style.display = 'none'; }, 480);
+      }
+    }
+
+    function pulseRobotCore() {
+      const core = document.getElementById('robot-chest-core');
+      const tip = document.getElementById('robot-antenna-tip');
+      const statusText = document.getElementById('robot-status-text');
+      if (core) core.setAttribute('fill', '#22d3ee');
+      if (tip) tip.setAttribute('fill', '#10b981');
+      if (statusText) statusText.textContent = 'CORE OVERDRIVE BOOSTED ⚡';
+      setTimeout(() => {
+        if (core) core.setAttribute('fill', '#10b981');
+        if (tip) tip.setAttribute('fill', '#22d3ee');
+      }, 350);
+    }
+
     // 1. Dynamic Mouse Spotlight on Cards
     document.addEventListener('mousemove', e => {
       document.querySelectorAll('.spotlight-card').forEach(card => {
