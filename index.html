@@ -130,12 +130,12 @@
 <body class="antialiased selection:bg-amber-400/25 selection:text-amber-200">
 
   <!-- 3-Second Robot Preloader -->
-  <div id="robot-preloader" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#090a0f]/95 backdrop-blur-md px-4">
-    <button onclick="dismissPreloader()" class="absolute top-6 right-6 px-3.5 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/10 font-mono text-xs text-zinc-300 hover:text-amber-300 transition">
+  <div id="robot-preloader" role="status" aria-live="polite" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#090a0f]/95 backdrop-blur-md px-4">
+    <button type="button" onclick="dismissPreloader()" class="absolute top-6 right-6 px-3.5 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/10 font-mono text-xs text-zinc-300 hover:text-amber-300 transition">
       Skip (<span id="robot-countdown" class="text-amber-400 font-bold">3.0s</span>) →
     </button>
 
-    <div onclick="pulseRobotCore()" class="relative z-10 cursor-pointer select-none animate-bot-bob" title="Click robot to boost signal">
+    <div onclick="pulseRobotCore()" role="button" tabindex="0" aria-label="Boost robot signal" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pulseRobotCore();}" class="relative z-10 cursor-pointer select-none animate-bot-bob" title="Click robot to boost signal">
       <svg width="176" height="196" viewBox="0 0 176 196" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-[0_0_32px_rgba(245,158,11,0.35)]">
         <line x1="88" y1="12" x2="88" y2="32" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" />
         <circle id="robot-antenna-tip" cx="88" cy="10" r="6.5" fill="#f59e0b" class="animate-core-beat" />
@@ -209,7 +209,7 @@
         </span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-1 bg-zinc-900/80 p-1 rounded-xl border border-white/10 text-xs font-medium">
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1 bg-zinc-900/80 p-1 rounded-xl border border-white/10 text-xs font-medium">
         <a href="#home" class="px-3.5 py-1.5 rounded-lg text-zinc-300 hover:text-white hover:bg-zinc-800 transition">Home</a>
         <a href="#services" class="px-3.5 py-1.5 rounded-lg text-zinc-300 hover:text-white hover:bg-zinc-800 transition">Services</a>
         <a href="#skills" class="px-3.5 py-1.5 rounded-lg text-zinc-300 hover:text-white hover:bg-zinc-800 transition">Skills</a>
@@ -220,7 +220,7 @@
       </nav>
 
       <div class="flex items-center gap-2.5">
-        <button onclick="openCmdModal()" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-300 hover:text-amber-300 font-mono text-xs transition">
+        <button type="button" onclick="openCmdModal()" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-300 hover:text-amber-300 font-mono text-xs transition">
           <span>Quick Find</span>
           <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] bg-zinc-800 text-zinc-300 rounded border border-zinc-700">Ctrl K</kbd>
         </button>
@@ -244,7 +244,7 @@
           </div>
 
           <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.45rem] font-extrabold tracking-tight text-white leading-[1.12]">
-            Modern & Reliable <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-rose-400 to-emerald-300">Web Solutions</span> by StackFusion.
+            Modern &amp; Reliable <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-rose-400 to-emerald-300">Web Solutions</span> by StackFusion.
           </h1>
 
           <p class="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-2xl">
@@ -256,10 +256,10 @@
               <span>Explore Projects (14)</span>
               <span>→</span>
             </a>
-            <button onclick="openCvModal()" class="px-5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/15 hover:border-amber-400/50 text-zinc-200 text-sm font-medium transition">
+            <button type="button" onclick="openCvModal()" class="px-5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/15 hover:border-amber-400/50 text-zinc-200 text-sm font-medium transition">
               View Resume / CV
             </button>
-            <button onclick="openApiModal('GET /api/v1/news/feed?category=tech')" class="px-4 py-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-400/30 text-rose-300 font-mono text-xs transition">
+            <button type="button" onclick="openApiModal('GET /api/v1/news/feed?category=tech')" class="px-4 py-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-400/30 text-rose-300 font-mono text-xs transition">
               ⚡ API Tester
             </button>
           </div>
@@ -302,16 +302,16 @@
               </div>
 
               <div class="pt-4 border-t border-white/10 flex flex-wrap gap-2">
-                <button onclick="runTerminalCmd('whoami')" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-amber-400/15 border border-zinc-700 hover:border-amber-400/50 text-amber-300 text-xs transition">
+                <button type="button" onclick="runTerminalCmd('whoami')" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-amber-400/15 border border-zinc-700 hover:border-amber-400/50 text-amber-300 text-xs transition">
                   about
                 </button>
-                <button onclick="runTerminalCmd('stack')" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-amber-400/15 border border-zinc-700 hover:border-amber-400/50 text-amber-300 text-xs transition">
+                <button type="button" onclick="runTerminalCmd('stack')" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-amber-400/15 border border-zinc-700 hover:border-amber-400/50 text-amber-300 text-xs transition">
                   stack
                 </button>
-                <button onclick="runTerminalCmd('projects')" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-amber-400/15 border border-zinc-700 hover:border-amber-400/50 text-amber-300 text-xs transition">
+                <button type="button" onclick="runTerminalCmd('projects')" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-amber-400/15 border border-zinc-700 hover:border-amber-400/50 text-amber-300 text-xs transition">
                   projects
                 </button>
-                <button onclick="runTerminalCmd('connect')" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-amber-400/15 border border-zinc-700 hover:border-amber-400/50 text-amber-300 text-xs transition">
+                <button type="button" onclick="runTerminalCmd('connect')" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-amber-400/15 border border-zinc-700 hover:border-amber-400/50 text-amber-300 text-xs transition">
                   contact
                 </button>
               </div>
@@ -328,7 +328,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl mb-10">
         <span class="font-mono text-xs text-amber-400 uppercase tracking-wider">// WHAT StackFusion DELIVERS</span>
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Services & Engineering Scope</h2>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Services &amp; Engineering Scope</h2>
         <p class="text-sm sm:text-base text-zinc-400 mt-2">
           Built by <strong class="text-zinc-200">Obaid Hasan Suad</strong> with clean code structure, responsive layouts, and practical production workflows.
         </p>
@@ -343,9 +343,9 @@
               Fast, mobile-friendly landing pages, product showcases, and interactive UI components.
             </p>
             <ul class="mt-4 space-y-2 text-xs sm:text-sm text-zinc-300">
-              <li>• React.js, Next.js, HTML5, CSS3 & ES6+ JS</li>
-              <li>• Tailwind CSS & Bootstrap responsive grids</li>
-              <li>• Interactive filters, modals & form states</li>
+              <li>• React.js, Next.js, HTML5, CSS3 &amp; ES6+ JS</li>
+              <li>• Tailwind CSS &amp; Bootstrap responsive grids</li>
+              <li>• Interactive filters, modals &amp; form states</li>
             </ul>
           </div>
           <div class="pt-4 mt-6 border-t border-white/10 font-mono text-xs text-amber-300">
@@ -355,15 +355,15 @@
 
         <div class="clean-card p-6 flex flex-col justify-between">
           <div>
-            <div class="font-mono text-xs text-rose-400 mb-2">02 // BACK END & APIs</div>
-            <h3 class="font-display text-xl font-bold text-white">APIs, Auth & Integrations</h3>
+            <div class="font-mono text-xs text-rose-400 mb-2">02 // BACK END &amp; APIs</div>
+            <h3 class="font-display text-xl font-bold text-white">APIs, Auth &amp; Integrations</h3>
             <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
               Server-side endpoints, authentication flows, scheduled jobs, and payment webhooks.
             </p>
             <ul class="mt-4 space-y-2 text-xs sm:text-sm text-zinc-300">
-              <li>• Node.js, Express.js, Python & PHP services</li>
-              <li>• REST APIs, GraphQL, JWT & RBAC middleware</li>
-              <li>• Stripe webhooks, cron jobs & DB integration</li>
+              <li>• Node.js, Express.js, Python &amp; PHP services</li>
+              <li>• REST APIs, GraphQL, JWT &amp; RBAC middleware</li>
+              <li>• Stripe webhooks, cron jobs &amp; DB integration</li>
             </ul>
           </div>
           <div class="pt-4 mt-6 border-t border-white/10 font-mono text-xs text-rose-300">
@@ -379,9 +379,9 @@
               Complete applications connecting user interfaces, business logic, databases, and cloud hosting.
             </p>
             <ul class="mt-4 space-y-2 text-xs sm:text-sm text-zinc-300">
-              <li>• Booking, hospital, real estate & business sites</li>
-              <li>• MySQL, MongoDB & PostgreSQL data models</li>
-              <li>• Deployment on Vercel, Netlify, Render & AWS</li>
+              <li>• Booking, hospital, real estate &amp; business sites</li>
+              <li>• MySQL, MongoDB &amp; PostgreSQL data models</li>
+              <li>• Deployment on Vercel, Netlify, Render &amp; AWS</li>
             </ul>
           </div>
           <div class="pt-4 mt-6 border-t border-white/10 font-mono text-xs text-emerald-300">
@@ -405,8 +405,8 @@
           <div class="flex justify-between items-center font-mono text-xs text-amber-400 mb-2">
             <span>FRONTEND</span><span>96%</span>
           </div>
-          <h4 class="font-display font-bold text-white">React & Next.js</h4>
-          <p class="text-xs text-zinc-400 mt-1">Components, Hooks & SSR</p>
+          <h4 class="font-display font-bold text-white">React &amp; Next.js</h4>
+          <p class="text-xs text-zinc-400 mt-1">Components, Hooks &amp; SSR</p>
           <div class="w-full bg-zinc-800 h-1.5 rounded-full mt-3 overflow-hidden">
             <div class="bg-gradient-to-r from-amber-400 to-rose-400 h-full w-[96%]"></div>
           </div>
@@ -417,7 +417,7 @@
             <span>SCRIPTING</span><span>95%</span>
           </div>
           <h4 class="font-display font-bold text-white">JavaScript (ES6+)</h4>
-          <p class="text-xs text-zinc-400 mt-1">Async/Await, DOM & TypeScript</p>
+          <p class="text-xs text-zinc-400 mt-1">Async/Await, DOM &amp; TypeScript</p>
           <div class="w-full bg-zinc-800 h-1.5 rounded-full mt-3 overflow-hidden">
             <div class="bg-gradient-to-r from-amber-400 to-rose-400 h-full w-[95%]"></div>
           </div>
@@ -427,8 +427,8 @@
           <div class="flex justify-between items-center font-mono text-xs text-amber-400 mb-2">
             <span>STYLING</span><span>98%</span>
           </div>
-          <h4 class="font-display font-bold text-white">HTML5, CSS3 & Tailwind</h4>
-          <p class="text-xs text-zinc-400 mt-1">Flex/Grid & Responsive UI</p>
+          <h4 class="font-display font-bold text-white">HTML5, CSS3 &amp; Tailwind</h4>
+          <p class="text-xs text-zinc-400 mt-1">Flex/Grid &amp; Responsive UI</p>
           <div class="w-full bg-zinc-800 h-1.5 rounded-full mt-3 overflow-hidden">
             <div class="bg-gradient-to-r from-amber-400 to-rose-400 h-full w-[98%]"></div>
           </div>
@@ -438,8 +438,8 @@
           <div class="flex justify-between items-center font-mono text-xs text-rose-400 mb-2">
             <span>BACKEND</span><span>92%</span>
           </div>
-          <h4 class="font-display font-bold text-white">Node.js & Express</h4>
-          <p class="text-xs text-zinc-400 mt-1">REST APIs, JWT, Stripe & Cron</p>
+          <h4 class="font-display font-bold text-white">Node.js &amp; Express</h4>
+          <p class="text-xs text-zinc-400 mt-1">REST APIs, JWT, Stripe &amp; Cron</p>
           <div class="w-full bg-zinc-800 h-1.5 rounded-full mt-3 overflow-hidden">
             <div class="bg-gradient-to-r from-rose-400 to-amber-300 h-full w-[92%]"></div>
           </div>
@@ -449,8 +449,8 @@
           <div class="flex justify-between items-center font-mono text-xs text-rose-400 mb-2">
             <span>SERVER</span><span>88%</span>
           </div>
-          <h4 class="font-display font-bold text-white">Python & PHP</h4>
-          <p class="text-xs text-zinc-400 mt-1">Backend Scripts & Web Apps</p>
+          <h4 class="font-display font-bold text-white">Python &amp; PHP</h4>
+          <p class="text-xs text-zinc-400 mt-1">Backend Scripts &amp; Web Apps</p>
           <div class="w-full bg-zinc-800 h-1.5 rounded-full mt-3 overflow-hidden">
             <div class="bg-gradient-to-r from-rose-400 to-amber-300 h-full w-[88%]"></div>
           </div>
@@ -460,8 +460,8 @@
           <div class="flex justify-between items-center font-mono text-xs text-emerald-400 mb-2">
             <span>DATABASES</span><span>91%</span>
           </div>
-          <h4 class="font-display font-bold text-white">MySQL, MongoDB & PostgreSQL</h4>
-          <p class="text-xs text-zinc-400 mt-1">Relational & Document Models</p>
+          <h4 class="font-display font-bold text-white">MySQL, MongoDB &amp; PostgreSQL</h4>
+          <p class="text-xs text-zinc-400 mt-1">Relational &amp; Document Models</p>
           <div class="w-full bg-zinc-800 h-1.5 rounded-full mt-3 overflow-hidden">
             <div class="bg-gradient-to-r from-emerald-400 to-amber-300 h-full w-[91%]"></div>
           </div>
@@ -471,8 +471,8 @@
           <div class="flex justify-between items-center font-mono text-xs text-emerald-400 mb-2">
             <span>VERSIONING</span><span>94%</span>
           </div>
-          <h4 class="font-display font-bold text-white">Git & GitHub</h4>
-          <p class="text-xs text-zinc-400 mt-1">Repositories & Workflows</p>
+          <h4 class="font-display font-bold text-white">Git &amp; GitHub</h4>
+          <p class="text-xs text-zinc-400 mt-1">Repositories &amp; Workflows</p>
           <div class="w-full bg-zinc-800 h-1.5 rounded-full mt-3 overflow-hidden">
             <div class="bg-gradient-to-r from-emerald-400 to-amber-300 h-full w-[94%]"></div>
           </div>
@@ -482,7 +482,7 @@
           <div class="flex justify-between items-center font-mono text-xs text-emerald-400 mb-2">
             <span>HOSTING</span><span>95%</span>
           </div>
-          <h4 class="font-display font-bold text-white">Vercel, Netlify, Render & AWS</h4>
+          <h4 class="font-display font-bold text-white">Vercel, Netlify, Render &amp; AWS</h4>
           <p class="text-xs text-zinc-400 mt-1">Fast Cloud Deployments</p>
           <div class="w-full bg-zinc-800 h-1.5 rounded-full mt-3 overflow-hidden">
             <div class="bg-gradient-to-r from-emerald-400 to-amber-300 h-full w-[95%]"></div>
@@ -498,30 +498,31 @@
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
         <div>
           <span class="font-mono text-xs text-amber-400 uppercase tracking-wider">// PORTFOLIO CATALOG</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Projects & Case Specs</h2>
-          <p class="text-sm text-zinc-400 mt-1">Click <strong class="text-amber-300">Specs</strong> on any project to inspect key features and system flow.</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Projects &amp; Case Specs</h2>
+          <p class="text-sm text-zinc-400 mt-1">Click <strong class="text-amber-300">Specs</strong> on any project to inspect key features and system flow. Note: free-tier Render services may take a moment to wake up on initial load.</p>
         </div>
 
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <input
             type="text"
             id="project-search"
+            aria-label="Search projects by name, domain, or stack"
             oninput="applyProjectFilters()"
             placeholder="Search name, domain or stack..."
             class="px-4 py-2 rounded-xl bg-zinc-900 border border-white/15 focus:border-amber-400 focus:outline-none text-xs font-mono text-white placeholder-zinc-500 sm:w-64"
           />
 
           <div class="flex flex-wrap gap-1.5 font-mono text-xs">
-            <button onclick="setProjectCategory('all')" id="tab-all" class="px-3.5 py-2 rounded-xl bg-amber-400 text-zinc-950 font-bold transition">
+            <button type="button" onclick="setProjectCategory('all')" id="tab-all" aria-pressed="true" class="px-3.5 py-2 rounded-xl bg-amber-400 text-zinc-950 font-bold transition">
               All (14)
             </button>
-            <button onclick="setProjectCategory('frontend')" id="tab-frontend" class="px-3.5 py-2 rounded-xl bg-zinc-900 text-zinc-300 border border-white/10 hover:border-amber-400/50 transition">
+            <button type="button" onclick="setProjectCategory('frontend')" id="tab-frontend" aria-pressed="false" class="px-3.5 py-2 rounded-xl bg-zinc-900 text-zinc-300 border border-white/10 hover:border-amber-400/50 transition">
               Front End (3)
             </button>
-            <button onclick="setProjectCategory('backend')" id="tab-backend" class="px-3.5 py-2 rounded-xl bg-zinc-900 text-zinc-300 border border-white/10 hover:border-amber-400/50 transition">
+            <button type="button" onclick="setProjectCategory('backend')" id="tab-backend" aria-pressed="false" class="px-3.5 py-2 rounded-xl bg-zinc-900 text-zinc-300 border border-white/10 hover:border-amber-400/50 transition">
               Back End (4)
             </button>
-            <button onclick="setProjectCategory('fullstack')" id="tab-fullstack" class="px-3.5 py-2 rounded-xl bg-zinc-900 text-zinc-300 border border-white/10 hover:border-amber-400/50 transition">
+            <button type="button" onclick="setProjectCategory('fullstack')" id="tab-fullstack" aria-pressed="false" class="px-3.5 py-2 rounded-xl bg-zinc-900 text-zinc-300 border border-white/10 hover:border-amber-400/50 transition">
               Full Stack (7)
             </button>
           </div>
@@ -549,7 +550,7 @@
                 Responsive travel discovery site featuring destination cards, category filtering, and trip highlights.
               </p>
               <ul class="mt-3.5 space-y-1 text-xs text-zinc-400">
-                <li>• Destination & trip category filtering</li>
+                <li>• Destination &amp; trip category filtering</li>
                 <li>• Responsive layout across screen sizes</li>
               </ul>
             </div>
@@ -560,7 +561,7 @@
                 <span class="px-2 py-0.5 rounded-md bg-zinc-800 text-amber-300">JavaScript</span>
               </div>
               <div class="grid grid-cols-2 gap-2">
-                <button onclick="openCaseModal('velovoyage')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
+                <button type="button" onclick="openCaseModal('velovoyage')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
                   Specs
                 </button>
                 <a href="https://velovoyage-mu.vercel.app" target="_blank" rel="noopener noreferrer" class="text-center py-2.5 rounded-xl bg-amber-400/15 hover:bg-amber-400 text-amber-300 hover:text-zinc-950 border border-amber-400/40 font-mono text-xs font-bold transition">
@@ -579,10 +580,10 @@
               <h4 class="font-display text-xl font-bold text-white">NexaFlow Cloud</h4>
               <p class="font-mono text-xs text-zinc-400 mt-0.5">nexaflow-cloud.vercel.app</p>
               <p class="text-sm text-zinc-300 mt-3 leading-relaxed">
-                SaaS & cloud service landing layout presenting automated workflows, plan tiers, and feature blocks.
+                SaaS &amp; cloud service landing layout presenting automated workflows, plan tiers, and feature blocks.
               </p>
               <ul class="mt-3.5 space-y-1 text-xs text-zinc-400">
-                <li>• Cloud workflow & pricing sections</li>
+                <li>• Cloud workflow &amp; pricing sections</li>
                 <li>• Structured call-to-action layout</li>
               </ul>
             </div>
@@ -593,7 +594,7 @@
                 <span class="px-2 py-0.5 rounded-md bg-zinc-800 text-amber-300">UI/UX</span>
               </div>
               <div class="grid grid-cols-2 gap-2">
-                <button onclick="openCaseModal('nexaflow')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
+                <button type="button" onclick="openCaseModal('nexaflow')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
                   Specs
                 </button>
                 <a href="https://nexaflow-cloud.vercel.app" target="_blank" rel="noopener noreferrer" class="text-center py-2.5 rounded-xl bg-amber-400/15 hover:bg-amber-400 text-amber-300 hover:text-zinc-950 border border-amber-400/40 font-mono text-xs font-bold transition">
@@ -615,8 +616,8 @@
                 Residential real estate showcase highlighting living spaces, property features, and inquiry touchpoints.
               </p>
               <ul class="mt-3.5 space-y-1 text-xs text-zinc-400">
-                <li>• Property highlights & amenity sections</li>
-                <li>• Clean spacing & responsive layout</li>
+                <li>• Property highlights &amp; amenity sections</li>
+                <li>• Clean spacing &amp; responsive layout</li>
               </ul>
             </div>
             <div class="pt-5 mt-5 border-t border-white/10">
@@ -626,7 +627,7 @@
                 <span class="px-2 py-0.5 rounded-md bg-zinc-800 text-amber-300">JavaScript</span>
               </div>
               <div class="grid grid-cols-2 gap-2">
-                <button onclick="openCaseModal('verve')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
+                <button type="button" onclick="openCaseModal('verve')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
                   Specs
                 </button>
                 <a href="https://verve-residences.vercel.app" target="_blank" rel="noopener noreferrer" class="text-center py-2.5 rounded-xl bg-amber-400/15 hover:bg-amber-400 text-amber-300 hover:text-zinc-950 border border-amber-400/40 font-mono text-xs font-bold transition">
@@ -642,7 +643,7 @@
       <div id="section-backend" class="mb-14 project-group" data-category="backend">
         <div class="flex items-center gap-3 mb-6">
           <span class="px-2.5 py-1 rounded-lg bg-rose-500/10 border border-rose-400/30 font-mono text-xs text-rose-300">02</span>
-          <h3 class="text-lg sm:text-xl font-bold text-white">Back End & APIs (4)</h3>
+          <h3 class="text-lg sm:text-xl font-bold text-white">Back End &amp; APIs (4)</h3>
           <div class="h-px bg-white/10 flex-1"></div>
         </div>
 
@@ -650,7 +651,7 @@
           <div class="clean-card project-card p-6 flex flex-col justify-between" data-tags="rss news aggregation engine node express mongodb atlas cron dedupe backend api">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
-                <span class="text-rose-300">#BE-201 // CRON & RSS</span>
+                <span class="text-rose-300">#BE-201 // CRON &amp; RSS</span>
                 <span class="px-2 py-0.5 rounded-md bg-rose-500/10 text-rose-300 border border-rose-400/30">API READY</span>
               </div>
               <h4 class="font-display text-xl font-bold text-white">RSS News Aggregation Engine</h4>
@@ -659,8 +660,8 @@
                 Scheduled Node.js service using <code class="text-amber-300">node-cron</code> and <code class="text-amber-300">rss-parser</code> to fetch feeds, deduplicate entries, and serve JSON from MongoDB Atlas.
               </p>
               <ul class="mt-3.5 space-y-1 text-xs text-zinc-400">
-                <li>• Scheduled feed polling & duplicate checks</li>
-                <li>• Category & feed query API responses</li>
+                <li>• Scheduled feed polling &amp; duplicate checks</li>
+                <li>• Category &amp; feed query API responses</li>
               </ul>
             </div>
             <div class="pt-5 mt-5 border-t border-white/10">
@@ -671,10 +672,10 @@
                 <span class="px-2 py-0.5 rounded-md bg-zinc-800 text-rose-300">node-cron</span>
               </div>
               <div class="grid grid-cols-2 gap-2.5">
-                <button onclick="openCaseModal('rss')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
+                <button type="button" onclick="openCaseModal('rss')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
                   Specs
                 </button>
-                <button onclick="openApiModal('GET /api/v1/news/feed?category=tech')" class="py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-300 hover:text-white border border-rose-400/40 font-mono text-xs font-bold transition">
+                <button type="button" onclick="openApiModal('GET /api/v1/news/feed?category=tech')" class="py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-300 hover:text-white border border-rose-400/40 font-mono text-xs font-bold transition">
                   Test Endpoint ⚡
                 </button>
               </div>
@@ -684,17 +685,17 @@
           <div class="clean-card project-card p-6 flex flex-col justify-between" data-tags="zero trust rest graphql auth rbac postgresql jwt node backend api">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
-                <span class="text-rose-300">#BE-202 // AUTH & RBAC</span>
+                <span class="text-rose-300">#BE-202 // AUTH &amp; RBAC</span>
                 <span class="px-2 py-0.5 rounded-md bg-rose-500/10 text-rose-300 border border-rose-400/30">API READY</span>
               </div>
-              <h4 class="font-display text-xl font-bold text-white">Zero-Trust REST & GraphQL Core</h4>
+              <h4 class="font-display text-xl font-bold text-white">Zero-Trust REST &amp; GraphQL Core</h4>
               <p class="font-mono text-xs text-amber-300 mt-0.5">POST /api/v1/auth/verify-session</p>
               <p class="text-sm text-zinc-300 mt-3 leading-relaxed">
-                Backend auth & access layer supporting JWT verification, role-based access control (RBAC), and structured JSON responses.
+                Backend auth &amp; access layer supporting JWT verification, role-based access control (RBAC), and structured JSON responses.
               </p>
               <ul class="mt-3.5 space-y-1 text-xs text-zinc-400">
-                <li>• JWT session verification & RBAC checks</li>
-                <li>• Protected endpoints & consistent errors</li>
+                <li>• JWT session verification &amp; RBAC checks</li>
+                <li>• Protected endpoints &amp; consistent errors</li>
               </ul>
             </div>
             <div class="pt-5 mt-5 border-t border-white/10">
@@ -705,10 +706,10 @@
                 <span class="px-2 py-0.5 rounded-md bg-zinc-800 text-rose-300">GraphQL</span>
               </div>
               <div class="grid grid-cols-2 gap-2.5">
-                <button onclick="openCaseModal('auth')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
+                <button type="button" onclick="openCaseModal('auth')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
                   Specs
                 </button>
-                <button onclick="openApiModal('POST /api/v1/auth/verify-session')" class="py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-300 hover:text-white border border-rose-400/40 font-mono text-xs font-bold transition">
+                <button type="button" onclick="openApiModal('POST /api/v1/auth/verify-session')" class="py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-300 hover:text-white border border-rose-400/40 font-mono text-xs font-bold transition">
                   Test Endpoint ⚡
                 </button>
               </div>
@@ -739,10 +740,10 @@
                 <span class="px-2 py-0.5 rounded-md bg-zinc-800 text-rose-300">Render</span>
               </div>
               <div class="grid grid-cols-3 gap-2">
-                <button onclick="openCaseModal('medicare_api')" class="py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
+                <button type="button" onclick="openCaseModal('medicare_api')" class="py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
                   Specs
                 </button>
-                <button onclick="openApiModal('GET /api/v1/medicare/appointments')" class="py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-300 hover:text-white border border-rose-400/40 font-mono text-xs font-bold transition">
+                <button type="button" onclick="openApiModal('GET /api/v1/medicare/appointments')" class="py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-300 hover:text-white border border-rose-400/40 font-mono text-xs font-bold transition">
                   API ⚡
                 </button>
                 <a href="https://medicare-op4d.onrender.com" target="_blank" rel="noopener noreferrer" class="text-center py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-400 text-emerald-300 hover:text-zinc-950 border border-emerald-400/40 font-mono text-xs font-bold transition">
@@ -755,16 +756,16 @@
           <div class="clean-card project-card p-6 flex flex-col justify-between" data-tags="paypulse stripe webhook fintech node mongodb backend payment checkout">
             <div>
               <div class="flex items-center justify-between font-mono text-xs mb-3">
-                <span class="text-rose-300">#BE-204 // PAYMENTS & WEBHOOKS</span>
+                <span class="text-rose-300">#BE-204 // PAYMENTS &amp; WEBHOOKS</span>
                 <span class="px-2 py-0.5 rounded-md bg-rose-500/10 text-rose-300 border border-rose-400/30">BACKEND SPEC</span>
               </div>
-              <h4 class="font-display text-xl font-bold text-white">PayPulse Stripe & Webhook Engine</h4>
+              <h4 class="font-display text-xl font-bold text-white">PayPulse Stripe &amp; Webhook Engine</h4>
               <p class="font-mono text-xs text-zinc-400 mt-0.5">POST /api/v1/payments/stripe-webhook</p>
               <p class="text-sm text-zinc-300 mt-3 leading-relaxed">
                 Payment backend service for Stripe payment intents, webhook signature verification, and transaction logs.
               </p>
               <ul class="mt-3.5 space-y-1 text-xs text-zinc-400">
-                <li>• Webhook signature validation & event routing</li>
+                <li>• Webhook signature validation &amp; event routing</li>
                 <li>• Payment event log stored in MongoDB</li>
               </ul>
             </div>
@@ -776,10 +777,10 @@
                 <span class="px-2 py-0.5 rounded-md bg-zinc-800 text-rose-300">MongoDB</span>
               </div>
               <div class="grid grid-cols-3 gap-2">
-                <button onclick="openCaseModal('paypulse')" class="py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
+                <button type="button" onclick="openCaseModal('paypulse')" class="py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
                   Specs
                 </button>
-                <button onclick="openApiModal('POST /api/v1/payments/stripe-webhook')" class="py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-300 hover:text-white border border-rose-400/40 font-mono text-xs font-bold transition">
+                <button type="button" onclick="openApiModal('POST /api/v1/payments/stripe-webhook')" class="py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-300 hover:text-white border border-rose-400/40 font-mono text-xs font-bold transition">
                   Test ⚡
                 </button>
                 <a href="https://github.com/obaidsuad" target="_blank" rel="noopener noreferrer" class="text-center py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
@@ -812,7 +813,7 @@
                 Restaurant platform featuring categorized menu showcase, dish highlights, and table booking flow.
               </p>
               <ul class="mt-3.5 space-y-1 text-xs text-zinc-400">
-                <li>• Menu categories & featured dishes</li>
+                <li>• Menu categories &amp; featured dishes</li>
                 <li>• Table reservation inquiry workflow</li>
               </ul>
             </div>
@@ -823,7 +824,7 @@
                 <span class="px-2 py-0.5 rounded-md bg-zinc-800 text-emerald-300">Netlify</span>
               </div>
               <div class="grid grid-cols-2 gap-2">
-                <button onclick="openCaseModal('mojadar')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
+                <button type="button" onclick="openCaseModal('mojadar')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
                   Specs
                 </button>
                 <a href="https://mojadarrestaurentbd.netlify.app" target="_blank" rel="noopener noreferrer" class="text-center py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-400 text-emerald-300 hover:text-zinc-950 border border-emerald-400/40 font-mono text-xs font-bold transition">
@@ -842,11 +843,11 @@
               <h4 class="font-display text-xl font-bold text-white">Nexus Tech Solutions BD</h4>
               <p class="font-mono text-xs text-zinc-400 mt-0.5">nexustechsolutionsbd.netlify.app</p>
               <p class="text-sm text-zinc-300 mt-3 leading-relaxed">
-                Business & IT solutions portal organizing service lines, capabilities, and client inquiries.
+                Business &amp; IT solutions portal organizing service lines, capabilities, and client inquiries.
               </p>
               <ul class="mt-3.5 space-y-1 text-xs text-zinc-400">
-                <li>• Service catalog & business overview</li>
-                <li>• Client contact & inquiry flow</li>
+                <li>• Service catalog &amp; business overview</li>
+                <li>• Client contact &amp; inquiry flow</li>
               </ul>
             </div>
             <div class="pt-5 mt-5 border-t border-white/10">
@@ -856,7 +857,7 @@
                 <span class="px-2 py-0.5 rounded-md bg-zinc-800 text-emerald-300">Netlify</span>
               </div>
               <div class="grid grid-cols-2 gap-2">
-                <button onclick="openCaseModal('nexus')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
+                <button type="button" onclick="openCaseModal('nexus')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
                   Specs
                 </button>
                 <a href="https://nexustechsolutionsbd.netlify.app" target="_blank" rel="noopener noreferrer" class="text-center py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-400 text-emerald-300 hover:text-zinc-950 border border-emerald-400/40 font-mono text-xs font-bold transition">
@@ -878,7 +879,7 @@
                 Travel agency platform presenting holiday packages, destinations, and booking requests.
               </p>
               <ul class="mt-3.5 space-y-1 text-xs text-zinc-400">
-                <li>• Tour packages & destination cards</li>
+                <li>• Tour packages &amp; destination cards</li>
                 <li>• Guided travel inquiry flow</li>
               </ul>
             </div>
@@ -889,7 +890,7 @@
                 <span class="px-2 py-0.5 rounded-md bg-zinc-800 text-emerald-300">Netlify</span>
               </div>
               <div class="grid grid-cols-2 gap-2">
-                <button onclick="openCaseModal('wanderluxe')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
+                <button type="button" onclick="openCaseModal('wanderluxe')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
                   Specs
                 </button>
                 <a href="https://wanderluxeworld.netlify.app" target="_blank" rel="noopener noreferrer" class="text-center py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-400 text-emerald-300 hover:text-zinc-950 border border-emerald-400/40 font-mono text-xs font-bold transition">
@@ -905,14 +906,14 @@
                 <span class="text-emerald-300">#FS-304 // EDUCATION</span>
                 <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-400/30">LIVE</span>
               </div>
-              <h4 class="font-display text-xl font-bold text-white">Horizon Int. School & College</h4>
+              <h4 class="font-display text-xl font-bold text-white">Horizon Int. School &amp; College</h4>
               <p class="font-mono text-xs text-zinc-400 mt-0.5">horizonintsclandclg.netlify.app</p>
               <p class="text-sm text-zinc-300 mt-3 leading-relaxed">
                 Educational portal organizing academic sections, institutional info, and contact channels.
               </p>
               <ul class="mt-3.5 space-y-1 text-xs text-zinc-400">
-                <li>• Academic overview & campus sections</li>
-                <li>• Clear navigation for students & parents</li>
+                <li>• Academic overview &amp; campus sections</li>
+                <li>• Clear navigation for students &amp; parents</li>
               </ul>
             </div>
             <div class="pt-5 mt-5 border-t border-white/10">
@@ -922,7 +923,7 @@
                 <span class="px-2 py-0.5 rounded-md bg-zinc-800 text-emerald-300">Netlify</span>
               </div>
               <div class="grid grid-cols-2 gap-2">
-                <button onclick="openCaseModal('horizon')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
+                <button type="button" onclick="openCaseModal('horizon')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
                   Specs
                 </button>
                 <a href="https://horizonintsclandclg.netlify.app" target="_blank" rel="noopener noreferrer" class="text-center py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-400 text-emerald-300 hover:text-zinc-950 border border-emerald-400/40 font-mono text-xs font-bold transition">
@@ -944,7 +945,7 @@
                 Full-stack hospital platform with appointment scheduling, doctor info, and MySQL persistence.
               </p>
               <ul class="mt-3.5 space-y-1 text-xs text-zinc-400">
-                <li>• Appointment booking & schedule tracking</li>
+                <li>• Appointment booking &amp; schedule tracking</li>
                 <li>• Express routes backed by MySQL</li>
               </ul>
             </div>
@@ -956,7 +957,7 @@
                 <span class="px-2 py-0.5 rounded-md bg-zinc-800 text-emerald-300">Render</span>
               </div>
               <div class="grid grid-cols-2 gap-2">
-                <button onclick="openCaseModal('medicare_fs')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
+                <button type="button" onclick="openCaseModal('medicare_fs')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
                   Specs
                 </button>
                 <a href="https://medicare-op4d.onrender.com" target="_blank" rel="noopener noreferrer" class="text-center py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-400 text-emerald-300 hover:text-zinc-950 border border-emerald-400/40 font-mono text-xs font-bold transition">
@@ -975,11 +976,11 @@
               <h4 class="font-display text-xl font-bold text-white">LuxeStay Hotel Booking</h4>
               <p class="font-mono text-xs text-zinc-400 mt-0.5">luxestay-booking.vercel.app</p>
               <p class="text-sm text-zinc-300 mt-3 leading-relaxed">
-                Full-stack hotel booking & management platform with room flow, Stripe checkout, JWT auth, and Cloudinary media.
+                Full-stack hotel booking &amp; management platform with room flow, Stripe checkout, JWT auth, and Cloudinary media.
               </p>
               <ul class="mt-3.5 space-y-1 text-xs text-zinc-400">
-                <li>• Room booking, Stripe checkout & JWT auth</li>
-                <li>• Cloudinary image storage & MySQL</li>
+                <li>• Room booking, Stripe checkout &amp; JWT auth</li>
+                <li>• Cloudinary image storage &amp; MySQL</li>
               </ul>
             </div>
             <div class="pt-5 mt-5 border-t border-white/10">
@@ -990,7 +991,7 @@
                 <span class="px-2 py-0.5 rounded-md bg-zinc-800 text-emerald-300">MySQL</span>
               </div>
               <div class="grid grid-cols-2 gap-2">
-                <button onclick="openCaseModal('luxestay')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
+                <button type="button" onclick="openCaseModal('luxestay')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
                   Specs
                 </button>
                 <a href="https://luxestay-booking.vercel.app" target="_blank" rel="noopener noreferrer" class="text-center py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-400 text-emerald-300 hover:text-zinc-950 border border-emerald-400/40 font-mono text-xs font-bold transition">
@@ -1012,7 +1013,7 @@
                 Full-stack real estate platform supporting property search, listings, and buyer inquiry workflows.
               </p>
               <ul class="mt-3.5 space-y-1 text-xs text-zinc-400">
-                <li>• Property search & listing filtering</li>
+                <li>• Property search &amp; listing filtering</li>
                 <li>• React + Node.js + MongoDB architecture</li>
               </ul>
             </div>
@@ -1024,7 +1025,7 @@
                 <span class="px-2 py-0.5 rounded-md bg-zinc-800 text-emerald-300">Vercel</span>
               </div>
               <div class="grid grid-cols-2 gap-2">
-                <button onclick="openCaseModal('primeestate')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
+                <button type="button" onclick="openCaseModal('primeestate')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-mono text-xs font-bold transition">
                   Specs
                 </button>
                 <a href="https://primeestate-bd.vercel.app" target="_blank" rel="noopener noreferrer" class="text-center py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-400 text-emerald-300 hover:text-zinc-950 border border-emerald-400/40 font-mono text-xs font-bold transition">
@@ -1040,7 +1041,7 @@
       <div id="empty-projects-state" class="hidden clean-card p-10 text-center font-mono">
         <p class="text-amber-400 text-sm mb-2">// NO MATCHING PROJECTS</p>
         <p class="text-zinc-400 text-xs mb-4">No builds match your current search or category filter.</p>
-        <button onclick="resetProjectFilters()" class="px-4 py-2 rounded-xl bg-amber-400 text-zinc-950 text-xs font-bold transition">
+        <button type="button" onclick="resetProjectFilters()" class="px-4 py-2 rounded-xl bg-amber-400 text-zinc-950 text-xs font-bold transition">
           Show All 14 Projects
         </button>
       </div>
@@ -1052,23 +1053,23 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="mb-10">
         <span class="font-mono text-xs text-rose-400 uppercase tracking-wider">// PROJECT SCOPE ESTIMATOR</span>
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Estimate Timeline & Build Brief</h2>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Estimate Timeline &amp; Build Brief</h2>
       </div>
 
       <div class="clean-card p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-7 space-y-6">
           <div>
-            <label class="block font-mono text-xs text-amber-300 uppercase mb-2.5">01 // Select Build Track</label>
+            <span class="block font-mono text-xs text-amber-300 uppercase mb-2.5">01 // Select Build Track</span>
             <div class="grid sm:grid-cols-3 gap-2.5 text-xs">
-              <button type="button" onclick="selectScopeType('frontend')" id="scope-frontend" class="p-3.5 rounded-xl bg-amber-400 text-zinc-950 font-semibold text-left transition">
+              <button type="button" onclick="selectScopeType('frontend')" id="scope-frontend" aria-pressed="true" class="p-3.5 rounded-xl bg-amber-400 text-zinc-950 font-semibold text-left transition">
                 Front End UI
                 <span class="block text-[11px] font-normal opacity-80 mt-0.5">~4–7 Days</span>
               </button>
-              <button type="button" onclick="selectScopeType('backend')" id="scope-backend" class="p-3.5 rounded-xl bg-zinc-900 text-zinc-200 border border-white/10 hover:border-amber-400/50 text-left transition">
+              <button type="button" onclick="selectScopeType('backend')" id="scope-backend" aria-pressed="false" class="p-3.5 rounded-xl bg-zinc-900 text-zinc-200 border border-white/10 hover:border-amber-400/50 text-left transition">
                 Back End API
                 <span class="block text-[11px] font-normal text-zinc-400 mt-0.5">~5–10 Days</span>
               </button>
-              <button type="button" onclick="selectScopeType('fullstack')" id="scope-fullstack" class="p-3.5 rounded-xl bg-zinc-900 text-zinc-200 border border-white/10 hover:border-amber-400/50 text-left transition">
+              <button type="button" onclick="selectScopeType('fullstack')" id="scope-fullstack" aria-pressed="false" class="p-3.5 rounded-xl bg-zinc-900 text-zinc-200 border border-white/10 hover:border-amber-400/50 text-left transition">
                 Full Stack App
                 <span class="block text-[11px] font-normal text-zinc-400 mt-0.5">~10–18 Days</span>
               </button>
@@ -1076,11 +1077,11 @@
           </div>
 
           <div>
-            <label class="block font-mono text-xs text-rose-300 uppercase mb-2.5">02 // Optional Modules</label>
+            <span class="block font-mono text-xs text-rose-300 uppercase mb-2.5">02 // Optional Modules</span>
             <div class="grid sm:grid-cols-2 gap-2.5 text-xs">
               <label class="flex items-center gap-2.5 p-3 rounded-xl bg-zinc-900/80 border border-white/10 cursor-pointer">
                 <input type="checkbox" value="JWT Auth & Roles" onchange="updateScopeSummary()" class="scope-addon accent-amber-400">
-                <span>JWT Auth & Roles (+2d)</span>
+                <span>JWT Auth &amp; Roles (+2d)</span>
               </label>
               <label class="flex items-center gap-2.5 p-3 rounded-xl bg-zinc-900/80 border border-white/10 cursor-pointer">
                 <input type="checkbox" value="Stripe / Payment Flow" onchange="updateScopeSummary()" class="scope-addon accent-amber-400">
@@ -1111,7 +1112,7 @@
             <a id="scope-wa-link" href="https://wa.me/8801406164937" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-zinc-950 text-xs font-bold transition">
               Send via WhatsApp ↗
             </a>
-            <button onclick="copyScopeBrief()" class="py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 text-xs font-medium transition">
+            <button type="button" onclick="copyScopeBrief()" class="py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 text-xs font-medium transition">
               Copy Brief
             </button>
           </div>
@@ -1146,7 +1147,7 @@
             <span class="font-mono text-amber-400 text-xs ml-3">DEPLOY</span>
           </summary>
           <p class="text-sm text-zinc-400 mt-3 leading-relaxed">
-            Yes. Projects can be deployed on platforms like Vercel, Netlify, Render, or AWS depending on whether the project is a static/SPA front end, a Node/Express API, or a full-stack database-backed application.
+            Yes. Projects can be deployed on platforms like Vercel, Netlify, Render, or AWS depending on whether the project is a static/SPA front end, a Node/Express API, or a full-stack database-backed application. Note that free-tier Render instances may spin down when idle and take ~30–60 seconds on the first request.
           </p>
         </details>
 
@@ -1202,23 +1203,23 @@
   </footer>
 
   <!-- MODAL 0: CASE SPECS MODAL -->
-  <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4" onclick="if(event.target===this) closeCaseModal()">
+  <div id="case-modal" role="dialog" aria-modal="true" aria-labelledby="case-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4" onclick="if(event.target===this) closeCaseModal()">
     <div class="bg-[#0e1018] border border-white/15 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
       <div class="px-5 py-4 bg-zinc-900 border-b border-white/10 flex items-center justify-between">
         <div>
           <span id="case-code" class="font-mono text-[11px] text-amber-400 block">// PROJECT SPECIFICATION</span>
           <h3 id="case-title" class="font-display text-lg font-bold text-white">Project Title</h3>
         </div>
-        <button onclick="closeCaseModal()" class="text-zinc-400 hover:text-white text-2xl leading-none">&times;</button>
+        <button type="button" onclick="closeCaseModal()" aria-label="Close specification modal" class="text-zinc-400 hover:text-white text-2xl leading-none">&times;</button>
       </div>
       <div class="p-6 space-y-4 text-xs sm:text-sm">
         <p id="case-summary" class="text-zinc-300 leading-relaxed"></p>
         <div>
-          <div class="font-mono text-xs text-amber-400 font-bold mb-2">KEY WORKFLOWS & FEATURES</div>
+          <div class="font-mono text-xs text-amber-400 font-bold mb-2">KEY WORKFLOWS &amp; FEATURES</div>
           <ul id="case-features" class="space-y-1.5 text-zinc-300 list-disc list-inside"></ul>
         </div>
         <div>
-          <div class="font-mono text-xs text-rose-300 font-bold mb-1">DATA & SYSTEM FLOW</div>
+          <div class="font-mono text-xs text-rose-300 font-bold mb-1">DATA &amp; SYSTEM FLOW</div>
           <p id="case-flow" class="font-mono text-zinc-300 text-xs leading-relaxed bg-zinc-950 border border-white/10 rounded-xl p-3.5"></p>
         </div>
         <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
@@ -1227,7 +1228,7 @@
             <a id="case-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-xs transition">
               Open Link ↗
             </a>
-            <button onclick="closeCaseModal()" class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs">
+            <button type="button" onclick="closeCaseModal()" class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs">
               Close
             </button>
           </div>
@@ -1237,28 +1238,28 @@
   </div>
 
   <!-- MODAL 1: QUICK COMMAND PALETTE -->
-  <div id="cmd-modal" class="fixed inset-0 z-50 hidden items-start justify-center pt-20 bg-black/80 backdrop-blur-md p-4" onclick="if(event.target===this) closeCmdModal()">
+  <div id="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick command palette" class="fixed inset-0 z-50 hidden items-start justify-center pt-20 bg-black/80 backdrop-blur-md p-4" onclick="if(event.target===this) closeCmdModal()">
     <div class="bg-[#0e1018] border border-white/15 rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl font-mono">
       <div class="p-3.5 border-b border-white/10 flex items-center gap-3">
         <span class="text-amber-400 text-sm">❯</span>
-        <input id="cmd-input" type="text" oninput="filterCommands()" placeholder="Jump to section, CV, estimator, API tester, or build..." class="w-full bg-transparent text-sm text-white focus:outline-none placeholder-zinc-500" />
-        <button onclick="closeCmdModal()" class="text-xs text-zinc-400 hover:text-white px-2 py-1 rounded bg-zinc-900">ESC</button>
+        <input id="cmd-input" type="text" aria-label="Search commands and sections" oninput="filterCommands()" placeholder="Jump to section, CV, estimator, API tester, or build..." class="w-full bg-transparent text-sm text-white focus:outline-none placeholder-zinc-500" />
+        <button type="button" onclick="closeCmdModal()" class="text-xs text-zinc-400 hover:text-white px-2 py-1 rounded bg-zinc-900">ESC</button>
       </div>
       <div id="cmd-list" class="max-h-72 overflow-y-auto p-2 space-y-1 text-xs">
-        <button onclick="execCmd('#services')" class="cmd-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-amber-400/15 text-zinc-300 hover:text-amber-300 flex justify-between">
-          <span>Go to Services & Scope</span><span class="text-zinc-500">#services</span>
+        <button type="button" onclick="execCmd('#services')" class="cmd-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-amber-400/15 text-zinc-300 hover:text-amber-300 flex justify-between">
+          <span>Go to Services &amp; Scope</span><span class="text-zinc-500">#services</span>
         </button>
-        <button onclick="execCmd('#projects')" class="cmd-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-amber-400/15 text-zinc-300 hover:text-amber-300 flex justify-between">
+        <button type="button" onclick="execCmd('#projects')" class="cmd-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-amber-400/15 text-zinc-300 hover:text-amber-300 flex justify-between">
           <span>Go to Projects (14 Builds)</span><span class="text-zinc-500">#projects</span>
         </button>
-        <button onclick="execCmd('#planner')" class="cmd-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-amber-400/15 text-zinc-300 hover:text-amber-300 flex justify-between">
+        <button type="button" onclick="execCmd('#planner')" class="cmd-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-amber-400/15 text-zinc-300 hover:text-amber-300 flex justify-between">
           <span>Open Project Scope Estimator</span><span class="text-zinc-500">#planner</span>
         </button>
-        <button onclick="execCmd('cv')" class="cmd-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-amber-400/15 text-zinc-300 hover:text-amber-300 flex justify-between">
+        <button type="button" onclick="execCmd('cv')" class="cmd-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-amber-400/15 text-zinc-300 hover:text-amber-300 flex justify-between">
           <span>Open Resume / CV</span><span class="text-zinc-500">MODAL</span>
         </button>
-        <button onclick="execCmd('api')" class="cmd-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-amber-400/15 text-zinc-300 hover:text-amber-300 flex justify-between">
-          <span>Open Live API Playground</span><span class="text-zinc-500">API</span>
+        <button type="button" onclick="execCmd('api')" class="cmd-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-amber-400/15 text-zinc-300 hover:text-amber-300 flex justify-between">
+          <span>Open Simulated API Playground</span><span class="text-zinc-500">API</span>
         </button>
         <a href="https://luxestay-booking.vercel.app" target="_blank" rel="noopener noreferrer" class="cmd-item px-3 py-2.5 rounded-xl hover:bg-emerald-500/15 text-zinc-300 hover:text-emerald-300 flex justify-between">
           <span>LuxeStay Hotel Booking</span><span class="text-emerald-400">LIVE ↗</span>
@@ -1273,27 +1274,27 @@
     </div>
   </div>
 
-  <!-- MODAL 2: LIVE API PLAYGROUND -->
-  <div id="api-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4" onclick="if(event.target===this) closeApiModal()">
+  <!-- MODAL 2: SIMULATED API PLAYGROUND -->
+  <div id="api-modal" role="dialog" aria-modal="true" aria-labelledby="api-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4" onclick="if(event.target===this) closeApiModal()">
     <div class="bg-[#0e1018] border border-white/15 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl font-mono">
       <div class="px-5 py-3.5 bg-zinc-900 border-b border-white/10 flex items-center justify-between">
         <div>
-          <span class="text-[11px] text-rose-400 block">// StackFusion API SANDBOX</span>
-          <h3 class="text-base font-bold text-white">Endpoint Tester</h3>
+          <span class="text-[11px] text-rose-400 block">// StackFusion API SANDBOX (SIMULATED PREVIEW)</span>
+          <h3 id="api-modal-title" class="text-base font-bold text-white">Endpoint Tester</h3>
         </div>
-        <button onclick="closeApiModal()" class="text-zinc-400 hover:text-white text-xl leading-none">&times;</button>
+        <button type="button" onclick="closeApiModal()" aria-label="Close API tester modal" class="text-zinc-400 hover:text-white text-xl leading-none">&times;</button>
       </div>
 
       <div class="p-5 space-y-4">
         <div class="flex flex-col sm:flex-row gap-2">
-          <input id="api-endpoint-input" type="text" value="GET /api/v1/news/feed?category=tech" class="flex-1 bg-zinc-950 border border-white/15 rounded-xl px-3.5 py-2 text-xs text-amber-300 focus:outline-none focus:border-amber-400" />
-          <button onclick="simulateApiCall()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-xs transition">
+          <input id="api-endpoint-input" type="text" aria-label="API endpoint path" value="GET /api/v1/news/feed?category=tech" class="flex-1 bg-zinc-950 border border-white/15 rounded-xl px-3.5 py-2 text-xs text-amber-300 focus:outline-none focus:border-amber-400" />
+          <button type="button" onclick="simulateApiCall()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-xs transition">
             Send Request
           </button>
         </div>
 
         <div class="flex flex-wrap items-center gap-4 text-xs bg-zinc-900/80 px-3.5 py-2 rounded-xl border border-white/10">
-          <span class="text-emerald-400">STATUS: <strong>200 OK</strong></span>
+          <span class="text-emerald-400">MOCK STATUS: <strong>200 OK</strong></span>
           <span class="text-zinc-400">LATENCY: <strong id="api-latency" class="text-white">18ms</strong></span>
           <span class="text-zinc-400">TYPE: <strong class="text-amber-300">application/json</strong></span>
         </div>
@@ -1304,7 +1305,7 @@
           <a href="https://github.com/obaidsuad" target="_blank" rel="noopener noreferrer" class="text-xs text-amber-400 hover:underline">
             View GitHub Profile ↗
           </a>
-          <button onclick="closeApiModal()" class="px-4 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs">
+          <button type="button" onclick="closeApiModal()" class="px-4 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs">
             Close
           </button>
         </div>
@@ -1313,12 +1314,12 @@
   </div>
 
   <!-- MODAL 3: RESUME / CV MODAL -->
-  <div id="cv-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4" onclick="if(event.target===this) closeCvModal()">
+  <div id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4" onclick="if(event.target===this) closeCvModal()">
     <div id="cv-printable" class="bg-[#0e1018] border border-white/15 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 relative">
-      <button onclick="closeCvModal()" class="no-print absolute top-5 right-5 text-zinc-400 hover:text-white text-2xl leading-none">&times;</button>
+      <button type="button" onclick="closeCvModal()" aria-label="Close resume modal" class="no-print absolute top-5 right-5 text-zinc-400 hover:text-white text-2xl leading-none">&times;</button>
 
       <div class="border-b border-white/10 pb-5">
-        <h3 class="font-display text-2xl font-bold text-white">Obaid Hasan Suad</h3>
+        <h3 id="cv-modal-title" class="font-display text-2xl font-bold text-white">Obaid Hasan Suad</h3>
         <p class="text-amber-400 font-mono text-sm mt-0.5">Full Stack Web Developer • StackFusion</p>
         <p class="text-xs text-zinc-400 font-mono mt-2">
           Gmail: workofficiallyfor@gmail.com | WhatsApp: 01406164937 | LinkedIn: linkedin.com/in/obaid-hasan-suad-46aa6b37a
@@ -1338,7 +1339,7 @@
           <ul class="space-y-1 text-xs font-mono text-zinc-300">
             <li><strong class="text-white">Front End:</strong> HTML5, CSS3, JavaScript (ES6+), React.js, Next.js, Tailwind CSS, Bootstrap</li>
             <li><strong class="text-white">Back End:</strong> Node.js, Express.js, Python, PHP, RESTful APIs, GraphQL, Stripe Webhooks, Cron</li>
-            <li><strong class="text-white">Databases & Cloud:</strong> MongoDB, PostgreSQL, MySQL, Vercel, Netlify, Render, AWS, Git & GitHub</li>
+            <li><strong class="text-white">Databases &amp; Cloud:</strong> MongoDB, PostgreSQL, MySQL, Vercel, Netlify, Render, AWS, Git &amp; GitHub</li>
           </ul>
         </div>
 
@@ -1346,17 +1347,17 @@
           <h4 class="font-mono text-xs font-bold text-amber-400 uppercase tracking-wider mb-1.5">Projects (14)</h4>
           <ul class="space-y-1.5 text-xs font-mono text-zinc-300">
             <li><strong class="text-amber-300">Front End:</strong> VeloVoyage, NexaFlow Cloud, Verve Residences</li>
-            <li><strong class="text-rose-300">Back End:</strong> RSS News Aggregation Engine, Zero-Trust REST & GraphQL Core, MediCare API, PayPulse Stripe Gateway</li>
-            <li><strong class="text-emerald-300">Full Stack:</strong> Mojadar Restaurant BD, Nexus Tech Solutions BD, WanderLuxe World, Horizon Int. School & College, MediCare Hospital System, LuxeStay Hotel Booking, PrimeEstate BD</li>
+            <li><strong class="text-rose-300">Back End:</strong> RSS News Aggregation Engine, Zero-Trust REST &amp; GraphQL Core, MediCare API, PayPulse Stripe Gateway</li>
+            <li><strong class="text-emerald-300">Full Stack:</strong> Mojadar Restaurant BD, Nexus Tech Solutions BD, WanderLuxe World, Horizon Int. School &amp; College, MediCare Hospital System, LuxeStay Hotel Booking, PrimeEstate BD</li>
           </ul>
         </div>
       </div>
 
       <div class="no-print pt-4 border-t border-white/10 flex flex-wrap gap-3">
-        <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-mono text-xs font-bold transition">
+        <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-mono text-xs font-bold transition">
           Save / Print PDF
         </button>
-        <button onclick="downloadTxtCv()" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-mono text-xs border border-white/10 transition">
+        <button type="button" onclick="downloadTxtCv()" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-mono text-xs border border-white/10 transition">
           Download TXT
         </button>
       </div>
@@ -1508,6 +1509,28 @@
       }
     };
 
+    let lastFocusedElement = null;
+
+    function showModal(modalId, focusTargetId) {
+      lastFocusedElement = document.activeElement;
+      const modal = document.getElementById(modalId);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (focusTargetId) {
+        setTimeout(() => document.getElementById(focusTargetId)?.focus(), 10);
+      }
+    }
+
+    function hideModal(modalId) {
+      const modal = document.getElementById(modalId);
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus();
+        lastFocusedElement = null;
+      }
+    }
+
     function openCaseModal(key) {
       const spec = PROJECT_SPECS[key];
       if (!spec) return;
@@ -1520,12 +1543,10 @@
       const linkEl = document.getElementById('case-link');
       linkEl.href = spec.link;
       linkEl.textContent = spec.linkLabel;
-      document.getElementById('case-modal').classList.remove('hidden');
-      document.getElementById('case-modal').classList.add('flex');
+      showModal('case-modal', 'case-link');
     }
     function closeCaseModal() {
-      document.getElementById('case-modal').classList.add('hidden');
-      document.getElementById('case-modal').classList.remove('flex');
+      hideModal('case-modal');
     }
 
     // 3-Second Functional Robot Preloader
@@ -1603,7 +1624,7 @@
     });
     window.dispatchEvent(new Event('scroll'));
 
-    // Ctrl+K Command Palette
+    // Ctrl+K Command Palette & Escape
     document.addEventListener('keydown', e => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -1617,13 +1638,10 @@
     });
 
     function openCmdModal() {
-      document.getElementById('cmd-modal').classList.remove('hidden');
-      document.getElementById('cmd-modal').classList.add('flex');
-      document.getElementById('cmd-input').focus();
+      showModal('cmd-modal', 'cmd-input');
     }
     function closeCmdModal() {
-      document.getElementById('cmd-modal').classList.add('hidden');
-      document.getElementById('cmd-modal').classList.remove('flex');
+      hideModal('cmd-modal');
     }
     function filterCommands() {
       const q = document.getElementById('cmd-input').value.toLowerCase();
@@ -1645,13 +1663,13 @@
         whoami: `
           <p class="text-amber-400">$ about</p>
           <p class="text-white">Obaid Hasan Suad — Full Stack Web Developer at StackFusion.</p>
-          <p class="text-zinc-400 text-xs">Front-end UIs, REST/GraphQL APIs & full-stack web applications.</p>
+          <p class="text-zinc-400 text-xs">Front-end UIs, REST/GraphQL APIs &amp; full-stack web applications.</p>
         `,
         stack: `
           <p class="text-amber-400">$ stack</p>
           <p class="text-amber-300">Front End: React, Next.js, Tailwind CSS, JS</p>
           <p class="text-rose-300">Back End: Node.js, Express, Python, PHP, Stripe, Cron</p>
-          <p class="text-emerald-300">DB & Cloud: MySQL, MongoDB, PostgreSQL, Vercel, Netlify, Render</p>
+          <p class="text-emerald-300">DB &amp; Cloud: MySQL, MongoDB, PostgreSQL, Vercel, Netlify, Render</p>
         `,
         projects: `
           <p class="text-amber-400">$ projects</p>
@@ -1676,7 +1694,9 @@
       activeCategory = category;
       ['all', 'frontend', 'backend', 'fullstack'].forEach(t => {
         const btn = document.getElementById('tab-' + t);
-        btn.className = t === category
+        const isSelected = t === category;
+        btn.setAttribute('aria-pressed', String(isSelected));
+        btn.className = isSelected
           ? 'px-3.5 py-2 rounded-xl bg-amber-400 text-zinc-950 font-bold transition'
           : 'px-3.5 py-2 rounded-xl bg-zinc-900 text-zinc-300 border border-white/10 hover:border-amber-400/50 transition';
       });
@@ -1723,7 +1743,9 @@
       selectedScopeType = type;
       ['frontend', 'backend', 'fullstack'].forEach(t => {
         const btn = document.getElementById('scope-' + t);
-        if (t === type) {
+        const isSelected = t === type;
+        btn.setAttribute('aria-pressed', String(isSelected));
+        if (isSelected) {
           btn.className = 'p-3.5 rounded-xl bg-amber-400 text-zinc-950 font-semibold text-left transition';
           btn.querySelector('span').className = 'block text-[11px] font-normal opacity-80 mt-0.5';
         } else {
@@ -1771,22 +1793,21 @@
     }
     updateScopeSummary();
 
-    // API Sandbox
+    // API Sandbox (Simulated Preview)
     function openApiModal(endpoint) {
       document.getElementById('api-endpoint-input').value = endpoint;
-      document.getElementById('api-modal').classList.remove('hidden');
-      document.getElementById('api-modal').classList.add('flex');
+      showModal('api-modal', 'api-endpoint-input');
       simulateApiCall();
     }
     function closeApiModal() {
-      document.getElementById('api-modal').classList.add('hidden');
-      document.getElementById('api-modal').classList.remove('flex');
+      hideModal('api-modal');
     }
     function simulateApiCall() {
       const ep = document.getElementById('api-endpoint-input').value;
       const latency = Math.floor(Math.random() * 16) + 14;
       document.getElementById('api-latency').textContent = latency + 'ms';
       document.getElementById('api-response-box').textContent = JSON.stringify({
+        mode: "SIMULATED_SANDBOX_PREVIEW",
         status: "200 OK",
         endpoint: ep,
         studio: "StackFusion",
@@ -1802,12 +1823,10 @@
 
     // CV Modal
     function openCvModal() {
-      document.getElementById('cv-modal').classList.remove('hidden');
-      document.getElementById('cv-modal').classList.add('flex');
+      showModal('cv-modal');
     }
     function closeCvModal() {
-      document.getElementById('cv-modal').classList.add('hidden');
-      document.getElementById('cv-modal').classList.remove('flex');
+      hideModal('cv-modal');
     }
     function downloadTxtCv() {
       const text = `OBAID HASAN SUAD
@@ -1825,10 +1844,12 @@ PROJECTS (14)
 - Back End: RSS News Aggregation Engine, Zero-Trust REST & GraphQL Core, MediCare Hospital API, PayPulse Stripe Gateway
 - Full Stack: Mojadar Restaurant BD, Nexus Tech Solutions BD, WanderLuxe World, Horizon Int. School & College, MediCare Hospital System, LuxeStay Hotel Booking, PrimeEstate BD`;
 
+      const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
+      a.href = url;
       a.download = 'Obaid_Hasan_Suad_StackFusion_CV.txt';
       a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
   </script>
 </body>
